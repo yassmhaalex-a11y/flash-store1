@@ -11,4 +11,16 @@ function go(id){const tile=[...document.querySelectorAll('#v56AdminTiles .v56-ad
 function close(){results.hidden=true;input.setAttribute('aria-expanded','false')}
 function render(){const term=input.value.trim().toLowerCase();results.replaceChildren();if(!term){close();return}const matches=Object.keys(labels).filter(id=>(labels[id]+' '+descriptions[id]).toLowerCase().includes(term)).slice(0,8);for(const id of matches){const button=document.createElement('button');button.type='button';button.setAttribute('role','option');button.textContent=labels[id]+' — '+descriptions[id];button.addEventListener('click',()=>{go(id);input.value='';close()});results.appendChild(button)}if(!matches.length){const p=document.createElement('div');p.style.padding='12px';p.textContent='No matching sections';results.appendChild(p)}results.hidden=false;input.setAttribute('aria-expanded','true')}
 input.addEventListener('input',render);input.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&!results.hidden){const first=results.querySelector('button');if(first){e.preventDefault();first.click()}}});document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!panel.classList.contains('hidden')){e.preventDefault();input.focus();render()}if(e.key==='Escape')close()});document.addEventListener('pointerdown',e=>{if(!bar.contains(e.target))close()});bar.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.jump)));
-})();
+})();/* Banner Category & No-Text Override */
+setInterval(()=>{
+  const bProd=document.getElementById('bProduct');
+  if(bProd && !document.getElementById('bCategory')){
+    const wrap=document.createElement('div');
+    wrap.innerHTML='<label>Open category</label><select id="bCategory"><option value="">No category</option></select>';
+    bProd.parentElement.insertAdjacentElement('afterend',wrap);
+    if(typeof data!=='undefined' && data.categories){
+      document.getElementById('bCategory').innerHTML='<option value="">No category</option>'+data.categories.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+    }
+  }
+},800);
+

@@ -40,7 +40,6 @@ module.exports=async(req,res)=>{
   try{
     const root=env('SUPABASE_URL').replace(/\/rest\/v1\/?$/,'');
 
-    // Consolidated /api/me endpoint to stay within Vercel Hobby's 12-function limit.
     if(req.method==='GET' && (req.query?.mode==='me' || new URL(req.url,'https://localhost').searchParams.get('mode')==='me')){
       const user=await resolveSession(req,res,root);
       if(!user)return json(res,401,{error:'Session expired'});
@@ -78,8 +77,6 @@ module.exports=async(req,res)=>{
 
     if(body.mode==='forgot'){
       if(!email)return json(res,400,{error:'Enter your email first.'});
-      // Supabase Auth reads redirect_to from the recovery endpoint query string,
-      // not from the JSON request body.
       const redirectUrl=`${publicOrigin(req)}/reset-password.html`;
       const recoverUrl=`${root}/auth/v1/recover?redirect_to=${encodeURIComponent(redirectUrl)}`;
       const r=await fetch(recoverUrl,{
@@ -97,24 +94,43 @@ module.exports=async(req,res)=>{
       if(!email||!password||!fullName)return json(res,400,{error:'Please complete all required fields.'});
       if(password.length<6)return json(res,400,{error:'Password must be at least 6 characters.'});
 
-      // Check our profile table first so the same email can never be registered twice.
       const existing=await supabase().from('profiles').select('id,email').eq('email',email);
       if(existing.error)throw existing.error;
       if((existing.data||[]).length){
         return json(res,409,{error:'This email is already registered. Please Sign In or use Forgot password.'});
       }
 
-      // Public signup through Supabase Auth: never auto-confirm an email.
-      // Email confirmation and its template are managed by Supabase Auth.
-      const confirmationRedirect=`${publicOrigin(req)}/verify-email.html`;
-      const signup=await fetch(root+'/auth/v1/signup?redirect_to='+encodeURIComponent(confirmationRedirect),{
+      // Create user via Admin API with email_confirm: true to bypass email verification
+      const serviceKey=env('SUPABASE_SERVICE_ROLE_KEY');
+      if(serviceKey){
+        const adminCreate=await fetch(root+'/auth/v1/admin/users',{
+          method:'POST',
+          headers:{apikey:serviceKey,Authorization:'Bearer '+serviceKey,'Content-Type':'application/json'},
+          body:JSON.stringify({email,password,email_confirm:true,user_metadata:{full_name:fullName}})
+        });
+        const adminData=await adminCreate.json().catch(()=>({}));
+        if(!adminCreate.ok)return json(res,adminCreate.status,{error:adminData.msg||adminData.error_description||adminData.message||'Signup failed.'});
+      }else{
+        const signup=await fetch(root+'/auth/v1/signup',{
+          method:'POST',headers:{apikey:env('SUPABASE_ANON_KEY'),'Content-Type':'application/json'},
+          body:JSON.stringify({email,password,data:{full_name:fullName}})
+        });
+        const created=await signup.json().catch(()=>({}));
+        if(!signup.ok)return json(res,signup.status,{error:created.msg||created.error_description||created.message||'Signup failed.'});
+      }
+
+      // Auto sign-in immediately after creating account
+      const login=await fetch(root+'/auth/v1/token?grant_type=password',{
         method:'POST',headers:{apikey:env('SUPABASE_ANON_KEY'),'Content-Type':'application/json'},
-        body:JSON.stringify({email,password,data:{full_name:fullName}})
+        body:JSON.stringify({email,password})
       });
-      const created=await signup.json().catch(()=>({}));
-      if(!signup.ok)return json(res,signup.status,{error:created.msg||created.error_description||created.message||'Signup failed.'});
-      // Do not issue a session until the user has verified the email.
-      return json(res,200,{message:'Account created. Check your inbox and verify your email, then sign in.',verification_required:true});
+      const session=await login.json().catch(()=>({}));
+      if(login.ok && session.access_token){
+        setSession(res,session);
+        return json(res,200,{message:'Account created! Redirecting...',redirect:'/'});
+      }
+
+      return json(res,200,{message:'Account created successfully. You can sign in now.',redirect:'/account.html'});
     }
 
     if(body.mode==='reset'){
@@ -124,7 +140,6 @@ module.exports=async(req,res)=>{
       const r=await fetch(root+'/auth/v1/user',{method:'PUT',headers:{apikey:env('SUPABASE_ANON_KEY'),Authorization:`Bearer ${accessToken}`,'Content-Type':'application/json'},body:JSON.stringify({password})});
       const d=await r.json().catch(()=>({}));
       if(!r.ok)return json(res,r.status,{error:d.msg||d.error_description||d.message||'Could not update password.'});
-      // Recovery tokens are not refreshable sessions. Require a normal sign-in.
       res.setHeader('Set-Cookie',['flash_token=; Path=/; HttpOnly; Max-Age=0; SameSite=Lax; Secure','flash_refresh=; Path=/; HttpOnly; Max-Age=0; SameSite=Lax; Secure']);
       return json(res,200,{message:'Password updated successfully. Please sign in.',redirect:'/account.html'});
     }
@@ -138,8 +153,7 @@ module.exports=async(req,res)=>{
       const d=await r.json().catch(()=>({}));
       if(!r.ok){
         const raw=String(d.error_description||d.msg||d.message||'');
-        const notConfirmed=/not confirmed|email.*confirm/i.test(raw);
-        return json(res,r.status,{error:notConfirmed?'Please verify your email before signing in.':raw||'Email or password is incorrect. Use Forgot password or Create new account.'});
+        return json(res,r.status,{error:raw||'Email or password is incorrect. Use Forgot password or Create new account.'});
       }
       try{
         const adminEmail=await configuredAdminEmail();

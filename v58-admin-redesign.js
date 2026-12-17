@@ -13,7 +13,7 @@ function render(){const term=input.value.trim().toLowerCase();results.replaceChi
 input.addEventListener('input',render);input.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&!results.hidden){const first=results.querySelector('button');if(first){e.preventDefault();first.click()}}});document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!panel.classList.contains('hidden')){e.preventDefault();input.focus();render()}if(e.key==='Escape')close()});document.addEventListener('pointerdown',e=>{if(!bar.contains(e.target))close()});bar.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.jump)));
 })();
 
-/* Banner Category & No-Text Fix (Cloned from #pCategory) */
+/* Banner Category & No-Text Fix (Final Override) */
 setInterval(()=>{
   const bProd=document.getElementById('bProduct');
   const pCat=document.getElementById('pCategory');
@@ -29,14 +29,11 @@ setInterval(()=>{
     if(bCat.options[0]) bCat.options[0].textContent='No category';
     bCat.value=current;
   }
-  const saveBtn=document.getElementById('saveBanner');
-  if(saveBtn && !saveBtn.dataset.patched){
-    saveBtn.dataset.patched='1';
-    saveBtn.addEventListener('click',()=>{
-      const t=document.getElementById('bTitle');
-      const txt=document.getElementById('bText');
-      if(t && !t.value.trim()) t.value=' ';
-      if(txt && !txt.value.trim()) txt.value=' ';
-    },true);
+  if(typeof window.requireFields==='function' && !window.requireFields._bannerPatched){
+    const origReq=window.requireFields;
+    window.requireFields=function(fields){
+      return origReq(fields.filter(f=>f.id!=='bTitle' && f.id!=='bText'));
+    };
+    window.requireFields._bannerPatched=true;
   }
-},400);
+},300);

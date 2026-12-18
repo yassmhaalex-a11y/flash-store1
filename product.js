@@ -19,7 +19,7 @@ function ensureVersionsModal(){
     .flash-ver-pane.hidden{display:none}
     .flash-ver-item{background:#0b0d12;border:1px solid #232936;border-radius:14px;padding:14px;margin-bottom:12px}
     .flash-ver-item h4{margin:0 0 8px;font-size:15px;color:#ffb000;display:flex;align-items:center;justify-content:space-between}
-    .flash-ver-item p,.flash-ver-item ol{margin:0;font-size:13px;color:#d1d5db;line-height:1.7}
+    .flash-ver-item p,.flash-ver-item ol{margin:0;font-size:13px;color:#d1d5db;line-height:1.8}
     .flash-ver-item ol{padding-right:18px}
     .flash-ver-tag{font-size:11px;padding:2px 8px;border-radius:6px;background:rgba(255,59,48,.16);color:#ff6b6b}
   `;
@@ -40,7 +40,7 @@ function ensureVersionsModal(){
       <div class="flash-ver-pane" id="vPane-diff">
         <div class="flash-ver-item">
           <h4><span>1. نسخة Home (هوم)</span><span class="flash-ver-tag">الأكثر طلباً</span></h4>
-          <p>بتفعل الحساب كـ Home على جهازك، وبعدها بتلعب اللعبة <b>من حسابك الشخصي الأساسي</b>، وبتقدر تلعب أونلاين أو أوفلاين من غير ما تحتاج تفتح حساب اللعبة تاني.</p>
+          <p>بتفعل الحساب كـ Home على جهازك، وبعدها بتلعب اللعبة <b>من حسابك الشخصي الأساسي</b>، وبتقدر تلعب أونلاين أو أوفلاين من غير ما تحتاج الحساب تاني.</p>
         </div>
         <div class="flash-ver-item">
           <h4><span>2. نسخة Sign (ساين)</span><span class="flash-ver-tag">اقتصادية</span></h4>
@@ -59,18 +59,19 @@ function ensureVersionsModal(){
         <div class="flash-ver-item">
           <h4><span>📌 طريقة تفعيل نسخة Home (هوم)</span><span class="flash-ver-tag">مرة واحدة فقط</span></h4>
           <ol>
-            <li>اضغط زرار <b>Xbox</b> في الدراع واختار <b>Add new</b> وسجّل بالإيميل والباسورد اللي استلمتهم.</li>
-            <li>ادخل على <b>Settings</b> (الإعدادات) > <b>General</b> > <b>Personalization</b> > <b>My home Xbox</b>.</li>
-            <li>فعّل خيار <b>Make this my home Xbox</b>.</li>
-            <li>حمّل اللعبة من الستور، وبعدها اعمل <b>Sign out</b> من حساب اللعبة والعب من حسابك الشخصي للأبد!</li>
+            <li>اضغط زرار <b>Xbox</b> في الدراع وروح على <b>Profile & system</b> > <b>Add or switch</b> > <b>Add new</b> وسجّل بالإيميل والباسورد اللي استلمتهم.</li>
+            <li>بعد الدخول، روح على <b>Settings</b> (الإعدادات) > <b>General</b> > <b>Personalization</b> > <b>My home Xbox</b>.</li>
+            <li>اضغط على <b>Make this my home Xbox</b> عشان تفعل الهوم على جهازك.</li>
+            <li>ادخل على <b>My games & apps</b> > <b>Full library</b> > <b>Owned games</b> وحط اللعبة في التحميل (Install).</li>
+            <li><b>خطوة المسح (مهمة جداً):</b> بعد ما تعمل الهوم وتبدأ التحميل، روح على <b>Settings</b> > <b>Account</b> > <b>Remove accounts</b> واختار حساب اللعبة واضغط <b>Remove</b> لمسحه من الجهاز، وكمل لعب من حسابك الشخصي!</li>
           </ol>
         </div>
         <div class="flash-ver-item" style="margin-bottom:0">
           <h4><span>📌 طريقة تشغيل نسخة Sign (ساين)</span><span class="flash-ver-tag">عند كل لعب</span></h4>
           <ol>
             <li>اضغط زرار <b>Xbox</b> في الدراع وسجّل دخول بحساب اللعبة (إيميل وباسورد).</li>
-            <li>سيب حساب اللعبة مفتوح في الخلفية (<b>متعملش Sign out</b>).</li>
-            <li>اضغط زرار <b>Xbox</b> تاني واختار <b>Switch profile</b> وحوّل لحسابك الشخصي.</li>
+            <li>سيب حساب اللعبة مفتوح في الخلفية (<b>متعملش Sign out ومتمسحوش</b>).</li>
+            <li>اضغط زرار <b>Xbox</b> تاني وروح على <b>Profile & system</b> > <b>Add or switch</b> وحوّل لحسابك الشخصي.</li>
             <li>افتح اللعبة واستمتع بيها بحفظك وتقدمك الشخصي!</li>
           </ol>
         </div>

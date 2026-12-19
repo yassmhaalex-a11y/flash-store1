@@ -1,165 +1,184 @@
-/* V58 admin UX: keyboard-accessible section finder and shortcuts. No database mutations. */
-(()=>{'use strict';
-const panel=document.getElementById('panel'),home=document.getElementById('v56AdminHome'),tabs=document.getElementById('tabs');
-if(!panel||!home||!tabs)return;
-const labels={products:'Products',categories:'Categories',payments:'Payment Methods',banners:'Hero Banners',discounts:'Discounts',settings:'Store Settings',admins:'Admins',notifications:'Notifications',orders:'Orders',analytics:'Sales Analytics',stock:'Stock Management',reviews:'Reviews','game-requests':'Game Requests'};
-const descriptions={products:'Games, options and pricing',categories:'Category images and ordering',payments:'InstaPay, Telda and Vodafone Cash',banners:'Homepage slides',discounts:'Coupons and automatic offers',settings:'Branding, contact and store configuration',admins:'Administrator access',notifications:'New activity and alerts',orders:'Processing, delivery and history',analytics:'Sales and reporting',stock:'Product availability',reviews:'Customer feedback', 'game-requests':'Customer game requests'};
-const bar=document.createElement('div');bar.id='v58AdminTools';bar.setAttribute('aria-label','Admin shortcuts');bar.innerHTML='<div class="v58-search"><input id="v58SectionFinder" type="search" placeholder="Find a management section…" autocomplete="off" aria-label="Find admin section" aria-controls="v58SectionResults" aria-expanded="false"><div id="v58SectionResults" class="v58-results" hidden role="listbox"></div></div><button type="button" class="v58-tool-btn" data-jump="orders">📦 Orders</button><button type="button" class="v58-tool-btn" data-jump="products">🎮 Products</button><button type="button" class="v58-tool-btn" data-jump="discounts">🏷 Discounts</button><span class="v58-kbd">Ctrl / ⌘ + K</span>';
-home.parentElement.insertBefore(bar,home);
-const input=bar.querySelector('#v58SectionFinder'),results=bar.querySelector('#v58SectionResults');
-function go(id){const tile=[...document.querySelectorAll('#v56AdminTiles .v56-admin-tile')].find(t=>t.querySelector('strong')?.textContent.trim().toLowerCase()===(labels[id]||id).toLowerCase());if(tile){tile.click();return}const button=tabs.querySelector('button[data-tab="'+id+'"]');if(button){const original=window.location.hash;button.click();const heading=document.getElementById('v56AdminSectionTitle');if(heading){home.hidden=true;document.getElementById('v56AdminBreadcrumb').hidden=false;tabs.hidden=true;heading.textContent=labels[id]||id;history.replaceState(null,'','#'+id)}else if(!original)history.replaceState(null,'','#'+id)}}
-function close(){results.hidden=true;input.setAttribute('aria-expanded','false')}
-function render(){const term=input.value.trim().toLowerCase();results.replaceChildren();if(!term){close();return}const matches=Object.keys(labels).filter(id=>(labels[id]+' '+descriptions[id]).toLowerCase().includes(term)).slice(0,8);for(const id of matches){const button=document.createElement('button');button.type='button';button.setAttribute('role','option');button.textContent=labels[id]+' — '+descriptions[id];button.addEventListener('click',()=>{go(id);input.value='';close()});results.appendChild(button)}if(!matches.length){const p=document.createElement('div');p.style.padding='12px';p.textContent='No matching sections';results.appendChild(p)}results.hidden=false;input.setAttribute('aria-expanded','true')}
-input.addEventListener('input',render);input.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter'&&!results.hidden){const first=results.querySelector('button');if(first){e.preventDefault();first.click()}}});document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!panel.classList.contains('hidden')){e.preventDefault();input.focus();render()}if(e.key==='Escape')close()});document.addEventListener('pointerdown',e=>{if(!bar.contains(e.target))close()});bar.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.jump)));
-})();
-
-/* Banner Category & Zero-Text Bypass + Auto-Intercept Save */
-setInterval(()=>{
-  const bProd=document.getElementById('bProduct');
-  const pCat=document.getElementById('pCategory');
-  if(bProd && !document.getElementById('bCategory')){
-    const wrap=document.createElement('div');
-    wrap.innerHTML='<label>Open category</label><select id="bCategory"><option value="">No category</option></select>';
-    bProd.parentElement.insertAdjacentElement('afterend',wrap);
-  }
-  const bCat=document.getElementById('bCategory');
-  if(bCat && pCat && pCat.options.length>1 && bCat.options.length!==pCat.options.length){
-    const current=bCat.value;
-    bCat.innerHTML=pCat.innerHTML;
-    if(bCat.options[0]) bCat.options[0].textContent='No category';
-    bCat.value=current;
-  }
-},300);
-
-const fillEmptyBannerFields=()=>{
-  const t=document.getElementById('bTitle');
-  const txt=document.getElementById('bText');
-  if(t && !t.value.trim()) t.value='\u200B';
-  if(txt && !txt.value.trim()) txt.value='\u200B';
-};
-document.addEventListener('pointerdown',e=>{if(e.target?.id==='saveBanner')fillEmptyBannerFields()},true);
-document.addEventListener('click',e=>{if(e.target?.id==='saveBanner')fillEmptyBannerFields()},true);
-
-const _origFetch=window.fetch;
-window.fetch=async function(url,opts){
-  if(String(url).includes('/api/admin') && opts?.method==='POST' && opts?.body){
-    try{
-      const payload=JSON.parse(opts.body);
-      if(payload.type==='banner'){
-        const catVal=document.getElementById('bCategory')?.value||null;
-        if(catVal) payload.category_id=catVal;
-        if(payload.title==='\u200B') payload.title='';
-        if(payload.text==='\u200B') payload.text='';
-        opts.body=JSON.stringify(payload);
-      }
-    }catch(_){}
-  }
-  return _origFetch.apply(this,arguments);
-};/* Christmas Category Product Picker (Auto-expires Jan 7, 2027) */
+/* V63 Bulk Quick Add with Device Image Upload & Home/Sign/Full Presets */
 (()=>{
-  const END_DATE=new Date('2027-01-07T23:59:59+02:00').getTime();
-  if(Date.now()>END_DATE)return;
+  const st=document.createElement('style');
+  st.textContent=`
+    .v63-bulk-card{border:1.5px solid rgba(255,176,0,.4)!important;background:linear-gradient(180deg,rgba(255,176,0,.05),transparent)!important;margin-bottom:18px}
+    .v63-bulk-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+    .v63-bulk-row{background:#0b0d12;border:1px solid #262c3a;border-radius:14px;padding:14px;margin-bottom:12px}
+    .v63-bulk-grid{display:grid;grid-template-columns:2fr 1.5fr auto;gap:10px;align-items:center}
+    .v63-opts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed #262c3a}
+    .v63-opt-box{background:#131720;border:1px solid #252b38;border-radius:10px;padding:8px 10px}
+    .v63-opt-head{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:13px;cursor:pointer}
+    .v63-opt-inputs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+    .v63-opt-inputs.hidden{display:none}
+    .v63-opt-inputs input{padding:7px 9px!important;font-size:12px!important}
+    @media(max-width:750px){.v63-bulk-grid{grid-template-columns:1fr}}
+  `;
+  document.head.appendChild(st);
 
-  let xmasIds=new Set(),currentSettings=null,editingProdId=null;
-
-  function parseXmas(settingsRow){
-    currentSettings=settingsRow||null;
-    const raw=String(settingsRow?.support_text||'');
-    const m=raw.match(/\[XMAS:([^\]]*)\]/);
-    xmasIds=new Set(m?m[1].split(',').map(s=>s.trim()).filter(Boolean):[]);
+  async function uploadBulkImg(file){
+    if(!file)return '';
+    const fd=new FormData();fd.append('file',file);
+    const r=await fetch('/api/upload-image',{method:'POST',body:fd,credentials:'same-origin'});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw Error(d.error||'Image upload failed');
+    return d.url||'';
   }
 
-  function cleanSupportText(txt){
-    return String(txt||'').replace(/\s*\[XMAS:[^\]]*\]/g,'').trim();
+  function makeRow(){
+    const row=document.createElement('div');
+    row.className='v63-bulk-row';
+    row.innerHTML=`
+      <div class="v63-bulk-grid">
+        <div><label>Game Name *</label><input class="b-name" placeholder="Example: EA SPORTS FC 26"></div>
+        <div><label>Image (from device)</label><input class="b-file" type="file" accept="image/*"></div>
+        <div style="display:flex;gap:10px;align-items:center;padding-top:18px">
+          <label class="toggle" style="color:#ffd700;font-weight:700"><input type="checkbox" class="b-xmas"> 🎄 Christmas</label>
+          <button type="button" class="small-btn danger b-del">×</button>
+        </div>
+      </div>
+      <div class="v63-opts-grid">
+        ${['Home','Sign','Full'].map(type=>`
+          <div class="v63-opt-box">
+            <label class="v63-opt-head"><span><input type="checkbox" class="b-opt-chk" data-type="${type}"> ${type}</span><small class="admin-muted">Enable</small></label>
+            <div class="v63-opt-inputs hidden">
+              <input type="number" class="b-opt-price" placeholder="${type} Price">
+              <input type="number" class="b-opt-old" placeholder="Old (opt)">
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    row.querySelector('.b-del').onclick=()=>{if(document.querySelectorAll('.v63-bulk-row').length>1)row.remove()};
+    row.querySelectorAll('.b-opt-chk').forEach(chk=>{
+      chk.onchange=()=>{
+        const box=chk.closest('.v63-opt-box').querySelector('.v63-opt-inputs');
+        box.classList.toggle('hidden',!chk.checked);
+        if(chk.checked) box.querySelector('.b-opt-price')?.focus();
+      };
+    });
+    return row;
   }
+  function initBulkPanel(){
+    const tab=document.querySelector('#tab-products .admin-grid');
+    if(!tab || document.getElementById('v63BulkCard'))return;
+    const card=document.createElement('div');
+    card.id='v63BulkCard';
+    card.className='admin-card full v63-bulk-card';
+    card.innerHTML=`
+      <div class="section-head">
+        <div>
+          <h2>⚡ Bulk Quick Add (إضافة سريعة بالجملة)</h2>
+          <p class="admin-muted">اختر الكاتجوري والمنصة مرة واحدة، وضيف كذا لعبة بصورهم وأسعار Home / Sign / Full دفعة واحدة.</p>
+        </div>
+      </div>
+      <div class="v63-bulk-top">
+        <div><label>Category (للكل)</label><select id="v63BulkCat"><option value="">No category</option></select></div>
+        <div><label>Platform (للكل)</label><input id="v63BulkPlat" value="Xbox" placeholder="Xbox / PlayStation / Steam"></div>
+      </div>
+      <div id="v63BulkRows"></div>
+      <div class="admin-actions-row">
+        <button type="button" class="small-btn" id="v63AddRow">+ Add Another Game</button>
+        <button type="button" class="btn" id="v63SaveAll">🚀 Save All Games</button>
+        <span id="v63BulkMsg" class="admin-muted"></span>
+      </div>
+    `;
+    tab.insertBefore(card,tab.firstChild);
 
-  async function saveXmasList(){
-    if(!currentSettings)return;
-    const tag=xmasIds.size?` [XMAS:${[...xmasIds].join(',')}]`:'';
-    const body={
-      type:'settings',
-      store_name:currentSettings.store_name||'FLASH STORE',
-      logo_url:currentSettings.logo_url||'',
-      about_title:currentSettings.about_title||'About FLASH STORE',
-      about_text:currentSettings.about_text||'',
-      whatsapp:currentSettings.whatsapp||'',
-      support_title:currentSettings.support_title||'Support',
-      support_text:cleanSupportText(currentSettings.support_text)+tag,
-      admin_email:currentSettings.admin_email||''
+    const rowsBox=card.querySelector('#v63BulkRows');
+    rowsBox.appendChild(makeRow());
+    rowsBox.appendChild(makeRow());
+    card.querySelector('#v63AddRow').onclick=()=>rowsBox.appendChild(makeRow());
+
+    card.querySelector('#v63SaveAll').onclick=async()=>{
+      const msg=card.querySelector('#v63BulkMsg');
+      const btn=card.querySelector('#v63SaveAll');
+      const catId=card.querySelector('#v63BulkCat').value||null;
+      const plat=card.querySelector('#v63BulkPlat').value.trim()||'Xbox';
+      const rows=[...rowsBox.querySelectorAll('.v63-bulk-row')];
+      const valid=[];
+      for(const r of rows){
+        const name=r.querySelector('.b-name').value.trim();
+        if(!name)continue;
+        const opts=[];
+        r.querySelectorAll('.v63-opt-chk:checked').forEach((chk,idx)=>{
+          const box=chk.closest('.v63-opt-box');
+          const price=Number(box.querySelector('.b-opt-price').value||0);
+          const oldP=Number(box.querySelector('.b-opt-old').value||0);
+          if(price>0) opts.push({name:chk.dataset.type,price,old_price:oldP,sale_price:0,sale_starts_at:null,sale_ends_at:null,image_url:'',requires_account_details:false,sort_order:idx});
+        });
+        if(!opts.length){alert(`Please enable at least one option (Home/Sign/Full) with a price for "${name}".`);return}
+        valid.push({row:r,name,file:r.querySelector('.b-file').files?.[0]||null,isXmas:r.querySelector('.b-xmas').checked,opts});
+      }
+      if(!valid.length){alert('Enter at least one game name.');return}
+
+      btn.disabled=true;
+      let savedCount=0;
+      const newXmasNames=[];
+      try{
+        for(const item of valid){
+          msg.textContent=`Uploading & saving (${savedCount+1}/${valid.length}): ${item.name}...`;
+          const imgUrl=item.file?await uploadBulkImg(item.file):'';
+          const minPrice=Math.min(...item.opts.map(o=>o.price));
+          const minOld=Math.min(...item.opts.filter(o=>o.old_price>0).map(o=>o.old_price))||0;
+          const payload={
+            type:'product',name:item.name,platform:plat,category_id:catId,
+            price:minPrice,old_price:minOld,sale_price:0,sale_starts_at:null,sale_ends_at:null,
+            requires_account_details:false,image_url:imgUrl,images:imgUrl?[imgUrl]:[],
+            description:'',featured:false,best_seller:false,discount_badge:minOld>minPrice,
+            active:true,options:item.opts
+          };
+          const res=await fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
+          const dataRes=await res.json().catch(()=>({}));
+          if(!res.ok)throw Error(dataRes.error||'Failed to save '+item.name);
+          if(item.isXmas) newXmasNames.push(item.name);
+          savedCount++;
+        }
+
+        // Sync Christmas products if any checked
+        if(newXmasNames.length){
+          const adminRes=await fetch('/api/admin');
+          const adminData=await adminRes.json();
+          const s=adminData.settings?.[0];
+          if(s){
+            const raw=String(s.support_text||'');
+            const m=raw.match(/\[XMAS:([^\]]*)\]/);
+            const ids=new Set(m?m[1].split(',').map(x=>x.trim()).filter(Boolean):[]);
+            for(const nm of newXmasNames){
+              const found=(adminData.products||[]).find(p=>p.name===nm);
+              if(found) ids.add(String(found.id));
+            }
+            const cleanSupport=raw.replace(/\s*\[XMAS:[^\]]*\]/g,'').trim();
+            const tag=ids.size?` [XMAS:${[...ids].join(',')}]`:'';
+            await fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({
+              type:'settings',store_name:s.store_name||'FLASH STORE',logo_url:s.logo_url||'',
+              about_title:s.about_title||'About FLASH STORE',about_text:s.about_text||'',
+              whatsapp:s.whatsapp||'',support_title:s.support_title||'Support',
+              support_text:cleanSupport+tag,admin_email:s.admin_email||''
+            })});
+          }
+        }
+
+        msg.textContent=`✅ Done! Saved ${savedCount} games successfully.`;
+        rowsBox.innerHTML='';
+        rowsBox.appendChild(makeRow());
+        if(typeof refresh==='function') await refresh();
+      }catch(e){
+        msg.textContent='❌ Error: '+e.message;
+      }finally{
+        btn.disabled=false;
+      }
     };
-    await fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
   }
 
   setInterval(()=>{
-    const feat=document.getElementById('pFeatured');
-    if(feat && !document.getElementById('pChristmas')){
-      const lbl=document.createElement('label');
-      lbl.className='toggle';
-      lbl.style.color='#ffd700';
-      lbl.style.fontWeight='700';
-      lbl.innerHTML='<input type="checkbox" id="pChristmas"> 🎄 Show in Christmas Offers (حتى 7 يناير)';
-      feat.parentElement.parentElement.appendChild(lbl);
+    initBulkPanel();
+    const pCat=document.getElementById('pCategory');
+    const bCat=document.getElementById('v63BulkCat');
+    if(pCat && bCat && pCat.options.length>1 && bCat.options.length!==pCat.options.length){
+      const cur=bCat.value;
+      bCat.innerHTML=pCat.innerHTML;
+      bCat.value=cur;
     }
-  },400);
-
-  const _origFetch=window.fetch;
-  window.fetch=async function(url,opts){
-    const u=String(url);
-    let wasProductSave=false,savedProdId=null,wantXmas=false;
-    if(u.includes('/api/admin') && opts?.method==='POST' && opts?.body){
-      try{
-        const p=JSON.parse(opts.body);
-        if(p.type==='product'){
-          wasProductSave=true;
-          savedProdId=p.id||editingProdId;
-          wantXmas=!!document.getElementById('pChristmas')?.checked;
-        }
-      }catch(_){}
-    }
-    const res=await _origFetch.apply(this,arguments);
-    if(u.includes('/api/admin') && (!opts?.method || opts.method==='GET')){
-      try{
-        const d=await res.clone().json();
-        if(d.settings?.[0]) parseXmas(d.settings[0]);
-      }catch(_){}
-    }
-    if(wasProductSave && res.ok){
-      setTimeout(async()=>{
-        if(savedProdId){
-          if(wantXmas) xmasIds.add(String(savedProdId));
-          else xmasIds.delete(String(savedProdId));
-          await saveXmasList();
-        }else if(wantXmas){
-          const r=await _origFetch('/api/admin');
-          const d=await r.json();
-          const newest=(d.products||[]).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at))[0];
-          if(newest){xmasIds.add(String(newest.id));await saveXmasList();}
-        }
-        const cb=document.getElementById('pChristmas');
-        if(cb) cb.checked=false;
-        editingProdId=null;
-      },300);
-    }
-    return res;
-  };
-
-  document.addEventListener('click',e=>{
-    const btn=e.target?.closest('button');
-    if(!btn)return;
-    const oc=btn.getAttribute('onclick')||'';
-    const m=oc.match(/editProduct\(['"]([^'"]+)['"]\)/);
-    if(m){
-      editingProdId=String(m[1]);
-      setTimeout(()=>{
-        const cb=document.getElementById('pChristmas');
-        if(cb) cb.checked=xmasIds.has(editingProdId);
-      },60);
-    }
-    if(btn.id==='cancelProduct'){
-      editingProdId=null;
-      const cb=document.getElementById('pChristmas');
-      if(cb) cb.checked=false;
-    }
-  },true);
+  },500);
 })();
-

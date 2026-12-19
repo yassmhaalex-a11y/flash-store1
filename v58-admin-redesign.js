@@ -1,18 +1,32 @@
-/* V63 Bulk Quick Add with Device Image Upload & Home/Sign/Full Presets */
+/* V64 Upgraded Bulk Quick Add with Timed Sales & Modern UI */
 (()=>{
   const st=document.createElement('style');
   st.textContent=`
-    .v63-bulk-card{border:1.5px solid rgba(255,176,0,.4)!important;background:linear-gradient(180deg,rgba(255,176,0,.05),transparent)!important;margin-bottom:18px}
-    .v63-bulk-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
-    .v63-bulk-row{background:#0b0d12;border:1px solid #262c3a;border-radius:14px;padding:14px;margin-bottom:12px}
-    .v63-bulk-grid{display:grid;grid-template-columns:2fr 1.5fr auto;gap:10px;align-items:center}
-    .v63-opts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:10px;padding-top:10px;border-top:1px dashed #262c3a}
-    .v63-opt-box{background:#131720;border:1px solid #252b38;border-radius:10px;padding:8px 10px}
-    .v63-opt-head{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:13px;cursor:pointer}
-    .v63-opt-inputs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
-    .v63-opt-inputs.hidden{display:none}
-    .v63-opt-inputs input{padding:7px 9px!important;font-size:12px!important}
-    @media(max-width:750px){.v63-bulk-grid{grid-template-columns:1fr}}
+    .v64-bulk-card{border:1.5px solid rgba(255,176,0,.45)!important;background:linear-gradient(180deg,rgba(255,176,0,.06),rgba(15,19,28,.95))!important;margin-bottom:22px;box-shadow:0 18px 45px rgba(0,0,0,.45)}
+    .v64-bulk-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid #262c3a}
+    .v64-bulk-head h2{margin:0;display:flex;align-items:center;gap:8px;font-size:20px}
+    .v64-badge{background:linear-gradient(135deg,#ff3b30,#ffb000);color:#0b0d12;font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px}
+    .v64-global-box{background:#0b0d12;border:1px solid #252b38;border-radius:14px;padding:14px;margin-bottom:16px}
+    .v64-global-title{font-size:12px;font-weight:800;color:#ffb000;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px}
+    .v64-global-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+    .v64-row{background:#10141d;border:1px solid #283040;border-radius:16px;padding:16px;margin-bottom:14px;transition:border-color .2s}
+    .v64-row:hover{border-color:#3b465e}
+    .v64-row-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #1e2430}
+    .v64-row-num{font-weight:800;font-size:13px;color:#ffb000;background:rgba(255,176,0,.1);padding:4px 10px;border-radius:8px}
+    .v64-row-actions{display:flex;align-items:center;gap:12px}
+    .v64-main-grid{display:grid;grid-template-columns:2fr 1.3fr;gap:12px}
+    .v64-opts-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:14px}
+    .v64-opt{background:#0b0d12;border:1.5px solid #222836;border-radius:12px;padding:12px;transition:all .2s}
+    .v64-opt.active{border-color:#ffb000;background:rgba(255,176,0,.04)}
+    .v64-opt-top{display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-weight:800;font-size:14px}
+    .v64-opt-top span{display:flex;align-items:center;gap:8px}
+    .v64-opt-body{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed #252b38}
+    .v64-opt-body.hidden{display:none}
+    .v64-opt-body .wide-field{grid-column:1/-1}
+    .v64-opt-body label{font-size:11px!important;color:#9ca3af;margin-bottom:3px!important}
+    .v64-opt-body input{padding:8px 10px!important;font-size:12px!important;background:#131720!important}
+    .v64-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:10px}
+    @media(max-width:768px){.v64-main-grid{grid-template-columns:1fr}}
   `;
   document.head.appendChild(st);
 
@@ -25,89 +39,132 @@
     return d.url||'';
   }
 
+  let rowCounter=0;
   function makeRow(){
+    rowCounter++;
     const row=document.createElement('div');
-    row.className='v63-bulk-row';
+    row.className='v64-row';
     row.innerHTML=`
-      <div class="v63-bulk-grid">
-        <div><label>Game Name *</label><input class="b-name" placeholder="Example: EA SPORTS FC 26"></div>
-        <div><label>Image (from device)</label><input class="b-file" type="file" accept="image/*"></div>
-        <div style="display:flex;gap:10px;align-items:center;padding-top:18px">
-          <label class="toggle" style="color:#ffd700;font-weight:700"><input type="checkbox" class="b-xmas"> 🎄 Christmas</label>
-          <button type="button" class="small-btn danger b-del">×</button>
+      <div class="v64-row-top">
+        <span class="v64-row-num">🎮 Game #${rowCounter}</span>
+        <div class="v64-row-actions">
+          <label class="toggle" style="color:#ffd700;font-weight:700"><input type="checkbox" class="b-xmas"> 🎄 Christmas Offer</label>
+          <button type="button" class="small-btn danger b-del" title="Remove game">Remove</button>
         </div>
       </div>
-      <div class="v63-opts-grid">
+      <div class="v64-main-grid">
+        <div><label>Game Name *</label><input class="b-name" placeholder="Example: EA SPORTS FC 26"></div>
+        <div><label>Cover Image (from device)</label><input class="b-file" type="file" accept="image/*"></div>
+      </div>
+      <div class="v64-opts-wrap">
         ${['Home','Sign','Full'].map(type=>`
-          <div class="v63-opt-box">
-            <label class="v63-opt-head"><span><input type="checkbox" class="b-opt-chk" data-type="${type}"> ${type}</span><small class="admin-muted">Enable</small></label>
-            <div class="v63-opt-inputs hidden">
-              <input type="number" class="b-opt-price" placeholder="${type} Price">
-              <input type="number" class="b-opt-old" placeholder="Old (opt)">
+          <div class="v64-opt">
+            <label class="v64-opt-top">
+              <span><input type="checkbox" class="b-opt-chk" data-type="${type}"> ${type} Version</span>
+              <small class="admin-muted">Click to enable</small>
+            </label>
+            <div class="v64-opt-body hidden">
+              <div><label>Price (EGP) *</label><input type="number" step="0.01" class="b-opt-price" placeholder="500"></div>
+              <div><label>Old Price (opt)</label><input type="number" step="0.01" class="b-opt-old" placeholder="700"></div>
+              <div class="wide-field"><label>Sale Price (optional)</label><input type="number" step="0.01" class="b-opt-sale" placeholder="Example: 399"></div>
+              <div><label>Sale Starts (opt)</label><input type="datetime-local" class="b-opt-start"></div>
+              <div><label>Sale Ends (opt)</label><input type="datetime-local" class="b-opt-end"></div>
             </div>
           </div>
         `).join('')}
       </div>
     `;
-    row.querySelector('.b-del').onclick=()=>{if(document.querySelectorAll('.v63-bulk-row').length>1)row.remove()};
+    row.querySelector('.b-del').onclick=()=>{
+      if(document.querySelectorAll('.v64-row').length>1) row.remove();
+    };
     row.querySelectorAll('.b-opt-chk').forEach(chk=>{
       chk.onchange=()=>{
-        const box=chk.closest('.v63-opt-box').querySelector('.v63-opt-inputs');
-        box.classList.toggle('hidden',!chk.checked);
-        if(chk.checked) box.querySelector('.b-opt-price')?.focus();
+        const card=chk.closest('.v64-opt');
+        const body=card.querySelector('.v64-opt-body');
+        card.classList.toggle('active',chk.checked);
+        body.classList.toggle('hidden',!chk.checked);
+        if(chk.checked){
+          const gStart=document.getElementById('v64GlobalStart')?.value;
+          const gEnd=document.getElementById('v64GlobalEnd')?.value;
+          if(gStart && !body.querySelector('.b-opt-start').value) body.querySelector('.b-opt-start').value=gStart;
+          if(gEnd && !body.querySelector('.b-opt-end').value) body.querySelector('.b-opt-end').value=gEnd;
+          body.querySelector('.b-opt-price')?.focus();
+        }
       };
     });
     return row;
   }
   function initBulkPanel(){
     const tab=document.querySelector('#tab-products .admin-grid');
-    if(!tab || document.getElementById('v63BulkCard'))return;
+    if(!tab || document.getElementById('v64BulkCard'))return;
     const card=document.createElement('div');
-    card.id='v63BulkCard';
-    card.className='admin-card full v63-bulk-card';
+    card.id='v64BulkCard';
+    card.className='admin-card full v64-bulk-card';
     card.innerHTML=`
-      <div class="section-head">
+      <div class="v64-bulk-head">
         <div>
-          <h2>⚡ Bulk Quick Add (إضافة سريعة بالجملة)</h2>
-          <p class="admin-muted">اختر الكاتجوري والمنصة مرة واحدة، وضيف كذا لعبة بصورهم وأسعار Home / Sign / Full دفعة واحدة.</p>
+          <h2>⚡ Bulk Quick Add <span class="v64-badge">PRO</span></h2>
+          <p class="admin-muted" style="margin:4px 0 0">أضف كذا لعبة بصورهم وأسعار Home / Sign / Full وتوقيت الخصم دفعة واحدة.</p>
         </div>
       </div>
-      <div class="v63-bulk-top">
-        <div><label>Category (للكل)</label><select id="v63BulkCat"><option value="">No category</option></select></div>
-        <div><label>Platform (للكل)</label><input id="v63BulkPlat" value="Xbox" placeholder="Xbox / PlayStation / Steam"></div>
+      <div class="v64-global-box">
+        <div class="v64-global-title">⚙️ Shared Settings (تطبق على كل الألعاب في القائمة)</div>
+        <div class="v64-global-grid">
+          <div><label>Category (الكاتجوري)</label><select id="v64BulkCat"><option value="">No category</option></select></div>
+          <div><label>Platform (المنصة)</label><input id="v64BulkPlat" value="Xbox" placeholder="Xbox / PlayStation / Steam"></div>
+          <div><label>Default Sale Starts (اختياري)</label><input id="v64GlobalStart" type="datetime-local"></div>
+          <div><label>Default Sale Ends (اختياري)</label><input id="v64GlobalEnd" type="datetime-local"></div>
+        </div>
       </div>
-      <div id="v63BulkRows"></div>
-      <div class="admin-actions-row">
-        <button type="button" class="small-btn" id="v63AddRow">+ Add Another Game</button>
-        <button type="button" class="btn" id="v63SaveAll">🚀 Save All Games</button>
-        <span id="v63BulkMsg" class="admin-muted"></span>
+      <div id="v64BulkRows"></div>
+      <div class="v64-footer">
+        <button type="button" class="small-btn" id="v64AddRow">+ Add Another Game</button>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <span id="v64BulkMsg" class="admin-muted"></span>
+          <button type="button" class="btn" id="v64SaveAll">🚀 Save All Games</button>
+        </div>
       </div>
     `;
     tab.insertBefore(card,tab.firstChild);
 
-    const rowsBox=card.querySelector('#v63BulkRows');
+    const rowsBox=card.querySelector('#v64BulkRows');
     rowsBox.appendChild(makeRow());
     rowsBox.appendChild(makeRow());
-    card.querySelector('#v63AddRow').onclick=()=>rowsBox.appendChild(makeRow());
+    card.querySelector('#v64AddRow').onclick=()=>rowsBox.appendChild(makeRow());
 
-    card.querySelector('#v63SaveAll').onclick=async()=>{
-      const msg=card.querySelector('#v63BulkMsg');
-      const btn=card.querySelector('#v63SaveAll');
-      const catId=card.querySelector('#v63BulkCat').value||null;
-      const plat=card.querySelector('#v63BulkPlat').value.trim()||'Xbox';
-      const rows=[...rowsBox.querySelectorAll('.v63-bulk-row')];
+    card.querySelector('#v64SaveAll').onclick=async()=>{
+      const msg=card.querySelector('#v64BulkMsg');
+      const btn=card.querySelector('#v64SaveAll');
+      const catId=card.querySelector('#v64BulkCat').value||null;
+      const plat=card.querySelector('#v64BulkPlat').value.trim()||'Xbox';
+      const gStart=card.querySelector('#v64GlobalStart').value;
+      const gEnd=card.querySelector('#v64GlobalEnd').value;
+      const rows=[...rowsBox.querySelectorAll('.v64-row')];
       const valid=[];
       for(const r of rows){
         const name=r.querySelector('.b-name').value.trim();
         if(!name)continue;
         const opts=[];
-        r.querySelectorAll('.v63-opt-chk:checked').forEach((chk,idx)=>{
-          const box=chk.closest('.v63-opt-box');
+        r.querySelectorAll('.b-opt-chk:checked').forEach((chk,idx)=>{
+          const box=chk.closest('.v64-opt');
           const price=Number(box.querySelector('.b-opt-price').value||0);
           const oldP=Number(box.querySelector('.b-opt-old').value||0);
-          if(price>0) opts.push({name:chk.dataset.type,price,old_price:oldP,sale_price:0,sale_starts_at:null,sale_ends_at:null,image_url:'',requires_account_details:false,sort_order:idx});
+          const saleP=Number(box.querySelector('.b-opt-sale').value||0);
+          const sStart=box.querySelector('.b-opt-start').value||gStart;
+          const sEnd=box.querySelector('.b-opt-end').value||gEnd;
+          if(price>0) opts.push({
+            name:chk.dataset.type,
+            price,
+            old_price:oldP,
+            sale_price:saleP,
+            sale_starts_at:sStart?new Date(sStart).toISOString():null,
+            sale_ends_at:sEnd?new Date(sEnd).toISOString():null,
+            image_url:'',
+            requires_account_details:false,
+            sort_order:idx
+          });
         });
-        if(!opts.length){alert(`Please enable at least one option (Home/Sign/Full) with a price for "${name}".`);return}
+        if(!opts.length){alert(`Please enable at least one version (Home/Sign/Full) with a price for "${name}".`);return}
         valid.push({row:r,name,file:r.querySelector('.b-file').files?.[0]||null,isXmas:r.querySelector('.b-xmas').checked,opts});
       }
       if(!valid.length){alert('Enter at least one game name.');return}
@@ -119,13 +176,20 @@
         for(const item of valid){
           msg.textContent=`Uploading & saving (${savedCount+1}/${valid.length}): ${item.name}...`;
           const imgUrl=item.file?await uploadBulkImg(item.file):'';
-          const minPrice=Math.min(...item.opts.map(o=>o.price));
+          const effectivePrices=item.opts.map(o=>(o.sale_price>0 && o.sale_price<o.price)?o.sale_price:o.price);
+          const minPrice=Math.min(...effectivePrices);
+          const origMinPrice=Math.min(...item.opts.map(o=>o.price));
           const minOld=Math.min(...item.opts.filter(o=>o.old_price>0).map(o=>o.old_price))||0;
+          const hasAnySale=item.opts.some(o=>o.sale_price>0 && o.sale_price<o.price);
           const payload={
             type:'product',name:item.name,platform:plat,category_id:catId,
-            price:minPrice,old_price:minOld,sale_price:0,sale_starts_at:null,sale_ends_at:null,
+            price:origMinPrice,old_price:minOld,
+            sale_price:hasAnySale?minPrice:0,
+            sale_starts_at:gStart?new Date(gStart).toISOString():null,
+            sale_ends_at:gEnd?new Date(gEnd).toISOString():null,
             requires_account_details:false,image_url:imgUrl,images:imgUrl?[imgUrl]:[],
-            description:'',featured:false,best_seller:false,discount_badge:minOld>minPrice,
+            description:'',featured:false,best_seller:false,
+            discount_badge:hasAnySale||(minOld>minPrice),
             active:true,options:item.opts
           };
           const res=await fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload)});
@@ -135,7 +199,6 @@
           savedCount++;
         }
 
-        // Sync Christmas products if any checked
         if(newXmasNames.length){
           const adminRes=await fetch('/api/admin');
           const adminData=await adminRes.json();
@@ -160,6 +223,7 @@
         }
 
         msg.textContent=`✅ Done! Saved ${savedCount} games successfully.`;
+        rowCounter=0;
         rowsBox.innerHTML='';
         rowsBox.appendChild(makeRow());
         if(typeof refresh==='function') await refresh();
@@ -174,7 +238,7 @@
   setInterval(()=>{
     initBulkPanel();
     const pCat=document.getElementById('pCategory');
-    const bCat=document.getElementById('v63BulkCat');
+    const bCat=document.getElementById('v64BulkCat');
     if(pCat && bCat && pCat.options.length>1 && bCat.options.length!==pCat.options.length){
       const cur=bCat.value;
       bCat.innerHTML=pCat.innerHTML;

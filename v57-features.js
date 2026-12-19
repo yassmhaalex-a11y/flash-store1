@@ -1,9 +1,9 @@
 (()=>{'use strict';const KEY='flash_v57_wishlist',REC='flash_v57_recent';const read=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch{return[]}};const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};const id=x=>String(x??'');window.flashToggleWishlist=function(value){const k=id(value);let list=read(KEY).map(id);list=list.includes(k)?list.filter(x=>x!==k):[k,...list];write(KEY,list);window.flashEnhanceCards();window.dispatchEvent(new Event('flash-wishlist-change'))};window.flashEnhanceCards=function(){const saved=new Set(read(KEY).map(id));document.querySelectorAll('[data-wishlist-id]').forEach(b=>{const yes=saved.has(b.dataset.wishlistId);b.classList.toggle('is-saved',yes);b.setAttribute('aria-label',yes?'Remove from wishlist':'Add to wishlist');b.textContent=b.classList.contains('flash-heart-detail')?(yes?'♥ Saved to Wishlist':'♡ Save to Wishlist'):(yes?'♥':'♡')})};window.flashRecordViewed=function(product){if(!product?.id)return;const item={id:id(product.id),name:String(product.name||''),image:String(product.images?.[0]||product.image_url||''),price:Number(product.effective_price??product.price)||0};write(REC,[item,...read(REC).filter(x=>id(x.id)!==item.id)].slice(0,12))};const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));function cards(list){return list.map(x=>`<a class="product-card flash-mini-card" href="/product.html?id=${encodeURIComponent(x.id)}"><img loading="lazy" src="${esc(x.image)}" alt=""><div class="product-info"><h3>${esc(x.name)}</h3>${x.price?`<span class="price">${Number(x.price).toLocaleString()} EGP</span>`:''}<span class="flash-mini-view">View Product →</span></div></a>`).join('')};window.flashRenderRecently=function(products){const section=document.getElementById('recentlyViewed'),target=document.getElementById('recentlyViewedGrid');if(!section||!target)return;const active=new Map((products||[]).filter(x=>x.active!==false).map(x=>[id(x.id),x]));const list=read(REC).filter(x=>active.has(id(x.id))).slice(0,6);section.hidden=!list.length;target.innerHTML=cards(list)};const nav=document.createElement('nav');nav.className='flash-bottom-nav';nav.setAttribute('aria-label','Mobile navigation');const links=[['⌂','Home','/'],['⌕','Search','/search.html'],['♡','Wishlist','/wishlist.html'],['▣','Orders','/account.html#orders'],['🛒','Cart','/checkout.html']];nav.innerHTML=links.map(([icon,label,href])=>`<a href="${href}" ${location.pathname===href?'class="active"':''}><span aria-hidden="true">${icon}</span>${label}</a>`).join('');document.body.appendChild(nav);if(location.pathname==='/wishlist.html'){const root=document.getElementById('wishlistGrid');const load=async()=>{if(!root)return;const ids=new Set(read(KEY).map(id));try{const r=await fetch('/api/store');if(!r.ok)throw Error();const d=await r.json();const items=(d.products||[]).filter(x=>ids.has(id(x.id))&&x.active!==false).map(x=>({id:x.id,name:x.name,image:x.images?.[0]||x.image_url,price:x.effective_price??x.price}));root.innerHTML=items.length?cards(items):'<div class="flash-wishlist-empty">Your wishlist is empty. Explore the store and tap ♡ to save games.</div>'}catch{root.textContent='Could not load wishlist. Please try again.'}};load();window.addEventListener('flash-wishlist-change',load)}window.flashEnhanceCards();if(location.pathname==='/'||location.pathname==='/index.html'){const recent=document.getElementById('recentlyViewed'),grid=document.getElementById('recentlyViewedGrid');if(recent&&grid){const draw=()=>{const list=read(REC).slice(0,6);recent.hidden=!list.length;grid.innerHTML=cards(list)};draw();window.addEventListener('storage',draw)}}})();
-/* Christmas Category, Countdown & Snowfall (Auto-expires Jan 7, 2027) */
+/* Christmas Category, English Countdown, Dedicated Page & Clean Category Scroll (Auto-expires Jan 7, 2027) */
 (()=>{
   const END_DATE=new Date('2027-01-07T23:59:59+02:00').getTime();
 
-  // Always strip [XMAS:...] tag from visible support text
+  // Strip [XMAS:...] tag from visible support text
   setInterval(()=>{
     const st=document.getElementById('supportText');
     if(st && st.textContent.includes('[XMAS:')){
@@ -15,17 +15,25 @@
 
   const st=document.createElement('style');
   st.textContent=`
-    .xmas-bar{background:linear-gradient(90deg,#8b0000,#d92626,#14532d);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;cursor:pointer;position:relative;z-index:1001;border-bottom:1px solid rgba(255,215,0,.35);box-shadow:0 6px 20px rgba(0,0,0,.45)}
+    .xmas-bar{background:linear-gradient(90deg,#8b0000,#d92626,#14532d);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;cursor:pointer;position:relative;z-index:1001;border-bottom:1px solid rgba(255,215,0,.35);box-shadow:0 6px 20px rgba(0,0,0,.45)}
     .xmas-bar:hover{filter:brightness(1.08)}
-    .xmas-title{font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px;direction:rtl}
+    .xmas-title{font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px;letter-spacing:.2px}
     .xmas-timer{display:flex;align-items:center;gap:6px;font-family:monospace;font-weight:800;font-size:13px}
-    .xmas-box{background:rgba(11,13,18,.75);border:1px solid rgba(255,215,0,.45);color:#ffd700;padding:4px 8px;border-radius:8px;min-width:44px;text-align:center}
-    .xmas-box small{display:block;font-size:9px;color:#e5e7eb;font-family:sans-serif;font-weight:600}
-    .xmas-cta{background:#ffd700;color:#0b0d12;font-weight:900;font-size:12px;padding:5px 11px;border-radius:999px;white-space:nowrap}
+    .xmas-box{background:rgba(11,13,18,.78);border:1px solid rgba(255,215,0,.45);color:#ffd700;padding:4px 8px;border-radius:8px;min-width:44px;text-align:center}
+    .xmas-box small{display:block;font-size:9px;color:#e5e7eb;font-family:sans-serif;font-weight:700;letter-spacing:.5px}
+    .xmas-cta{background:#ffd700;color:#0b0d12;font-weight:900;font-size:12px;padding:6px 13px;border-radius:999px;white-space:nowrap;transition:transform .15s}
+    .xmas-bar:hover .xmas-cta{transform:translateX(2px)}
     .xmas-snow-wrap{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden}
     .xmas-flake{position:absolute;top:-20px;color:#fff;user-select:none;opacity:.85;animation:xmasFall linear infinite}
     @keyframes xmasFall{0%{transform:translateY(-20px) translateX(0) rotate(0deg)}50%{transform:translateY(50vh) translateX(18px) rotate(180deg)}100%{transform:translateY(105vh) translateX(-12px) rotate(360deg)}}
     .xmas-cat-card{border:1.5px solid rgba(255,215,0,.55)!important;background:linear-gradient(135deg,rgba(139,0,0,.35),rgba(20,83,45,.35))!important}
+    /* Clean & sleek hero categories scroll */
+    .hero-category-list{max-height:370px!important;overflow-y:auto!important;padding-right:4px;scrollbar-width:thin;scrollbar-color:#2c3446 transparent}
+    .hero-category-list::-webkit-scrollbar{width:5px}
+    .hero-category-list::-webkit-scrollbar-track{background:transparent}
+    .hero-category-list::-webkit-scrollbar-thumb{background:#2c3446;border-radius:999px}
+    .hero-category-list::-webkit-scrollbar-thumb:hover{background:#ffb000}
+    .hero-category-card{padding:9px 11px!important;border-radius:12px!important}
   `;
   document.head.appendChild(st);
 
@@ -46,71 +54,17 @@
   }
   document.body.appendChild(snow);
 
-  // 2. Load Christmas Product IDs
-  let xmasIds=new Set();
-  async function loadXmasIds(){
-    try{
-      const r=await fetch('/api/store',{cache:'no-store'});
-      const d=await r.json();
-      const raw=String(d.settings?.[0]?.support_text||'');
-      const m=raw.match(/\[XMAS:([^\]]*)\]/);
-      xmasIds=new Set(m?m[1].split(',').map(s=>s.trim()).filter(Boolean):[]);
-    }catch(_){}
-  }
-
-  function showChristmasProducts(){
-    const onHome=location.pathname==='/'||location.pathname==='/index.html';
-    if(!onHome){location.href='/?christmas=1';return}
-    if(typeof state!=='undefined' && Array.isArray(state.products)){
-      const xmasList=state.products.filter(p=>p.active!==false && xmasIds.has(String(p.id)));
-      const grid=document.getElementById('productsGrid');
-      const heading=document.getElementById('productHeading');
-      const pag=document.getElementById('productsPagination');
-      if(heading) heading.textContent=`🎄 Christmas Offers (${xmasList.length})`;
-      if(pag) pag.innerHTML='';
-      if(grid && typeof card==='function'){
-        grid.innerHTML=xmasList.map(card).join('')||'<p class="muted">No Christmas offers selected yet.</p>';
-        window.flashEnhanceCards?.();
-      }
-    }
-    document.getElementById('products')?.scrollIntoView({behavior:'smooth'});
-  }
-
-  // 3. Inject Christmas Category Card in Homepage
-  function injectXmasCategory(){
-    const heroCats=document.getElementById('heroCategoriesGrid');
-    if(heroCats && !document.getElementById('xmasHeroCat')){
-      const a=document.createElement('a');
-      a.id='xmasHeroCat';
-      a.href='#products';
-      a.className='hero-category-card xmas-cat-card';
-      a.innerHTML=`<span class="hero-cat-image" style="display:grid;place-items:center;font-size:22px">🎄</span><span><strong>Christmas Offers</strong><small>Special deals until Jan 7</small></span><b>›</b>`;
-      a.onclick=e=>{e.preventDefault();showChristmasProducts()};
-      heroCats.insertBefore(a,heroCats.firstChild);
-    }
-    const mainCats=document.getElementById('categoriesGrid');
-    if(mainCats && !document.getElementById('xmasMainCat')){
-      const a=document.createElement('a');
-      a.id='xmasMainCat';
-      a.href='#products';
-      a.className='category-card xmas-cat-card';
-      a.innerHTML=`<div class="category-cover" style="display:grid;place-items:center;font-size:46px">🎄</div><strong>Christmas Offers</strong><span class="muted">Limited offers until Jan 7</span>`;
-      a.onclick=e=>{e.preventDefault();showChristmasProducts()};
-      mainCats.insertBefore(a,mainCats.firstChild);
-    }
-  }
-
-  // 4. Top Countdown Bar
+  // 2. Top Countdown Bar -> Opens Dedicated Christmas Page
   const bar=document.createElement('div');
   bar.className='xmas-bar';
   bar.setAttribute('role','button');
   bar.setAttribute('tabindex','0');
   bar.innerHTML=`
-    <span class="xmas-title">🎄 عروض الكريسماس شغالة دلوقتي!</span>
+    <span class="xmas-title">🎄 Christmas Offers Live Now!</span>
     <div class="xmas-timer" id="xmasTimer"></div>
-    <span class="xmas-cta">اضغط للعروض ←</span>
+    <span class="xmas-cta">View Offers →</span>
   `;
-  bar.onclick=showChristmasProducts;
+  bar.onclick=()=>location.href='/search.html?christmas=1';
   document.body.insertBefore(bar,document.body.firstChild);
 
   const timerEl=bar.querySelector('#xmasTimer');
@@ -122,21 +76,64 @@
     const m=Math.floor((diff%3600000)/60000);
     const s=Math.floor((diff%60000)/1000);
     timerEl.innerHTML=`
-      <div class="xmas-box">${String(d).padStart(2,'0')}<small>يوم</small></div>
-      <div class="xmas-box">${String(h).padStart(2,'0')}<small>ساعة</small></div>
-      <div class="xmas-box">${String(m).padStart(2,'0')}<small>دقيقة</small></div>
-      <div class="xmas-box">${String(s).padStart(2,'0')}<small>ثانية</small></div>
+      <div class="xmas-box">${String(d).padStart(2,'0')}<small>DAYS</small></div>
+      <div class="xmas-box">${String(h).padStart(2,'0')}<small>HRS</small></div>
+      <div class="xmas-box">${String(m).padStart(2,'0')}<small>MIN</small></div>
+      <div class="xmas-box">${String(s).padStart(2,'0')}<small>SEC</small></div>
     `;
   };
   tick();
   setInterval(tick,1000);
 
-  loadXmasIds().then(()=>{
-    setInterval(injectXmasCategory,600);
-    if(new URLSearchParams(location.search).get('christmas')==='1'){
-      const wait=setInterval(()=>{
-        if(typeof state!=='undefined' && state.products?.length){clearInterval(wait);showChristmasProducts()}
-      },300);
+  // 3. Inject Christmas Category Card in Homepage (Links to /search.html?christmas=1)
+  function injectXmasCategory(){
+    const heroCats=document.getElementById('heroCategoriesGrid');
+    if(heroCats && !document.getElementById('xmasHeroCat')){
+      const a=document.createElement('a');
+      a.id='xmasHeroCat';
+      a.href='/search.html?christmas=1';
+      a.className='hero-category-card xmas-cat-card';
+      a.innerHTML=`<span class="hero-cat-image" style="display:grid;place-items:center;font-size:22px">🎄</span><span><strong>Christmas Offers</strong><small>Special deals until Jan 7</small></span><b>›</b>`;
+      heroCats.insertBefore(a,heroCats.firstChild);
     }
-  });
+    const mainCats=document.getElementById('categoriesGrid');
+    if(mainCats && !document.getElementById('xmasMainCat')){
+      const a=document.createElement('a');
+      a.id='xmasMainCat';
+      a.href='/search.html?christmas=1';
+      a.className='category-card xmas-cat-card';
+      a.innerHTML=`<div class="category-cover" style="display:grid;place-items:center;font-size:46px">🎄</div><strong>Christmas Offers</strong><span class="muted">Limited offers until Jan 7</span>`;
+      mainCats.insertBefore(a,mainCats.firstChild);
+    }
+  }
+  setInterval(injectXmasCategory,500);
+
+  // 4. Dedicated Christmas Page Handler (/search.html?christmas=1)
+  if(location.pathname==='/search.html' && new URLSearchParams(location.search).get('christmas')==='1'){
+    (async()=>{
+      try{
+        const r=await fetch('/api/store',{cache:'no-store'});
+        const d=await r.json();
+        const raw=String(d.settings?.[0]?.support_text||'');
+        const m=raw.match(/\[XMAS:([^\]]*)\]/);
+        const xmasIds=new Set(m?m[1].split(',').map(s=>s.trim()).filter(Boolean):[]);
+        const cats=d.categories||[];
+        const list=(d.products||[]).filter(p=>p.active!==false && xmasIds.has(String(p.id))).map(p=>({...p,category_name:cats.find(c=>String(c.id)===String(p.category_id))?.name||''}));
+        document.title='🎄 Christmas Offers — FLASH STORE';
+        const wait=setInterval(()=>{
+          const head=document.getElementById('heading');
+          const res=document.getElementById('results');
+          if(head && res && typeof products!=='undefined'){
+            clearInterval(wait);
+            products=list;
+            if(typeof render==='function') render('');
+            head.textContent=`🎄 Christmas Offers (${list.length})`;
+            const ey=head.previousElementSibling;
+            if(ey) ey.textContent='LIMITED TIME UNTIL JAN 7';
+          }
+        },150);
+      }catch(_){}
+    })();
+  }
 })();
+

@@ -136,4 +136,14 @@
     })();
   }
 })();
+/* Fix WhatsApp Support Button Link */
+setInterval(()=>{
+  const btn=document.getElementById('supportBtn');
+  if(!btn)return;
+  const href=btn.getAttribute('href')||'';
+  const digits=href.replace(/[^0-9]/g,'');
+  if(digits && !href.includes('wa.me'+String.fromCharCode(47)+digits)){
+    btn.href='https:'+String.fromCharCode(47,47)+'wa.me'+String.fromCharCode(47)+digits;
+  }
+},400);
 

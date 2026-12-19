@@ -145,5 +145,45 @@ setInterval(()=>{
   if(digits && !href.includes('wa.me'+String.fromCharCode(47)+digits)){
     btn.href='https:'+String.fromCharCode(47,47)+'wa.me'+String.fromCharCode(47)+digits;
   }
-},400);
+},400);/* Modern Sleek Pagination Enhancement (Home, Category & Search) */
+(()=>{
+  const st=document.createElement('style');
+  st.textContent=`
+    .admin-pagination{display:flex!important;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:28px 0 10px!important}
+    .flash-pg-btn{min-width:40px;height:40px;padding:0 12px;border-radius:12px;border:1px solid #2b3242;background:#131720;color:#e5e7eb;font-weight:800;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all .2s ease}
+    .flash-pg-btn:hover:not(:disabled){border-color:#ffb000;color:#ffb000;transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+    .flash-pg-btn.active{background:linear-gradient(135deg,#ff3b30,#ffb000);color:#0b0d12;border-color:transparent;box-shadow:0 6px 20px rgba(255,59,48,.35)}
+    .flash-pg-btn:disabled{opacity:.35;cursor:not-allowed}
+    .flash-pg-dots{color:#6b7280;font-weight:800;padding:0 4px;user-select:none}
+  `;
+  document.head.appendChild(st);
+
+  function upgradePagination(){
+    document.querySelectorAll('.admin-pagination').forEach(box=>{
+      const btns=[...box.querySelectorAll('button.small-btn')];
+      if(!btns.length)return;
+      const total=btns.length;
+      const activeIdx=Math.max(0,btns.findIndex(b=>b.classList.contains('active-page')));
+      const cur=activeIdx+1;
+      const fnName=(btns[0].getAttribute('onclick')||'').split('(')[0]||'goProductsPage';
+
+      const pages=[];
+      for(let i=1;i<=total;i++){
+        if(i===1 || i===total || (i>=cur-1 && i<=cur+1)) pages.push(i);
+        else if(pages[pages.length-1]!=='...') pages.push('...');
+      }
+
+      let html=`<button type="button" class="flash-pg-btn" ${cur<=1?'disabled':''} onclick="${fnName}(${cur-1})" aria-label="Previous">‹</button>`;
+      for(const p of pages){
+        if(p==='...') html+=`<span class="flash-pg-dots">•••</span>`;
+        else html+=`<button type="button" class="flash-pg-btn ${p===cur?'active':''}" onclick="${fnName}(${p})">${p}</button>`;
+      }
+      html+=`<button type="button" class="flash-pg-btn" ${cur>=total?'disabled':''} onclick="${fnName}(${cur+1})" aria-label="Next">›</button>`;
+      box.innerHTML=html;
+    });
+  }
+
+  setInterval(upgradePagination,250);
+})();
+
 

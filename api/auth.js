@@ -74,6 +74,44 @@ module.exports=async(req,res)=>{
 
     const body=await readBody(req);
     const email=String(body.email||'').trim().toLowerCase();
+    if(body.mode==='update_profile'){
+      const user=await resolveSession(req,res,root);
+      if(!user)return json(res,401,{error:'Please sign in first.'});
+      const newName=String(body.full_name||'').trim();
+      const newEmail=String(body.email||'').trim().toLowerCase();
+      const newPass=String(body.password||'');
+      if(!newName)return json(res,400,{error:'Full name is required.'});
+      if(!newEmail || !newEmail.includes('@'))return json(res,400,{error:'Enter a valid email address.'});
+      if(newPass && newPass.length<6)return json(res,400,{error:'New password must be at least 6 characters.'});
+
+      const serviceKey=env('SUPABASE_SERVICE_ROLE_KEY');
+      if(serviceKey){
+        const updPayload={email:newEmail,email_confirm:true,user_metadata:{...(user.user_metadata||{}),full_name:newName}};
+        if(newPass) updPayload.password=newPass;
+        const r=await fetch(root+'/auth/v1/admin/users/'+encodeURIComponent(user.id),{
+          method:'PUT',
+          headers:{apikey:serviceKey,Authorization:'Bearer '+serviceKey,'Content-Type':'application/json'},
+          body:JSON.stringify(updPayload)
+        });
+        const d=await r.json().catch(()=>({}));
+        if(!r.ok)return json(res,r.status,{error:d.msg||d.error_description||d.message||'Could not update account.'});
+      }else{
+        const token=cookieToken(req);
+        const updPayload={data:{full_name:newName}};
+        if(newEmail!==user.email) updPayload.email=newEmail;
+        if(newPass) updPayload.password=newPass;
+        const r=await fetch(root+'/auth/v1/user',{
+          method:'PUT',
+          headers:{apikey:env('SUPABASE_ANON_KEY'),Authorization:'Bearer '+token,'Content-Type':'application/json'},
+          body:JSON.stringify(updPayload)
+        });
+        const d=await r.json().catch(()=>({}));
+        if(!r.ok)return json(res,r.status,{error:d.msg||d.error_description||d.message||'Could not update account.'});
+      }
+
+      await supabase().from('profiles').update({full_name:newName,email:newEmail},{id:'eq.'+user.id});
+      return json(res,200,{ok:true,message:'Account updated successfully!'});
+    }
 
     if(body.mode==='forgot'){
       if(!email)return json(res,400,{error:'Enter your email first.'});
@@ -100,7 +138,6 @@ module.exports=async(req,res)=>{
         return json(res,409,{error:'This email is already registered. Please Sign In or use Forgot password.'});
       }
 
-      // Create user via Admin API with email_confirm: true to bypass email verification
       const serviceKey=env('SUPABASE_SERVICE_ROLE_KEY');
       if(serviceKey){
         const adminCreate=await fetch(root+'/auth/v1/admin/users',{
@@ -119,7 +156,6 @@ module.exports=async(req,res)=>{
         if(!signup.ok)return json(res,signup.status,{error:created.msg||created.error_description||created.message||'Signup failed.'});
       }
 
-      // Auto sign-in immediately after creating account
       const login=await fetch(root+'/auth/v1/token?grant_type=password',{
         method:'POST',headers:{apikey:env('SUPABASE_ANON_KEY'),'Content-Type':'application/json'},
         body:JSON.stringify({email,password})

@@ -165,4 +165,85 @@
     });
   }
   setInterval(upgradeProductCards,350);
+})();/* V66 Account Profile Editor (Change Name, Email & Password on account.html) */
+(()=>{
+  if(location.pathname!=='/account.html')return;
+  async function injectProfileEditor(){
+    try{
+      const r=await fetch('/api/auth?mode=me',{credentials:'same-origin',cache:'no-store'});
+      if(!r.ok)return;
+      const u=await r.json();
+      if(!u?.email || document.getElementById('v66ProfileCard'))return;
+      const main=document.querySelector('main')||document.body;
+      const card=document.createElement('section');
+      card.id='v66ProfileCard';
+      card.style.cssText='max-width:720px;margin:24px auto 0;background:#131720;border:1px solid #2b3242;border-radius:20px;padding:22px;box-shadow:0 15px 40px rgba(0,0,0,.45)';
+      card.innerHTML=`
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #232936">
+          <div>
+            <span class="eyebrow">MY ACCOUNT</span>
+            <h2 style="margin:4px 0 0;font-size:20px">Profile & Security Settings</h2>
+          </div>
+          <button type="button" id="v66SignOut" class="small-btn" style="border-color:#dc2626;color:#ff6b6b">🚪 Sign Out</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:#9ca3af">Full Name</label>
+            <input id="v66Name" value="${String(u.full_name||'').replace(/"/g,'&quot;')}" style="width:100%;padding:11px;border-radius:10px;border:1px solid #2c3344;background:#0b0d12;color:#fff">
+          </div>
+          <div>
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:#9ca3af">Email Address</label>
+            <input id="v66Email" type="email" value="${String(u.email||'').replace(/"/g,'&quot;')}" style="width:100%;padding:11px;border-radius:10px;border:1px solid #2c3344;background:#0b0d12;color:#fff">
+          </div>
+          <div style="grid-column:1/-1">
+            <label style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:#9ca3af">New Password (leave empty to keep current password)</label>
+            <input id="v66Pass" type="password" placeholder="Enter new password (min 6 chars)" style="width:100%;padding:11px;border-radius:10px;border:1px solid #2c3344;background:#0b0d12;color:#fff">
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap">
+          <button type="button" id="v66Save" class="btn">Save Changes</button>
+          <span id="v66Msg" style="font-size:13px;font-weight:700"></span>
+        </div>
+      `;
+      main.insertBefore(card,main.firstChild);
+
+      card.querySelector('#v66SignOut').onclick=async()=>{
+        await fetch('/api/auth',{method:'DELETE'});
+        location.reload();
+      };
+      card.querySelector('#v66Save').onclick=async()=>{
+        const btn=card.querySelector('#v66Save');
+        const msg=card.querySelector('#v66Msg');
+        btn.disabled=true;
+        msg.style.color='#ffb000';
+        msg.textContent='Saving...';
+        try{
+          const res=await fetch('/api/auth',{
+            method:'POST',
+            headers:{'content-type':'application/json'},
+            credentials:'same-origin',
+            body:JSON.stringify({
+              mode:'update_profile',
+              full_name:card.querySelector('#v66Name').value.trim(),
+              email:card.querySelector('#v66Email').value.trim(),
+              password:card.querySelector('#v66Pass').value
+            })
+          });
+          const data=await res.json().catch(()=>({}));
+          if(!res.ok)throw Error(data.error||'Update failed');
+          msg.style.color='#22c55e';
+          msg.textContent='✓ '+data.message;
+          card.querySelector('#v66Pass').value='';
+        }catch(e){
+          msg.style.color='#ff6b6b';
+          msg.textContent='✕ '+e.message;
+        }finally{
+          btn.disabled=false;
+        }
+      };
+    }catch(_){}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',injectProfileEditor);
+  else injectProfileEditor();
 })();
+

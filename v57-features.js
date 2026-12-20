@@ -172,4 +172,140 @@ setInterval(()=>{
       else actions.innerHTML=`<button type="button" class="small-btn v65-add-btn" onclick="event.stopPropagation();v65QuickCart('${prodId.replace(/'/g,"\\'")}',false)">+ Cart</button><button type="button" class="btn v65-buy-btn" onclick="event.stopPropagation();v65QuickCart('${prodId.replace(/'/g,"\\'")}',true)">BUY NOW</button>`;
     });
   },350);
+})();/* V68 Mobile Header/Dropdown Polish, Sleek Bottom Nav & Glassmorphic Order-Game Popup */
+(()=>{
+  const st=document.createElement('style');
+  st.textContent=`
+    /* 1. Fix Mobile Header & Keep Stars Next to Brand */
+    @media(max-width:768px){
+      .header-main{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;flex-wrap:nowrap!important;padding:10px 12px!important}
+      .header-main .brand{font-size:16px!important;white-space:nowrap!important;flex-shrink:0!important}
+      #flashRating,#flashRatingDesktop{font-size:12px!important;letter-spacing:0!important;white-space:nowrap!important;flex-shrink:0!important;margin-right:auto!important}
+      .header-actions{display:flex!important;align-items:center!important;gap:6px!important;flex-shrink:0!important}
+      .header-actions > a{padding:6px 8px!important;font-size:12px!important;white-space:nowrap!important}
+      .flash-acc-btn{padding:6px 9px!important;font-size:12px!important;white-space:nowrap!important}
+      /* Fix Mobile My Account Dropdown Overflow */
+      .flash-acc-drop{position:fixed!important;top:62px!important;right:12px!important;left:auto!important;width:min(280px,calc(100vw - 24px))!important;max-height:80vh!important;overflow-y:auto!important;z-index:999999!important}
+    }
+
+    /* 2. Upgrade Mobile Bottom Navigation Bar */
+    .flash-bottom-nav{
+      background:rgba(15,19,28,.88)!important;
+      backdrop-filter:blur(16px)!important;
+      -webkit-backdrop-filter:blur(16px)!important;
+      border-top:1px solid rgba(255,176,0,.25)!important;
+      padding:8px 6px calc(8px + env(safe-area-inset-bottom))!important;
+      box-shadow:0 -10px 30px rgba(0,0,0,.65)!important;
+      gap:4px!important
+    }
+    .flash-bottom-nav a{
+      border-radius:12px!important;
+      padding:6px 4px!important;
+      font-size:11px!important;
+      font-weight:700!important;
+      color:#9ca3af!important;
+      transition:all .2s ease!important
+    }
+    .flash-bottom-nav a span{
+      font-size:18px!important;
+      margin-bottom:2px!important;
+      display:block!important;
+      transition:transform .2s ease!important
+    }
+    .flash-bottom-nav a.active{
+      background:linear-gradient(135deg,rgba(255,59,48,.18),rgba(255,176,0,.18))!important;
+      color:#ffb000!important;
+      border:1px solid rgba(255,176,0,.35)!important
+    }
+    .flash-bottom-nav a.active span{transform:translateY(-2px) scale(1.1)}
+
+    /* 3. Glassmorphic Large "Order Game" Popup */
+    #gamePromo.flash-promo{
+      background:rgba(6,8,13,.78)!important;
+      backdrop-filter:blur(10px)!important;
+      -webkit-backdrop-filter:blur(10px)!important;
+      padding:18px!important;
+      z-index:99999!important
+    }
+    #gamePromo .flash-promo-card{
+      width:min(480px,100%)!important;
+      background:linear-gradient(160deg,rgba(24,30,44,.92),rgba(12,15,23,.96))!important;
+      backdrop-filter:blur(20px)!important;
+      border:1.5px solid rgba(255,176,0,.45)!important;
+      border-radius:26px!important;
+      padding:32px 24px 26px!important;
+      box-shadow:0 28px 80px rgba(0,0,0,.85),0 0 40px rgba(255,59,48,.15)!important;
+      text-align:center!important;
+      position:relative!important;
+      overflow:hidden!important
+    }
+    #gamePromo .flash-promo-card::before{
+      content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);
+      width:220px;height:120px;background:radial-gradient(circle,rgba(255,176,0,.28),transparent 70%);
+      pointer-events:none
+    }
+    #gamePromo .flash-promo-close{
+      position:absolute!important;top:14px!important;right:14px!important;
+      width:36px!important;height:36px!important;border-radius:12px!important;
+      background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.15)!important;
+      color:#fff!important;font-size:20px!important;cursor:pointer!important
+    }
+    .v68-promo-badge{
+      display:inline-block;background:rgba(255,176,0,.15);border:1px solid rgba(255,176,0,.4);
+      color:#ffb000;font-size:11px;font-weight:800;padding:4px 12px;border-radius:999px;
+      letter-spacing:.6px;margin-bottom:12px
+    }
+    .v68-promo-icon{
+      width:74px;height:74px;margin:0 auto 14px;border-radius:22px;
+      background:linear-gradient(135deg,#ff3b30,#ffb000);display:grid;place-items:center;
+      font-size:38px;box-shadow:0 12px 30px rgba(255,59,48,.35)
+    }
+    #gamePromo h2{font-size:23px!important;margin:0 0 8px!important;color:#fff!important;line-height:1.3!important}
+    .v68-promo-sub{color:#cbd5e1!important;font-size:14px!important;line-height:1.6!important;margin:0 0 18px!important}
+    .v68-promo-perks{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px;
+      background:rgba(11,13,18,.6);border:1px solid rgba(255,255,255,.08);
+      border-radius:14px;padding:10px 8px;font-size:11px;color:#e5e7eb;font-weight:700
+    }
+    .v68-promo-perks div span{display:block;font-size:16px;margin-bottom:3px}
+    #gamePromo .btn{
+      width:100%!important;padding:14px!important;font-size:15px!important;
+      border-radius:14px!important;font-weight:900!important;letter-spacing:.4px!important;
+      box-shadow:0 10px 25px rgba(255,59,48,.35)!important
+    }
+  `;
+  document.head.appendChild(st);
+  // Upgrade "Order Game" Popup Content into Glassmorphic Rich Card
+  function upgradeGamePromo(){
+    const card=document.querySelector('#gamePromo .flash-promo-card');
+    if(!card || card.dataset.v68Done)return;
+    card.dataset.v68Done='1';
+    const closeBtn=card.querySelector('#closeGamePromo');
+    card.innerHTML=`
+      <button aria-label="Close" class="flash-promo-close" id="closeGamePromo">×</button>
+      <div class="v68-promo-badge">SPECIAL GAME REQUEST</div>
+      <div class="v68-promo-icon">🎮</div>
+      <h2>Can't Find Your Game?</h2>
+      <p class="v68-promo-sub">Tell us the game name and version (Home, Sign, or Full) and we'll provide it for you at the best price in Egypt!</p>
+      <div class="v68-promo-perks">
+        <div><span>⚡</span>Fast Delivery</div>
+        <div><span>💎</span>Best Price</div>
+        <div><span>🔔</span>Instant Alert</div>
+      </div>
+      <a class="btn" href="/order-game.html">ORDER YOUR GAME NOW →</a>
+    `;
+    const newClose=card.querySelector('#closeGamePromo');
+    if(newClose){
+      newClose.onclick=()=>{
+        const popup=document.getElementById('gamePromo');
+        if(popup) popup.hidden=true;
+        sessionStorage.setItem('flashGamePopupClosed','1');
+      };
+    }
+  }
+
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',upgradeGamePromo);
+  else upgradeGamePromo();
+  setInterval(upgradeGamePromo,500);
 })();
+

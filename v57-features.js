@@ -307,95 +307,77 @@ setInterval(()=>{
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',upgradeGamePromo);
   else upgradeGamePromo();
   setInterval(upgradeGamePromo,500);
-})();/* V69 Fix Duplicate Mobile Stars & Modern Mobile Orders Layout */
+})();/* V70 Clean Mobile Header (Single Star Rating, Hide Top Search Bar, Better Orders Icon) */
 (()=>{
   const st=document.createElement('style');
   st.textContent=`
-    /* 1. Hide duplicate stars on mobile (keep only lit stars next to brand) */
     @media(max-width:768px){
-      #flashRating{display:none!important}
-      #flashRatingDesktop{display:inline-flex!important;font-size:13px!important;margin-right:auto!important}
-    }
-
-    /* 2. Transform Orders Table into Sleek Mobile Cards on account.html */
-    @media(max-width:768px){
-      body:has(#ordersBody) table,
-      body:has(#ordersList) table,
-      #orders table, .orders-table{
-        display:block!important;
-        width:100%!important;
-        border:0!important;
-        background:transparent!important
-      }
-      body:has(#ordersBody) thead,
-      body:has(#ordersList) thead,
-      #orders thead, .orders-table thead{
+      /* 1. Hide all duplicate star elements on mobile */
+      #flashRating, #flashRatingDesktop, .flash-brand-four-stars{
         display:none!important
       }
-      body:has(#ordersBody) tbody,
-      body:has(#ordersList) tbody,
-      #orders tbody, .orders-table tbody{
-        display:grid!important;
-        gap:14px!important;
-        width:100%!important
+      /* 2. Hide bulky search bar on mobile homepage (since bottom nav has Search button) */
+      body:has(#hero) .search-wrap{
+        display:none!important
       }
-      body:has(#ordersBody) tbody tr,
-      body:has(#ordersList) tbody tr,
-      #orders tbody tr, .orders-table tbody tr{
-        display:flex!important;
-        flex-direction:column!important;
-        gap:8px!important;
-        background:#131720!important;
-        border:1px solid #2b3242!important;
-        border-radius:16px!important;
-        padding:14px 16px!important;
-        box-shadow:0 10px 25px rgba(0,0,0,.45)!important;
-        width:100%!important
-      }
-      body:has(#ordersBody) tbody td,
-      body:has(#ordersList) tbody td,
-      #orders tbody td, .orders-table tbody td{
+      /* 3. Clean single-line mobile header */
+      .header-main{
         display:flex!important;
         align-items:center!important;
         justify-content:space-between!important;
-        gap:10px!important;
-        padding:6px 0!important;
-        border-bottom:1px solid rgba(255,255,255,.06)!important;
-        font-size:13px!important;
-        text-align:right!important;
-        width:100%!important
+        gap:8px!important;
+        padding:10px 12px!important
       }
-      body:has(#ordersBody) tbody td:last-child,
-      body:has(#ordersList) tbody td:last-child,
-      #orders tbody td:last-child, .orders-table tbody td:last-child{
-        border-bottom:0!important;
-        padding-top:10px!important
+      .header-main .brand{
+        font-size:17px!important;
+        font-weight:900!important;
+        letter-spacing:.3px!important
       }
-      body:has(#ordersBody) tbody td::before,
-      body:has(#ordersList) tbody td::before,
-      #orders tbody td::before, .orders-table tbody td::before{
-        content:attr(data-label);
-        font-weight:700;
-        color:#9ca3af;
-        font-size:12px;
-        text-align:left
+      .v70-mobile-star{
+        display:inline-flex!important;
+        align-items:center!important;
+        gap:4px!important;
+        background:rgba(255,176,0,.14)!important;
+        border:1px solid rgba(255,176,0,.35)!important;
+        color:#ffb000!important;
+        font-size:12px!important;
+        font-weight:800!important;
+        padding:4px 8px!important;
+        border-radius:8px!important;
+        text-decoration:none!important;
+        margin-right:auto!important
       }
+    }
+    @media(min-width:769px){
+      .v70-mobile-star{display:none!important}
     }
   `;
   document.head.appendChild(st);
 
-  // Auto-populate data-label on table cells from table headers for mobile cards
-  setInterval(()=>{
-    document.querySelectorAll('table').forEach(tbl=>{
-      const headers=[...tbl.querySelectorAll('thead th')].map(th=>th.textContent.trim());
-      if(!headers.length)return;
-      tbl.querySelectorAll('tbody tr').forEach(tr=>{
-        [...tr.children].forEach((td,i)=>{
-          if(headers[i] && !td.getAttribute('data-label')) td.setAttribute('data-label',headers[i]);
-        });
-      });
-    });
-  },400);
+  function polishMobileUI(){
+    // Add single clean star badge next to brand on mobile
+    const brand=document.querySelector('.header-main .brand');
+    if(brand && !document.getElementById('v70MobileStar')){
+      const badge=document.createElement('a');
+      badge.id='v70MobileStar';
+      badge.href='/reviews.html';
+      badge.className='v70-mobile-star';
+      badge.innerHTML='⭐ 5.0';
+      brand.insertAdjacentElement('afterend',badge);
+    }
+
+    // Replace ugly Orders icon (▣) in mobile bottom nav with sleek shopping bag icon
+    const ordersLink=document.querySelector('.flash-bottom-nav a[href*="orders"]');
+    if(ordersLink && !ordersLink.dataset.v70Icon){
+      ordersLink.dataset.v70Icon='1';
+      ordersLink.innerHTML='<span aria-hidden="true">🛍️</span>Orders';
+    }
+  }
+
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',polishMobileUI);
+  else polishMobileUI();
+  setInterval(polishMobileUI,400);
 })();
+
 
 

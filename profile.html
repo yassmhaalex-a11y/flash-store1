@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Account Settings — FLASH STORE</title>
+  <link rel="stylesheet" href="/style.css">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="stylesheet" href="/v56-beta.css?v=1">
+  <link rel="stylesheet" href="/v57.css?v=1">
+</head>
+<body>
+  <header class="header">
+    <div class="header-main">
+      <a class="brand" href="/">FLASH STORE</a>
+      <nav class="header-actions">
+        <a href="/">Store</a>
+        <a href="/account.html#orders">My Orders</a>
+        <a href="/checkout.html">Cart <b id="cartCount">0</b></a>
+        <a href="/profile.html" id="accountLink">My Account</a>
+      </nav>
+    </div>
+    <nav class="desktop-nav">
+      <a href="/">Store</a>
+      <a href="/account.html#orders">My Orders</a>
+      <a href="/wishlist.html">♡ Wishlist</a>
+      <a href="/checkout.html">Cart <b id="cartCountDesktop">0</b></a>
+      <a href="/profile.html" id="accountLinkDesktop">My Account</a>
+    </nav>
+  </header>
+
+  <main class="section">
+    <div style="max-width:680px;margin:10px auto;background:#131720;border:1px solid #2b3242;border-radius:22px;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.5)">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid #232936">
+        <div>
+          <span class="eyebrow">ACCOUNT SETTINGS</span>
+          <h1 style="margin:4px 0 0;font-size:24px">Profile & Security</h1>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a href="/account.html#orders" class="small-btn">📦 My Orders</a>
+          <button type="button" id="profSignOut" class="small-btn" style="border-color:#dc2626;color:#ff6b6b">🚪 Sign Out</button>
+        </div>
+      </div>
+
+      <p id="profLoading" class="muted">Loading your account details...</p>
+
+      <form id="profForm" style="display:none;grid-template-columns:1fr;gap:15px">
+        <div>
+          <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#d1d5db">Full Name</label>
+          <input id="profName" required style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid #2c3344;background:#0b0d12;color:#fff;font-size:15px">
+        </div>
+        <div>
+          <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#d1d5db">Email Address</label>
+          <input id="profEmail" type="email" required style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid #2c3344;background:#0b0d12;color:#fff;font-size:15px">
+        </div>
+        <div>
+          <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#d1d5db">New Password <span class="muted" style="font-weight:400">(leave empty to keep current password)</span></label>
+          <input id="profPass" type="password" placeholder="Enter new password (min 6 characters)" style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid #2c3344;background:#0b0d12;color:#fff;font-size:15px">
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;margin-top:6px;flex-wrap:wrap">
+          <button type="submit" id="profSave" class="btn">Save Changes</button>
+          <span id="profMsg" style="font-size:14px;font-weight:700"></span>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="/v57-features.js"></script>
+  <script src="/v60-session.js"></script>
+  <script>
+    (async()=>{
+      const loading=document.getElementById('profLoading');
+      const form=document.getElementById('profForm');
+      try{
+        const r=await fetch('/api/auth?mode=me',{credentials:'same-origin',cache:'no-store'});
+        if(!r.ok){location.href='/account.html';return}
+        const u=await r.json();
+        document.getElementById('profName').value=u.full_name||'';
+        document.getElementById('profEmail').value=u.email||'';
+        loading.style.display='none';
+        form.style.display='grid';
+      }catch(_){location.href='/account.html'}
+
+      document.getElementById('profSignOut').onclick=async()=>{
+        await fetch('/api/auth',{method:'DELETE'});
+        location.href='/';
+      };
+
+      form.onsubmit=async e=>{
+        e.preventDefault();
+        const btn=document.getElementById('profSave');
+        const msg=document.getElementById('profMsg');
+        btn.disabled=true;
+        msg.style.color='#ffb000';
+        msg.textContent='Saving changes...';
+        try{
+          const res=await fetch('/api/auth',{
+            method:'POST',
+            headers:{'content-type':'application/json'},
+            credentials:'same-origin',
+            body:JSON.stringify({
+              mode:'update_profile',
+              full_name:document.getElementById('profName').value.trim(),
+              email:document.getElementById('profEmail').value.trim(),
+              password:document.getElementById('profPass').value
+            })
+          });
+          const data=await res.json().catch(()=>({}));
+          if(!res.ok)throw Error(data.error||'Update failed');
+          msg.style.color='#22c55e';
+          msg.textContent='✓ '+data.message;
+          document.getElementById('profPass').value='';
+        }catch(err){
+          msg.style.color='#ff6b6b';
+          msg.textContent='✕ '+err.message;
+        }finally{
+          btn.disabled=false;
+        }
+      };
+    })();
+  </script>
+</body>
+</html>

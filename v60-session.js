@@ -52,3 +52,34 @@
   loadUser();
   setInterval(applyMenu,500);
 })();
+/* Fix Wishlist Loader */
+(()=>{
+  if(location.pathname!=='/wishlist.html')return;
+  const root=document.getElementById('wishlistGrid');
+  if(!root)return;
+  const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+  async function renderWish(){
+    let ids=[];
+    try{ids=JSON.parse(localStorage.getItem('flash_v57_wishlist')||'[]').map(String)}catch(_){}
+    if(!ids.length){
+      root.innerHTML='<div class="flash-wishlist-empty">Your wishlist is empty. Explore the store and tap ♡ to save games.</div>';
+      return;
+    }
+    try{
+      const r=await fetch('/api/store',{cache:'no-store'});
+      const d=await r.json();
+      const set=new Set(ids);
+      const items=(d.products||[]).filter(x=>set.has(String(x.id))&&x.active!==false);
+      root.innerHTML=items.length?items.map(x=>{
+        const opts=x.options||[];
+        const price=opts.length?Math.min(...opts.map(o=>Number(o.effective_price??o.price))):Number(x.effective_price??x.price||0);
+        const img=(x.images||[])[0]||x.image_url||'';
+        return `<a class="product-card flash-mini-card" href="/product.html?id=${encodeURIComponent(x.id)}"><img loading="lazy" src="${esc(img)}" alt=""><div class="product-info"><h3>${esc(x.name)}</h3>${price?`<span class="price">${price.toLocaleString()} EGP</span>`:''}<span class="flash-mini-view">View Product →</span></div></a>`;
+      }).join(''):'<div class="flash-wishlist-empty">Your wishlist is empty. Explore the store and tap ♡ to save games.</div>';
+    }catch(_){
+      root.textContent='Could not load wishlist. Please try again.';
+    }
+  }
+  renderWish();
+  window.addEventListener('flash-wishlist-change',renderWish);
+})();

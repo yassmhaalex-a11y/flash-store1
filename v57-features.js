@@ -552,7 +552,62 @@ setInterval(()=>{
   setInterval(()=>{
     document.querySelectorAll('#v71StarPill').forEach(el=>el.remove());
   },200);
+})();/* V74 Keep ONLY the "5.0" Pill & Hide All 5-Star Rows on Mobile */
+(()=>{
+  const s=document.createElement('style');
+  s.textContent=`
+    @media(max-width:768px){
+      #flashRating, #flashRatingDesktop, .flash-brand-four-stars, .header-actions a[href*="reviews"], #v70MobileStar, .v70-mobile-star{
+        display:none!important;
+      }
+      #v71StarPill{
+        display:inline-flex!important;
+        align-items:center!important;
+        justify-content:center!important;
+        flex-direction:row!important;
+        gap:4px!important;
+        white-space:nowrap!important;
+        font-size:12px!important;
+        font-weight:800!important;
+        padding:4px 9px!important;
+        margin-right:auto!important;
+        flex-shrink:0!important;
+        width:auto!important;
+        height:auto!important;
+      }
+      .header-main{
+        display:flex!important;
+        align-items:center!important;
+        justify-content:space-between!important;
+        gap:6px!important;
+        padding:8px 10px!important;
+        max-width:100vw!important;
+      }
+      .header-main .brand{
+        font-size:15px!important;
+        white-space:nowrap!important;
+        flex-shrink:0!important;
+      }
+      .header-actions{
+        display:flex!important;
+        align-items:center!important;
+        gap:5px!important;
+        flex-shrink:0!important;
+      }
+      .flash-acc-btn{
+        padding:6px 8px!important;
+        font-size:11px!important;
+        white-space:nowrap!important;
+      }
+    }
+  `;
+  document.head.appendChild(s);
+
+  setInterval(()=>{
+    document.querySelectorAll('#v70MobileStar, .v70-mobile-star, #flashRatingDesktop, .flash-brand-four-stars').forEach(el=>el.remove());
+  },200);
 })();
+
 
 
 

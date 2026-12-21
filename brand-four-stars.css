@@ -1,8 +1,42 @@
-@media(max-width:768px){
-  #flashRating, #flashRatingDesktop, .flash-brand-four-stars{
-    display:none !important;
-    visibility:hidden !important;
-    width:0 !important;
-    overflow:hidden !important;
+/* Desktop (PC) Sleek 5-Star Rating */
+@media (min-width: 769px) {
+  #flashRating,
+  #flashRatingDesktop {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    font-size: 16px;
+    letter-spacing: 2px;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.2);
+    text-decoration: none;
+    vertical-align: middle;
+    margin-left: 8px;
+  }
+
+  .flash-stars-empty {
+    color: rgba(255, 255, 255, 0.22);
+  }
+
+  .flash-stars-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    color: #ffb000;
+    text-shadow: 0 0 10px rgba(255, 176, 0, 0.45);
+  }
+}
+
+/* Mobile: Hide 5-Star Rows (Keep only the clean "★ 5.0" pill) */
+@media (max-width: 768px) {
+  #flashRating,
+  #flashRatingDesktop,
+  .flash-brand-four-stars {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    overflow: hidden !important;
   }
 }

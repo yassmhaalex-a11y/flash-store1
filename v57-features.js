@@ -527,7 +527,33 @@ setInterval(()=>{
     const pills=document.querySelectorAll('#v71StarPill');
     if(pills.length>1) pills.forEach((el,i)=>{if(i>0)el.remove()});
   },200);
+})();/* V73 Keep ONLY Single-Line Star Badge on Mobile */
+(()=>{
+  const s=document.createElement('style');
+  s.textContent=`
+    @media(max-width:768px){
+      #v71StarPill, #flashRating, #flashRatingDesktop, .flash-brand-four-stars, .header-actions a[href*="reviews"]{
+        display:none!important;
+      }
+      #v70MobileStar{
+        display:inline-flex!important;
+        align-items:center!important;
+        flex-direction:row!important;
+        white-space:nowrap!important;
+        font-size:12px!important;
+        padding:4px 8px!important;
+        margin-right:auto!important;
+        flex-shrink:0!important;
+      }
+    }
+  `;
+  document.head.appendChild(s);
+
+  setInterval(()=>{
+    document.querySelectorAll('#v71StarPill').forEach(el=>el.remove());
+  },200);
 })();
+
 
 
 

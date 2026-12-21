@@ -1,41 +1,51 @@
-(()=>{'use strict';const KEY='flash_v57_wishlist',REC='flash_v57_recent';const read=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch{return[]}};const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};const id=x=>String(x??'');window.flashToggleWishlist=function(value){const k=id(value);let list=read(KEY).map(id);list=list.includes(k)?list.filter(x=>x!==k):[k,...list];write(KEY,list);window.flashEnhanceCards();window.dispatchEvent(new Event('flash-wishlist-change'))};window.flashEnhanceCards=function(){const saved=new Set(read(KEY).map(id));document.querySelectorAll('[data-wishlist-id]').forEach(b=>{const yes=saved.has(b.dataset.wishlistId);b.classList.toggle('is-saved',yes);b.setAttribute('aria-label',yes?'Remove from wishlist':'Add to wishlist');b.textContent=b.classList.contains('flash-heart-detail')?(yes?'♥ Saved to Wishlist':'♡ Save to Wishlist'):(yes?'♥':'♡')})};window.flashRecordViewed=function(product){if(!product?.id)return;const item={id:id(product.id),name:String(product.name||''),image:String(product.images?.[0]||product.image_url||''),price:Number(product.effective_price??product.price)||0};write(REC,[item,...read(REC).filter(x=>id(x.id)!==item.id)].slice(0,12))};const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));function cards(list){return list.map(x=>`<a class="product-card flash-mini-card" href="/product.html?id=${encodeURIComponent(x.id)}"><img loading="lazy" src="${esc(x.image)}" alt=""><div class="product-info"><h3>${esc(x.name)}</h3>${x.price?`<span class="price">${Number(x.price).toLocaleString()} EGP</span>`:''}<span class="flash-mini-view">View Product →</span></div></a>`).join('')};window.flashRenderRecently=function(products){const section=document.getElementById('recentlyViewed'),target=document.getElementById('recentlyViewedGrid');if(!section||!target)return;const active=new Map((products||[]).filter(x=>x.active!==false).map(x=>[id(x.id),x]));const list=read(REC).filter(x=>active.has(id(x.id))).slice(0,6);section.hidden=!list.length;target.innerHTML=cards(list)};const nav=document.createElement('nav');nav.className='flash-bottom-nav';nav.setAttribute('aria-label','Mobile navigation');const links=[['⌂','Home','/'],['⌕','Search','/search.html'],['♡','Wishlist','/wishlist.html'],['🛍️','Orders','/account.html#orders'],['🛒','Cart','/checkout.html']];nav.innerHTML=links.map(([icon,label,href])=>`<a href="${href}" ${location.pathname===href?'class="active"':''}><span aria-hidden="true">${icon}</span>${label}</a>`).join('');document.body.appendChild(nav);if(location.pathname==='/wishlist.html'){const root=document.getElementById('wishlistGrid');const load=async()=>{if(!root)return;const ids=new Set(read(KEY).map(id));try{const r=await fetch('/api/store');if(!r.ok)throw Error();const d=await r.json();const items=(d.products||[]).filter(x=>ids.has(id(x.id))&&x.active!==false).map(x=>({id:x.id,name:x.name,image:x.images?.[0]||x.image_url,price:x.effective_price??x.price}));root.innerHTML=items.length?cards(items):'<div class="flash-wishlist-empty">Your wishlist is empty. Explore the store and tap ♡ to save games.</div>'}catch{root.textContent='Could not load wishlist. Please try again.'}};load();window.addEventListener('flash-wishlist-change',load)}window.flashEnhanceCards();if(location.pathname==='/'||location.pathname==='/index.html'){const recent=document.getElementById('recentlyViewed'),grid=document.getElementById('recentlyViewedGrid');if(recent&&grid){const draw=()=>{const list=read(REC).slice(0,6);recent.hidden=!list.length;grid.innerHTML=cards(list)};draw();window.addEventListener('storage',draw)}}})();
-
-/* Christmas Category, Countdown & Snowfall (Auto-expires Jan 7, 2027) */
+(()=>{'use strict';
+const KEY='flash_v57_wishlist',REC='flash_v57_recent';
+const read=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(v)?v:[]}catch{return[]}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const id=x=>String(x??'');
+window.flashToggleWishlist=function(value){const k=id(value);let list=read(KEY).map(id);list=list.includes(k)?list.filter(x=>x!==k):[k,...list];write(KEY,list);window.flashEnhanceCards();window.dispatchEvent(new Event('flash-wishlist-change'))};
+window.flashEnhanceCards=function(){const saved=new Set(read(KEY).map(id));document.querySelectorAll('[data-wishlist-id]').forEach(b=>{const yes=saved.has(b.dataset.wishlistId);b.classList.toggle('is-saved',yes);b.textContent=b.classList.contains('flash-heart-detail')?(yes?'♥ Saved to Wishlist':'♡ Save to Wishlist'):(yes?'♥':'♡')})};
+window.flashRecordViewed=function(product){if(!product?.id)return;const item={id:id(product.id),name:String(product.name||''),image:String(product.images?.[0]||product.image_url||''),price:Number(product.effective_price??product.price)||0};write(REC,[item,...read(REC).filter(x=>id(x.id)!==item.id)].slice(0,12))};
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+function cards(list){return list.map(x=>`<a class="product-card flash-mini-card" href="/product.html?id=${encodeURIComponent(x.id)}"><img loading="lazy" src="${esc(x.image)}" alt=""><div class="product-info"><h3>${esc(x.name)}</h3>${x.price?`<span class="price">${Number(x.price).toLocaleString()} EGP</span>`:''}<span class="flash-mini-view">View Product →</span></div></a>`).join('')}
+window.flashRenderRecently=function(products){const section=document.getElementById('recentlyViewed'),target=document.getElementById('recentlyViewedGrid');if(!section||!target)return;const active=new Map((products||[]).filter(x=>x.active!==false).map(x=>[id(x.id),x]));const list=read(REC).filter(x=>active.has(id(x.id))).slice(0,6);section.hidden=!list.length;target.innerHTML=cards(list)};
+const nav=document.createElement('nav');nav.className='flash-bottom-nav';
+const links=[['⌂','Home','/'],['⌕','Search','/search.html'],['♡','Wishlist','/wishlist.html'],['🛍️','Orders','/account.html#orders'],['🛒','Cart','/checkout.html']];
+nav.innerHTML=links.map(([icon,label,href])=>`<a href="${href}" ${location.pathname===href?'class="active"':''}><span aria-hidden="true">${icon}</span>${label}</a>`).join('');
+document.body.appendChild(nav);
+if(location.pathname==='/wishlist.html'){const root=document.getElementById('wishlistGrid');const load=async()=>{if(!root)return;const ids=new Set(read(KEY).map(id));try{const r=await fetch('/api/store');const d=await r.json();const items=(d.products||[]).filter(x=>ids.has(id(x.id))&&x.active!==false).map(x=>({id:x.id,name:x.name,image:x.images?.[0]||x.image_url,price:x.effective_price??x.price}));root.innerHTML=items.length?cards(items):'<div class="flash-wishlist-empty">Your wishlist is empty.</div>'}catch{root.textContent='Could not load wishlist.'}};load();window.addEventListener('flash-wishlist-change',load)}
+window.flashEnhanceCards();
+if(location.pathname==='/'||location.pathname==='/index.html'){const recent=document.getElementById('recentlyViewed'),grid=document.getElementById('recentlyViewedGrid');if(recent&&grid){const draw=()=>{const list=read(REC).slice(0,6);recent.hidden=!list.length;grid.innerHTML=cards(list)};draw();window.addEventListener('storage',draw)}}
+})();
+/* Christmas Offers, Countdown, Snowfall & Sleek Pagination */
 (()=>{
   const END_DATE=new Date('2027-01-07T23:59:59+02:00').getTime();
   setInterval(()=>{const st=document.getElementById('supportText');if(st&&st.textContent.includes('[XMAS:'))st.textContent=st.textContent.replace(/\s*\[XMAS:[^\]]*\]/g,'').trim()},300);
-  if(Date.now()>END_DATE)return;
-  const st=document.createElement('style');
-  st.textContent=`.xmas-bar{background:linear-gradient(90deg,#8b0000,#d92626,#14532d);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;cursor:pointer;position:relative;z-index:1001;border-bottom:1px solid rgba(255,215,0,.35)}.xmas-title{font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px}.xmas-timer{display:flex;align-items:center;gap:6px;font-family:monospace;font-weight:800;font-size:13px}.xmas-box{background:rgba(11,13,18,.78);border:1px solid rgba(255,215,0,.45);color:#ffd700;padding:4px 8px;border-radius:8px;min-width:44px;text-align:center}.xmas-box small{display:block;font-size:9px;color:#e5e7eb;font-family:sans-serif;font-weight:700}.xmas-cta{background:#ffd700;color:#0b0d12;font-weight:900;font-size:12px;padding:6px 13px;border-radius:999px;white-space:nowrap}.xmas-snow-wrap{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden}.xmas-flake{position:absolute;top:-20px;color:#fff;user-select:none;opacity:.85;animation:xmasFall linear infinite}@keyframes xmasFall{0%{transform:translateY(-20px) translateX(0)}100%{transform:translateY(105vh) translateX(-12px)}}.xmas-cat-card{border:1.5px solid rgba(255,215,0,.55)!important;background:linear-gradient(135deg,rgba(139,0,0,.35),rgba(20,83,45,.35))!important}.hero-category-list{max-height:370px!important;overflow-y:auto!important}`;
-  document.head.appendChild(st);
-  const snow=document.createElement('div');snow.className='xmas-snow-wrap';
-  for(let i=0;i<30;i++){const f=document.createElement('span');f.className='xmas-flake';f.textContent=['❄','❅','❆'][i%3];f.style.left=(Math.random()*100).toFixed(1)+'%';f.style.fontSize=(10+Math.random()*10).toFixed(0)+'px';f.style.animationDuration=(6+Math.random()*7).toFixed(1)+'s';f.style.animationDelay=(-Math.random()*8).toFixed(1)+'s';snow.appendChild(f)}
-  document.body.appendChild(snow);
-  const bar=document.createElement('div');bar.className='xmas-bar';
-  bar.innerHTML=`<span class="xmas-title">🎄 Christmas Offers Live Now!</span><div class="xmas-timer" id="xmasTimer"></div><span class="xmas-cta">View Offers →</span>`;
-  bar.onclick=()=>location.href='/search.html?christmas=1';
-  document.body.insertBefore(bar,document.body.firstChild);
-  const timerEl=bar.querySelector('#xmasTimer');
-  const tick=()=>{const diff=END_DATE-Date.now();if(diff<=0){bar.remove();snow.remove();return}const d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);timerEl.innerHTML=`<div class="xmas-box">${String(d).padStart(2,'0')}<small>DAYS</small></div><div class="xmas-box">${String(h).padStart(2,'0')}<small>HRS</small></div><div class="xmas-box">${String(m).padStart(2,'0')}<small>MIN</small></div><div class="xmas-box">${String(s).padStart(2,'0')}<small>SEC</small></div>`};
-  tick();setInterval(tick,1000);
-  setInterval(()=>{
-    const hc=document.getElementById('heroCategoriesGrid');if(hc&&!document.getElementById('xmasHeroCat')){const a=document.createElement('a');a.id='xmasHeroCat';a.href='/search.html?christmas=1';a.className='hero-category-card xmas-cat-card';a.innerHTML=`<span class="hero-cat-image" style="display:grid;place-items:center;font-size:22px">🎄</span><span><strong>Christmas Offers</strong><small>Special deals until Jan 7</small></span><b>›</b>`;hc.insertBefore(a,hc.firstChild)}
-    const mc=document.getElementById('categoriesGrid');if(mc&&!document.getElementById('xmasMainCat')){const a=document.createElement('a');a.id='xmasMainCat';a.href='/search.html?christmas=1';a.className='category-card xmas-cat-card';a.innerHTML=`<div class="category-cover" style="display:grid;place-items:center;font-size:46px">🎄</div><strong>Christmas Offers</strong><span class="muted">Limited offers until Jan 7</span>`;mc.insertBefore(a,mc.firstChild)}
-  },500);
-  if(location.pathname==='/search.html'&&new URLSearchParams(location.search).get('christmas')==='1'){
-    (async()=>{try{const r=await fetch('/api/store',{cache:'no-store'});const d=await r.json();const raw=String(d.settings?.[0]?.support_text||'');const m=raw.match(/\[XMAS:([^\]]*)\]/);const xmasIds=new Set(m?m[1].split(',').map(s=>s.trim()).filter(Boolean):[]);const cats=d.categories||[];const list=(d.products||[]).filter(p=>p.active!==false&&xmasIds.has(String(p.id))).map(p=>({...p,category_name:cats.find(c=>String(c.id)===String(p.category_id))?.name||''}));document.title='🎄 Christmas Offers — FLASH STORE';const wait=setInterval(()=>{const head=document.getElementById('heading'),res=document.getElementById('results');if(head&&res&&typeof products!=='undefined'){clearInterval(wait);products=list;if(typeof render==='function')render('');head.textContent=`🎄 Christmas Offers (${list.length})`}},150)}catch(_){}})();
+  if(Date.now()<=END_DATE){
+    const st=document.createElement('style');
+    st.textContent=`.xmas-bar{background:linear-gradient(90deg,#8b0000,#d92626,#14532d);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;cursor:pointer;position:relative;z-index:1001;border-bottom:1px solid rgba(255,215,0,.35)}.xmas-title{font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px}.xmas-timer{display:flex;align-items:center;gap:6px;font-family:monospace;font-weight:800;font-size:13px}.xmas-box{background:rgba(11,13,18,.78);border:1px solid rgba(255,215,0,.45);color:#ffd700;padding:4px 8px;border-radius:8px;min-width:44px;text-align:center}.xmas-box small{display:block;font-size:9px;color:#e5e7eb;font-family:sans-serif;font-weight:700}.xmas-cta{background:#ffd700;color:#0b0d12;font-weight:900;font-size:12px;padding:6px 13px;border-radius:999px;white-space:nowrap}.xmas-snow-wrap{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden}.xmas-flake{position:absolute;top:-20px;color:#fff;user-select:none;opacity:.85;animation:xmasFall linear infinite}@keyframes xmasFall{0%{transform:translateY(-20px) translateX(0)}100%{transform:translateY(105vh) translateX(-12px)}}.xmas-cat-card{border:1.5px solid rgba(255,215,0,.55)!important;background:linear-gradient(135deg,rgba(139,0,0,.35),rgba(20,83,45,.35))!important}.hero-category-list{max-height:370px!important;overflow-y:auto!important}`;
+    document.head.appendChild(st);
+    const snow=document.createElement('div');snow.className='xmas-snow-wrap';
+    for(let i=0;i<30;i++){const f=document.createElement('span');f.className='xmas-flake';f.textContent=['❄','❅','❆'][i%3];f.style.left=(Math.random()*100).toFixed(1)+'%';f.style.fontSize=(10+Math.random()*10).toFixed(0)+'px';f.style.animationDuration=(6+Math.random()*7).toFixed(1)+'s';f.style.animationDelay=(-Math.random()*8).toFixed(1)+'s';snow.appendChild(f)}
+    document.body.appendChild(snow);
+    const bar=document.createElement('div');bar.className='xmas-bar';
+    bar.innerHTML=`<span class="xmas-title">🎄 Christmas Offers Live Now!</span><div class="xmas-timer" id="xmasTimer"></div><span class="xmas-cta">View Offers →</span>`;
+    bar.onclick=()=>location.href='/search.html?christmas=1';
+    document.body.insertBefore(bar,document.body.firstChild);
+    const timerEl=bar.querySelector('#xmasTimer');
+    const tick=()=>{const diff=END_DATE-Date.now();if(diff<=0){bar.remove();snow.remove();return}const d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);timerEl.innerHTML=`<div class="xmas-box">${String(d).padStart(2,'0')}<small>DAYS</small></div><div class="xmas-box">${String(h).padStart(2,'0')}<small>HRS</small></div><div class="xmas-box">${String(m).padStart(2,'0')}<small>MIN</small></div><div class="xmas-box">${String(s).padStart(2,'0')}<small>SEC</small></div>`};
+    tick();setInterval(tick,1000);
+    setInterval(()=>{
+      const hc=document.getElementById('heroCategoriesGrid');if(hc&&!document.getElementById('xmasHeroCat')){const a=document.createElement('a');a.id='xmasHeroCat';a.href='/search.html?christmas=1';a.className='hero-category-card xmas-cat-card';a.innerHTML=`<span class="hero-cat-image" style="display:grid;place-items:center;font-size:22px">🎄</span><span><strong>Christmas Offers</strong><small>Special deals until Jan 7</small></span><b>›</b>`;hc.insertBefore(a,hc.firstChild)}
+      const mc=document.getElementById('categoriesGrid');if(mc&&!document.getElementById('xmasMainCat')){const a=document.createElement('a');a.id='xmasMainCat';a.href='/search.html?christmas=1';a.className='category-card xmas-cat-card';a.innerHTML=`<div class="category-cover" style="display:grid;place-items:center;font-size:46px">🎄</div><strong>Christmas Offers</strong><span class="muted">Limited offers until Jan 7</span>`;mc.insertBefore(a,mc.firstChild)}
+    },500);
+    if(location.pathname==='/search.html'&&new URLSearchParams(location.search).get('christmas')==='1'){
+      (async()=>{try{const r=await fetch('/api/store',{cache:'no-store'});const d=await r.json();const raw=String(d.settings?.[0]?.support_text||'');const m=raw.match(/\[XMAS:([^\]]*)\]/);const xmasIds=new Set(m?m[1].split(',').map(s=>s.trim()).filter(Boolean):[]);const cats=d.categories||[];const list=(d.products||[]).filter(p=>p.active!==false&&xmasIds.has(String(p.id))).map(p=>({...p,category_name:cats.find(c=>String(c.id)===String(p.category_id))?.name||''}));document.title='🎄 Christmas Offers — FLASH STORE';const wait=setInterval(()=>{const head=document.getElementById('heading'),res=document.getElementById('results');if(head&&res&&typeof products!=='undefined'){clearInterval(wait);products=list;if(typeof render==='function')render('');head.textContent=`🎄 Christmas Offers (${list.length})`}},150)}catch(_){}})();
+    }
   }
+  setInterval(()=>{const b=document.getElementById('supportBtn');if(!b)return;const h=b.getAttribute('href')||'',d=h.replace(/[^0-9]/g,'');if(d&&!h.includes('wa.me'+String.fromCharCode(47)+d))b.href='https:'+String.fromCharCode(47,47)+'wa.me'+String.fromCharCode(47)+d},400);
 })();
-/* Fix WhatsApp Link & Sleek Pagination */
-setInterval(()=>{const b=document.getElementById('supportBtn');if(!b)return;const h=b.getAttribute('href')||'',d=h.replace(/[^0-9]/g,'');if(d&&!h.includes('wa.me'+String.fromCharCode(47)+d))b.href='https:'+String.fromCharCode(47,47)+'wa.me'+String.fromCharCode(47)+d},400);
-(()=>{
-  const st=document.createElement('style');
-  st.textContent=`.admin-pagination{display:flex!important;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:28px 0 10px!important}.flash-pg-btn{min-width:40px;height:40px;padding:0 12px;border-radius:12px;border:1px solid #2b3242;background:#131720;color:#e5e7eb;font-weight:800;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all .2s}.flash-pg-btn:hover:not(:disabled){border-color:#ffb000;color:#ffb000}.flash-pg-btn.active{background:linear-gradient(135deg,#ff3b30,#ffb000);color:#0b0d12;border-color:transparent}.flash-pg-btn:disabled{opacity:.35;cursor:not-allowed}.flash-pg-dots{color:#6b7280;font-weight:800;padding:0 4px}`;
-  document.head.appendChild(st);
-  setInterval(()=>{document.querySelectorAll('.admin-pagination').forEach(box=>{const btns=[...box.querySelectorAll('button.small-btn')];if(!btns.length)return;const total=btns.length,cur=Math.max(0,btns.findIndex(b=>b.classList.contains('active-page')))+1,fn=(btns[0].getAttribute('onclick')||'').split('(')[0]||'goProductsPage',pages=[];for(let i=1;i<=total;i++){if(i===1||i===total||(i>=cur-1&&i<=cur+1))pages.push(i);else if(pages[pages.length-1]!=='...')pages.push('...')}let html=`<button type="button" class="flash-pg-btn" ${cur<=1?'disabled':''} onclick="${fn}(${cur-1})">‹</button>`;for(const p of pages)html+=p==='...'?`<span class="flash-pg-dots">•••</span>`:`<button type="button" class="flash-pg-btn ${p===cur?'active':''}" onclick="${fn}(${p})">${p}</button>`;html+=`<button type="button" class="flash-pg-btn" ${cur>=total?'disabled':''} onclick="${fn}(${cur+1})">›</button>`;box.innerHTML=html})},250);
-})();
-
-/* V75 Clean Mobile Header (Single "5.0" Pill Only), Full My Account Modal/Dropdown & Quick Cart */
+/* Clean Mobile Header (Single "5.0" Pill), Full Account Menu & Quick Cart */
 (()=>{
   const st=document.createElement('style');
   st.textContent=`
@@ -52,6 +62,9 @@ setInterval(()=>{const b=document.getElementById('supportBtn');if(!b)return;cons
     .flash-acc-link.danger{color:#ff6b6b}
     .card-actions .v65-add-btn{background:#1a202c;border:1px solid #323b4e;color:#fff;font-weight:700;cursor:pointer;flex:1;text-align:center}
     .card-actions .v65-buy-btn{cursor:pointer;flex:1;text-align:center}
+    .admin-pagination{display:flex!important;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:28px 0 10px!important}
+    .flash-pg-btn{min-width:40px;height:40px;padding:0 12px;border-radius:12px;border:1px solid #2b3242;background:#131720;color:#e5e7eb;font-weight:800;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+    .flash-pg-btn.active{background:linear-gradient(135deg,#ff3b30,#ffb000);color:#0b0d12;border-color:transparent}
     @media(max-width:768px){
       #flashRating,#flashRatingDesktop,.flash-brand-four-stars,.header-actions a[href*="reviews"]{display:none!important}
       body:has(#hero) .search-wrap{display:none!important}
@@ -62,8 +75,6 @@ setInterval(()=>{const b=document.getElementById('supportBtn');if(!b)return;cons
       .header-actions > a{padding:6px 8px!important;font-size:12px!important;white-space:nowrap!important}
       .flash-acc-btn{padding:6px 9px!important;font-size:11px!important}
       .flash-acc-drop{position:fixed!important;top:64px!important;right:12px!important;left:12px!important;width:auto!important;max-width:340px!important;margin-left:auto!important}
-      .flash-bottom-nav{background:rgba(15,19,28,.92)!important;backdrop-filter:blur(16px)!important;border-top:1px solid rgba(255,176,0,.25)!important;padding:8px 6px calc(8px + env(safe-area-inset-bottom))!important}
-      .flash-bottom-nav a.active{background:rgba(255,176,0,.16)!important;color:#ffb000!important;border-radius:12px!important}
     }
     @media(min-width:769px){.v75-five-pill{display:none!important}}
   `;
@@ -97,6 +108,31 @@ setInterval(()=>{const b=document.getElementById('supportBtn');if(!b)return;cons
 
   let cache=null;
   async function getProds(){if(typeof state!=='undefined'&&Array.isArray(state.products)&&state.products.length)return state.products;if(cache)return cache;try{const r=await fetch('/api/store'),d=await r.json();cache=d.products||[];return cache}catch(_){return[]}}
-window.v65QuickCart=async function(id,go){const list=await getProds(),p=list.find(x=>String(x.id)===String(id));if(!p){location.href='/product.html?id='+encodeURIComponent(id);return}const opts=p.options||[],opt=opts.length?[...opts].sort((a,b)=>Number(a.effective_price??a.price)-Number(b.effective_price??b.price))[0]:null,stock=opt?(opt.stock_quantity==null?Infinity:Number(opt.stock_quantity)):(p.stock_quantity==null?Infinity:Number(p.stock_quantity));if(stock<=0){alert('Out of stock');return}let c=[];try{c=JSON.parse(localStorage.getItem('flashCart')||'[]')}catch(_){}const key=p.id+':'+(opt?.id||''),ex=c.find(i=>i.key===key);if(ex){if(ex.quantity>=stock){alert('Not enough stock');return}ex.quantity++}else c.push({key,product_id:p.id,option_id:opt?.id||null,name:p.name,option_name:opt?.name||'',price:Number(opt?.effective_price??opt?.price??p.effective_price??p.price),image:opt?.image_url||p.images?.[0]||p.image_url||'',quantity:1});localStorage.setItem('flashCart',JSON.stringify(c));syncCart();if(go)location.href='/checkout.html';else{let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;bottom:76px;right:16px;background:#151922;border:1px solid #ffb000;color:#fff;padding:10px 16px;border-radius:12px;z-index:99999;font-weight:700';document.body.appendChild(t)}t.textContent='🛒 Added to cart!';t.style.display='block';clearTimeout(window._t75);window._t75=setTimeout(()=>t.style.display='none',2000)}};
-setInterval(()=>{document.querySelectorAll('.product-card').forEach(card=>{const a=card.querySelector('.card-actions');if(!a||a.dataset.v65Done)return;const l=a.querySelector('a[href*="product.html?id="]');if(!l)return;const m=l.getAttribute('href').match(/id=([^&]+)/);if(!m)return;const pid=decodeURIComponent(m[1]),sold=card.classList.contains('is-sold-out')||/OUT OF STOCK|VIEW DETAILS/i.test(a.textContent);a.dataset.v65Done='1';a.innerHTML=sold?<a class="btn v65-buy-btn" href="/product.html?id=${encodeURIComponent(pid)}" onclick="event.stopPropagation()">OUT OF STOCK</a>:<button type="button" class="small-btn v65-add-btn" onclick="event.stopPropagation();v65QuickCart('${pid.replace(/'/g,"\\'")}',false)">+ Cart</button><button type="button" class="btn v65-buy-btn" onclick="event.stopPropagation();v65QuickCart('${pid.replace(/'/g,"\\'")}',true)">BUY NOW</button>})},350);
+
+  window.v65QuickCart=async function(id,go){
+    const list=await getProds(),p=list.find(x=>String(x.id)===String(id));
+    if(!p){location.href='/product.html?id='+encodeURIComponent(id);return}
+    const opts=p.options||[];
+    const opt=opts.length?[...opts].sort((a,b)=>Number(a.effective_price??a.price)-Number(b.effective_price??b.price))[0]:null;
+    const stock=opt?(opt.stock_quantity==null?Infinity:Number(opt.stock_quantity)):(p.stock_quantity==null?Infinity:Number(p.stock_quantity));
+    if(stock<=0){alert('Out of stock');return}
+    let c=[];try{c=JSON.parse(localStorage.getItem('flashCart')||'[]')}catch(_){}
+    const key=p.id+':'+(opt?.id||''),ex=c.find(i=>i.key===key);
+    if(ex){if(ex.quantity>=stock){alert('Not enough stock');return}ex.quantity++}
+    else c.push({key,product_id:p.id,option_id:opt?.id||null,name:p.name,option_name:opt?.name||'',price:Number(opt?.effective_price??opt?.price??p.effective_price??p.price),image:opt?.image_url||(p.images&&p.images[0])||p.image_url||'',quantity:1});
+    localStorage.setItem('flashCart',JSON.stringify(c));syncCart();
+    if(go)location.href='/checkout.html';
+    else{let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;bottom:76px;right:16px;background:#151922;border:1px solid #ffb000;color:#fff;padding:10px 16px;border-radius:12px;z-index:99999;font-weight:700';document.body.appendChild(t)}t.textContent='🛒 Added to cart!';t.style.display='block';clearTimeout(window._t75);window._t75=setTimeout(()=>t.style.display='none',2000)}
+  };
+
+  setInterval(()=>{
+    document.querySelectorAll('.product-card').forEach(card=>{
+      const a=card.querySelector('.card-actions');if(!a||a.dataset.v65Done)return;
+      const l=a.querySelector('a[href*="product.html?id="]');if(!l)return;
+      const m=l.getAttribute('href').match(/id=([^&]+)/);if(!m)return;
+      const pid=decodeURIComponent(m[1]),sold=card.classList.contains('is-sold-out')||/OUT OF STOCK|VIEW DETAILS/i.test(a.textContent);
+      a.dataset.v65Done='1';
+      a.innerHTML=sold?`<a class="btn v65-buy-btn" href="/product.html?id=${encodeURIComponent(pid)}" onclick="event.stopPropagation()">OUT OF STOCK</a>`:`<button type="button" class="small-btn v65-add-btn" onclick="event.stopPropagation();v65QuickCart('${pid.replace(/'/g,"\\'")}',false)">+ Cart</button><button type="button" class="btn v65-buy-btn" onclick="event.stopPropagation();v65QuickCart('${pid.replace(/'/g,"\\'")}',true)">BUY NOW</button>`;
+    });
+  },350);
 })();

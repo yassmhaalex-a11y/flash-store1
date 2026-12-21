@@ -17,13 +17,40 @@ if(location.pathname==='/wishlist.html'){const root=document.getElementById('wis
 window.flashEnhanceCards();
 if(location.pathname==='/'||location.pathname==='/index.html'){const recent=document.getElementById('recentlyViewed'),grid=document.getElementById('recentlyViewedGrid');if(recent&&grid){const draw=()=>{const list=read(REC).slice(0,6);recent.hidden=!list.length;grid.innerHTML=cards(list)};draw();window.addEventListener('storage',draw)}}
 })();
-/* Christmas Offers, Countdown, Snowfall & Sleek Pagination */
+/* Christmas Offers, Countdown, Snowfall & Sleek Category Scrollbar */
 (()=>{
   const END_DATE=new Date('2027-01-07T23:59:59+02:00').getTime();
   setInterval(()=>{const st=document.getElementById('supportText');if(st&&st.textContent.includes('[XMAS:'))st.textContent=st.textContent.replace(/\s*\[XMAS:[^\]]*\]/g,'').trim()},300);
+
+  const scrollSt=document.createElement('style');
+  scrollSt.textContent=`
+    .hero-category-list, .hero-categories{
+      scrollbar-width:thin!important;
+      scrollbar-color:#ffb000 #12151c!important;
+    }
+    .hero-category-list::-webkit-scrollbar, .hero-categories::-webkit-scrollbar{
+      width:5px!important;
+      height:5px!important;
+    }
+    .hero-category-list::-webkit-scrollbar-track, .hero-categories::-webkit-scrollbar-track{
+      background:#0e1118!important;
+      border-radius:999px!important;
+    }
+    .hero-category-list::-webkit-scrollbar-thumb, .hero-categories::-webkit-scrollbar-thumb{
+      background:linear-gradient(180deg,#ff3b30,#ffb000)!important;
+      border-radius:999px!important;
+    }
+    .hero-category-list{
+      max-height:375px!important;
+      overflow-y:auto!important;
+      padding-right:6px!important;
+    }
+  `;
+  document.head.appendChild(scrollSt);
+
   if(Date.now()<=END_DATE){
     const st=document.createElement('style');
-    st.textContent=`.xmas-bar{background:linear-gradient(90deg,#8b0000,#d92626,#14532d);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;cursor:pointer;position:relative;z-index:1001;border-bottom:1px solid rgba(255,215,0,.35)}.xmas-title{font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px}.xmas-timer{display:flex;align-items:center;gap:6px;font-family:monospace;font-weight:800;font-size:13px}.xmas-box{background:rgba(11,13,18,.78);border:1px solid rgba(255,215,0,.45);color:#ffd700;padding:4px 8px;border-radius:8px;min-width:44px;text-align:center}.xmas-box small{display:block;font-size:9px;color:#e5e7eb;font-family:sans-serif;font-weight:700}.xmas-cta{background:#ffd700;color:#0b0d12;font-weight:900;font-size:12px;padding:6px 13px;border-radius:999px;white-space:nowrap}.xmas-snow-wrap{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden}.xmas-flake{position:absolute;top:-20px;color:#fff;user-select:none;opacity:.85;animation:xmasFall linear infinite}@keyframes xmasFall{0%{transform:translateY(-20px) translateX(0)}100%{transform:translateY(105vh) translateX(-12px)}}.xmas-cat-card{border:1.5px solid rgba(255,215,0,.55)!important;background:linear-gradient(135deg,rgba(139,0,0,.35),rgba(20,83,45,.35))!important}.hero-category-list{max-height:370px!important;overflow-y:auto!important}`;
+    st.textContent=`.xmas-bar{background:linear-gradient(90deg,#8b0000,#d92626,#14532d);color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;cursor:pointer;position:relative;z-index:1001;border-bottom:1px solid rgba(255,215,0,.35)}.xmas-title{font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px}.xmas-timer{display:flex;align-items:center;gap:6px;font-family:monospace;font-weight:800;font-size:13px}.xmas-box{background:rgba(11,13,18,.78);border:1px solid rgba(255,215,0,.45);color:#ffd700;padding:4px 8px;border-radius:8px;min-width:44px;text-align:center}.xmas-box small{display:block;font-size:9px;color:#e5e7eb;font-family:sans-serif;font-weight:700}.xmas-cta{background:#ffd700;color:#0b0d12;font-weight:900;font-size:12px;padding:6px 13px;border-radius:999px;white-space:nowrap}.xmas-snow-wrap{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden}.xmas-flake{position:absolute;top:-20px;color:#fff;user-select:none;opacity:.85;animation:xmasFall linear infinite}@keyframes xmasFall{0%{transform:translateY(-20px) translateX(0)}100%{transform:translateY(105vh) translateX(-12px)}}.xmas-cat-card{border:1.5px solid rgba(255,215,0,.55)!important;background:linear-gradient(135deg,rgba(139,0,0,.35),rgba(20,83,45,.35))!important}`;
     document.head.appendChild(st);
     const snow=document.createElement('div');snow.className='xmas-snow-wrap';
     for(let i=0;i<30;i++){const f=document.createElement('span');f.className='xmas-flake';f.textContent=['❄','❅','❆'][i%3];f.style.left=(Math.random()*100).toFixed(1)+'%';f.style.fontSize=(10+Math.random()*10).toFixed(0)+'px';f.style.animationDuration=(6+Math.random()*7).toFixed(1)+'s';f.style.animationDelay=(-Math.random()*8).toFixed(1)+'s';snow.appendChild(f)}
@@ -45,7 +72,7 @@ if(location.pathname==='/'||location.pathname==='/index.html'){const recent=docu
   }
   setInterval(()=>{const b=document.getElementById('supportBtn');if(!b)return;const h=b.getAttribute('href')||'',d=h.replace(/[^0-9]/g,'');if(d&&!h.includes('wa.me'+String.fromCharCode(47)+d))b.href='https:'+String.fromCharCode(47,47)+'wa.me'+String.fromCharCode(47)+d},400);
 })();
-/* Clean Mobile Header (Single "5.0" Pill), Full Account Menu & Quick Cart */
+/* Clean Mobile Header, Sleek Pagination, Full Account Menu & Quick Cart */
 (()=>{
   const st=document.createElement('style');
   st.textContent=`
@@ -65,6 +92,8 @@ if(location.pathname==='/'||location.pathname==='/index.html'){const recent=docu
     .admin-pagination{display:flex!important;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:28px 0 10px!important}
     .flash-pg-btn{min-width:40px;height:40px;padding:0 12px;border-radius:12px;border:1px solid #2b3242;background:#131720;color:#e5e7eb;font-weight:800;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
     .flash-pg-btn.active{background:linear-gradient(135deg,#ff3b30,#ffb000);color:#0b0d12;border-color:transparent}
+    .flash-pg-btn:disabled{opacity:.35;cursor:not-allowed}
+    .flash-pg-dots{color:#6b7280;font-weight:800;padding:0 4px}
     @media(max-width:768px){
       #flashRating,#flashRatingDesktop,.flash-brand-four-stars,.header-actions a[href*="reviews"]{display:none!important}
       body:has(#hero) .search-wrap{display:none!important}
@@ -80,6 +109,20 @@ if(location.pathname==='/'||location.pathname==='/index.html'){const recent=docu
   `;
   document.head.appendChild(st);
 
+  setInterval(()=>{
+    document.querySelectorAll('.admin-pagination').forEach(box=>{
+      const btns=[...box.querySelectorAll('button.small-btn')];
+      if(!btns.length)return;
+      const total=btns.length,cur=Math.max(0,btns.findIndex(b=>b.classList.contains('active-page')))+1;
+      const fn=(btns[0].getAttribute('onclick')||'').split('(')[0]||'goProductsPage';
+      const pages=[];
+      for(let i=1;i<=total;i++){if(i===1||i===total||(i>=cur-1&&i<=cur+1))pages.push(i);else if(pages[pages.length-1]!=='...')pages.push('...')}
+      let html=`<button type="button" class="flash-pg-btn" ${cur<=1?'disabled':''} onclick="${fn}(${cur-1})">‹</button>`;
+      for(const p of pages)html+=p==='...'?`<span class="flash-pg-dots">•••</span>`:`<button type="button" class="flash-pg-btn ${p===cur?'active':''}" onclick="${fn}(${p})">${p}</button>`;
+      html+=`<button type="button" class="flash-pg-btn" ${cur>=total?'disabled':''} onclick="${fn}(${cur+1})">›</button>`;
+      box.innerHTML=html;
+    });
+  },250);
   function syncCart(){try{const c=JSON.parse(localStorage.getItem('flashCart')||'[]'),n=Array.isArray(c)?c.reduce((a,b)=>a+Number(b.quantity||0),0):0;document.querySelectorAll('#cartCount,#cartCountDesktop').forEach(el=>{if(el.textContent!==String(n))el.textContent=n})}catch(_){}}
   syncCart();setInterval(syncCart,400);
 
@@ -132,7 +175,8 @@ if(location.pathname==='/'||location.pathname==='/index.html'){const recent=docu
       const m=l.getAttribute('href').match(/id=([^&]+)/);if(!m)return;
       const pid=decodeURIComponent(m[1]),sold=card.classList.contains('is-sold-out')||/OUT OF STOCK|VIEW DETAILS/i.test(a.textContent);
       a.dataset.v65Done='1';
-      a.innerHTML=sold?`<a class="btn v65-buy-btn" href="/product.html?id=${encodeURIComponent(pid)}" onclick="event.stopPropagation()">OUT OF STOCK</a>`:`<button type="button" class="small-btn v65-add-btn" onclick="event.stopPropagation();v65QuickCart('${pid.replace(/'/g,"\\'")}',false)">+ Cart</button><button type="button" class="btn v65-buy-btn" onclick="event.stopPropagation();v65QuickCart('${pid.replace(/'/g,"\\'")}',true)">BUY NOW</button>`;
+      if(sold)a.innerHTML=`<a class="btn v65-buy-btn" href="/product.html?id=${encodeURIComponent(pid)}" onclick="event.stopPropagation()">OUT OF STOCK</a>`;
+      else a.innerHTML=`<button type="button" class="small-btn v65-add-btn" onclick="event.stopPropagation();v65QuickCart('${pid.replace(/'/g,"\\'")}',false)">+ Cart</button><button type="button" class="btn v65-buy-btn" onclick="event.stopPropagation();v65QuickCart('${pid.replace(/'/g,"\\'")}',true)">BUY NOW</button>`;
     });
   },350);
 })();

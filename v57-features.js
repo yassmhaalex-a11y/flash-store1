@@ -378,6 +378,96 @@ setInterval(()=>{
   else polishMobileUI();
   setInterval(polishMobileUI,400);
 })();
+/* V71 Clean Mobile UI Override (Single Star, No Top Search, Full My Account Menu, Sleek Bottom Bar) */
+(()=>{
+  const s=document.createElement('style');
+  s.textContent=`
+    @media(max-width:768px){
+      #flashRating, #flashRatingDesktop, .flash-brand-four-stars, .header-actions a[href*="reviews"]{
+        display:none!important;
+      }
+      body:has(#hero) .search-wrap{
+        display:none!important;
+      }
+      .header-main{
+        display:flex!important;
+        align-items:center!important;
+        justify-content:space-between!important;
+        gap:8px!important;
+        padding:10px 12px!important;
+        flex-wrap:nowrap!important;
+      }
+      .header-main .brand{
+        font-size:16px!important;
+        font-weight:900!important;
+        white-space:nowrap!important;
+      }
+      .v71-star-pill{
+        display:inline-flex!important;
+        align-items:center!important;
+        gap:4px!important;
+        background:rgba(255,176,0,.15)!important;
+        border:1px solid rgba(255,176,0,.4)!important;
+        color:#ffb000!important;
+        font-size:12px!important;
+        font-weight:800!important;
+        padding:4px 8px!important;
+        border-radius:8px!important;
+        text-decoration:none!important;
+        margin-right:auto!important;
+        white-space:nowrap!important;
+      }
+      .flash-acc-drop{
+        position:fixed!important;
+        top:64px!important;
+        right:12px!important;
+        left:auto!important;
+        width:min(280px,calc(100vw - 24px))!important;
+        max-height:80vh!important;
+        overflow-y:auto!important;
+        z-index:999999!important;
+      }
+      .flash-bottom-nav{
+        background:rgba(15,19,28,.9)!important;
+        backdrop-filter:blur(16px)!important;
+        -webkit-backdrop-filter:blur(16px)!important;
+        border-top:1px solid rgba(255,176,0,.25)!important;
+        padding:8px 6px calc(8px + env(safe-area-inset-bottom))!important;
+      }
+      .flash-bottom-nav a.active{
+        background:rgba(255,176,0,.16)!important;
+        color:#ffb000!important;
+        border-radius:12px!important;
+      }
+    }
+    @media(min-width:769px){
+      .v71-star-pill{display:none!important;}
+    }
+  `;
+  document.head.appendChild(s);
+
+  function applyMobileClean(){
+    const brand=document.querySelector('.header-main .brand');
+    if(brand && !document.getElementById('v71StarPill')){
+      document.getElementById('v70MobileStar')?.remove();
+      const pill=document.createElement('a');
+      pill.id='v71StarPill';
+      pill.href='/reviews.html';
+      pill.className='v71-star-pill';
+      pill.textContent='⭐ 5.0';
+      brand.insertAdjacentElement('afterend',pill);
+    }
+    const ordersBtn=document.querySelector('.flash-bottom-nav a[href*="orders"]');
+    if(ordersBtn && !ordersBtn.dataset.v71Icon){
+      ordersBtn.dataset.v71Icon='1';
+      ordersBtn.innerHTML='<span aria-hidden="true">🛍️</span>Orders';
+    }
+  }
+
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',applyMobileClean);
+  else applyMobileClean();
+  setInterval(applyMobileClean,400);
+})();
 
 
 

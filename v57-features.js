@@ -467,7 +467,68 @@ setInterval(()=>{
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',applyMobileClean);
   else applyMobileClean();
   setInterval(applyMobileClean,400);
+})();/* V72 Final Mobile Header Cleanup (Remove Duplicate Stars & Fit My Account) */
+(()=>{
+  const s=document.createElement('style');
+  s.textContent=`
+    @media(max-width:768px){
+      #v70MobileStar, .v70-mobile-star, #flashRating, #flashRatingDesktop, .flash-brand-four-stars, .header-actions a[href*="reviews"]{
+        display:none!important;
+      }
+      .header-main{
+        display:flex!important;
+        align-items:center!important;
+        justify-content:space-between!important;
+        gap:6px!important;
+        padding:8px 10px!important;
+        max-width:100vw!important;
+        overflow:visible!important;
+      }
+      #menuBtn{
+        padding:6px 9px!important;
+        flex-shrink:0!important;
+      }
+      .header-main .brand{
+        font-size:15px!important;
+        font-weight:900!important;
+        white-space:nowrap!important;
+        flex-shrink:0!important;
+      }
+      #v71StarPill{
+        display:inline-flex!important;
+        align-items:center!important;
+        gap:3px!important;
+        font-size:11px!important;
+        padding:3px 7px!important;
+        margin-right:auto!important;
+        flex-shrink:0!important;
+      }
+      .header-actions{
+        display:flex!important;
+        align-items:center!important;
+        gap:5px!important;
+        flex-shrink:0!important;
+      }
+      .header-actions > a{
+        padding:5px 7px!important;
+        font-size:12px!important;
+      }
+      .flash-acc-btn{
+        padding:6px 8px!important;
+        font-size:11px!important;
+        white-space:nowrap!important;
+      }
+    }
+  `;
+  document.head.appendChild(s);
+
+  setInterval(()=>{
+    document.querySelectorAll('#v70MobileStar, .v70-mobile-star').forEach(el=>el.remove());
+    const pills=document.querySelectorAll('#v71StarPill');
+    if(pills.length>1) pills.forEach((el,i)=>{if(i>0)el.remove()});
+  },200);
 })();
+
 
 
 

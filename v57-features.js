@@ -309,5 +309,38 @@ if(location.pathname==='/'||location.pathname==='/index.html'){const recent=docu
     syncMobileAccountPosition();
     upgradeGamePromo();
   },350);
+})();/* V77 Fix Duplicate PC Account Button & Dropdown Downwards on Mobile */
+(()=>{
+  const s=document.createElement('style');
+  s.textContent=`
+    /* On PC: hide the mobile header account button so only 1 Account button shows */
+    @media(min-width:769px){
+      .header-main > .flash-acc-wrap{
+        display:none!important;
+      }
+    }
+
+    /* On Mobile: make Account dropdown open downwards right below the button */
+    @media(max-width:768px){
+      .flash-acc-drop{
+        position:fixed!important;
+        top:56px!important;
+        left:10px!important;
+        right:auto!important;
+        transform:none!important;
+        width:min(270px,calc(100vw - 20px))!important;
+        margin:0!important;
+        border-radius:16px!important;
+        padding:14px!important;
+        box-shadow:0 18px 45px rgba(0,0,0,.9)!important;
+      }
+      .flash-acc-link{
+        padding:10px!important;
+        font-size:13px!important;
+      }
+    }
+  `;
+  document.head.appendChild(s);
 })();
+
 

@@ -245,4 +245,36 @@
       bCat.value=cur;
     }
   },500);
+})();/* V79 Upload Store Logo Directly from Device in Admin Settings */
+(()=>{
+  setInterval(()=>{
+    const logoInput=document.getElementById('sLogo') || document.querySelector('#tab-settings input[placeholder*="logo" i], #tab-settings input[id*="Logo" i]');
+    if(!logoInput || document.getElementById('v79LogoFile'))return;
+    const wrap=document.createElement('div');
+    wrap.style.cssText='margin-top:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap';
+    wrap.innerHTML=`
+      <input type="file" id="v79LogoFile" accept="image/*" style="max-width:260px">
+      <span id="v79LogoStatus" class="admin-muted" style="font-size:12px"></span>
+    `;
+    logoInput.parentElement.appendChild(wrap);
+    wrap.querySelector('#v79LogoFile').onchange=async e=>{
+      const file=e.target.files?.[0];
+      if(!file)return;
+      const st=wrap.querySelector('#v79LogoStatus');
+      st.textContent='Uploading logo...';
+      try{
+        const fd=new FormData();
+        fd.append('file',file);
+        const r=await fetch('/api/upload-image',{method:'POST',body:fd,credentials:'same-origin'});
+        const d=await r.json().catch(()=>({}));
+        if(!r.ok)throw Error(d.error||'Upload failed');
+        logoInput.value=d.url||'';
+        logoInput.dispatchEvent(new Event('input',{bubbles:true}));
+        st.textContent='✅ Logo uploaded! Click Save Settings.';
+      }catch(err){
+        st.textContent='❌ '+err.message;
+      }
+    };
+  },400);
 })();
+

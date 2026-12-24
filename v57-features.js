@@ -342,5 +342,26 @@ if(location.pathname==='/'||location.pathname==='/index.html'){const recent=docu
   `;
   document.head.appendChild(s);
 })();
+/* V78 Auto-Apply Store Logo from Admin Settings to Header, Loader & Favicon */
+(async()=>{
+  try{
+    const r=await fetch('/api/store',{cache:'no-store'});
+    const d=await r.json();
+    const logo=d.settings?.[0]?.logo_url;
+    if(!logo)return;
+    document.querySelectorAll('link[rel*="icon"]').forEach(el=>el.href=logo);
+    setInterval(()=>{
+      const loaderImg=document.querySelector('#v57Loader img');
+      if(loaderImg && loaderImg.src!==logo) loaderImg.src=logo;
+      const brand=document.querySelector('.header-main .brand');
+      if(brand && !brand.querySelector('.v78-logo')){
+        const im=document.createElement('img');
+        im.src=logo;im.className='v78-logo';
+        im.style.cssText='width:30px;height:30px;border-radius:50%;object-fit:cover;margin-right:8px;vertical-align:middle;border:1.5px solid #ffb000';
+        brand.insertBefore(im,brand.firstChild);
+      }
+    },300);
+  }catch(_){}
+})();
 
 

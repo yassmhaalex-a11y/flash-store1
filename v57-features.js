@@ -342,7 +342,7 @@ if(location.pathname==='/'||location.pathname==='/index.html'){const recent=docu
   `;
   document.head.appendChild(s);
 })();
-/* V78 Auto-Apply Store Logo from Admin Settings to Header, Loader & Favicon */
+/* V80 Clean Circular Transparent-Style Store Logo */
 (async()=>{
   try{
     const r=await fetch('/api/store',{cache:'no-store'});
@@ -352,12 +352,16 @@ if(location.pathname==='/'||location.pathname==='/index.html'){const recent=docu
     document.querySelectorAll('link[rel*="icon"]').forEach(el=>el.href=logo);
     setInterval(()=>{
       const loaderImg=document.querySelector('#v57Loader img');
-      if(loaderImg && loaderImg.src!==logo) loaderImg.src=logo;
+      if(loaderImg){
+        if(loaderImg.src!==logo) loaderImg.src=logo;
+        loaderImg.style.cssText='width:110px;height:110px;border-radius:50%;object-fit:cover;background:transparent;box-shadow:0 0 25px rgba(255,176,0,.35)';
+      }
       const brand=document.querySelector('.header-main .brand');
       if(brand && !brand.querySelector('.v78-logo')){
         const im=document.createElement('img');
-        im.src=logo;im.className='v78-logo';
-        im.style.cssText='width:30px;height:30px;border-radius:50%;object-fit:cover;margin-right:8px;vertical-align:middle;border:1.5px solid #ffb000';
+        im.src=logo;
+        im.className='v78-logo';
+        im.style.cssText='width:34px;height:34px;border-radius:50%;object-fit:cover;margin-right:8px;vertical-align:middle;background:transparent;mix-blend-mode:lighten;box-shadow:0 0 12px rgba(255,176,0,.4)';
         brand.insertBefore(im,brand.firstChild);
       }
     },300);

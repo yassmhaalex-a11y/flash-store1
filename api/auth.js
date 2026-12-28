@@ -82,7 +82,7 @@ module.exports=async(req,res)=>{
       const newPass=String(body.password||'');
       if(!newName)return json(res,400,{error:'Full name is required.'});
       if(!newEmail || !newEmail.includes('@'))return json(res,400,{error:'Enter a valid email address.'});
-      if(newPass && newPass.length<6)return json(res,400,{error:'New password must be at least 6 characters.'});
+      if(newPass && newPass.length<8)return json(res,400,{error:'New password must be at least 8 characters.'});
 
       const serviceKey=env('SUPABASE_SERVICE_ROLE_KEY');
       if(serviceKey){
@@ -130,12 +130,12 @@ module.exports=async(req,res)=>{
       const password=String(body.password||'');
       const fullName=String(body.full_name||'').trim();
       if(!email||!password||!fullName)return json(res,400,{error:'Please complete all required fields.'});
-      if(password.length<6)return json(res,400,{error:'Password must be at least 6 characters.'});
+      if(password.length<8)return json(res,400,{error:'Password must be at least 8 characters.'});
 
       const existing=await supabase().from('profiles').select('id,email').eq('email',email);
       if(existing.error)throw existing.error;
       if((existing.data||[]).length){
-        return json(res,409,{error:'This email is already registered. Please Sign In or use Forgot password.'});
+        return json(res,409,{error:'This email is already registered. Please Sign In.'});
       }
 
       const serviceKey=env('SUPABASE_SERVICE_ROLE_KEY');
@@ -146,14 +146,22 @@ module.exports=async(req,res)=>{
           body:JSON.stringify({email,password,email_confirm:true,user_metadata:{full_name:fullName}})
         });
         const adminData=await adminCreate.json().catch(()=>({}));
-        if(!adminCreate.ok)return json(res,adminCreate.status,{error:adminData.msg||adminData.error_description||adminData.message||'Signup failed.'});
+        if(!adminCreate.ok){
+          const errMsg=String(adminData.msg||adminData.error_description||adminData.message||'');
+          if(/already|exists|registered/i.test(errMsg)) return json(res,409,{error:'This email is already registered. Please Sign In.'});
+          return json(res,adminCreate.status,{error:errMsg||'Signup failed.'});
+        }
       }else{
         const signup=await fetch(root+'/auth/v1/signup',{
           method:'POST',headers:{apikey:env('SUPABASE_ANON_KEY'),'Content-Type':'application/json'},
           body:JSON.stringify({email,password,data:{full_name:fullName}})
         });
         const created=await signup.json().catch(()=>({}));
-        if(!signup.ok)return json(res,signup.status,{error:created.msg||created.error_description||created.message||'Signup failed.'});
+        if(!signup.ok){
+          const errMsg=String(created.msg||created.error_description||created.message||'');
+          if(/already|exists|registered/i.test(errMsg)) return json(res,409,{error:'This email is already registered. Please Sign In.'});
+          return json(res,signup.status,{error:errMsg||'Signup failed.'});
+        }
       }
 
       const login=await fetch(root+'/auth/v1/token?grant_type=password',{
@@ -172,7 +180,7 @@ module.exports=async(req,res)=>{
     if(body.mode==='reset'){
       const accessToken=String(body.access_token||'').trim();
       const password=String(body.password||'');
-      if(!accessToken||password.length<6)return json(res,400,{error:'Please enter a password with at least 6 characters.'});
+      if(!accessToken||password.length<8)return json(res,400,{error:'Please enter a password with at least 8 characters.'});
       const r=await fetch(root+'/auth/v1/user',{method:'PUT',headers:{apikey:env('SUPABASE_ANON_KEY'),Authorization:`Bearer ${accessToken}`,'Content-Type':'application/json'},body:JSON.stringify({password})});
       const d=await r.json().catch(()=>({}));
       if(!r.ok)return json(res,r.status,{error:d.msg||d.error_description||d.message||'Could not update password.'});
@@ -189,7 +197,7 @@ module.exports=async(req,res)=>{
       const d=await r.json().catch(()=>({}));
       if(!r.ok){
         const raw=String(d.error_description||d.msg||d.message||'');
-        return json(res,r.status,{error:raw||'Email or password is incorrect. Use Forgot password or Create new account.'});
+        return json(res,r.status,{error:raw||'Email or password is incorrect.'});
       }
       try{
         const adminEmail=await configuredAdminEmail();

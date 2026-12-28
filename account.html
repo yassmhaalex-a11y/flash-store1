@@ -13,32 +13,29 @@
   <link rel="stylesheet" href="/v56-beta.css?v=1">
   <link rel="stylesheet" href="/v57.css?v=1">
   <style>
-    .auth-stage{max-width:480px;margin:28px auto 70px;padding:0 14px}
-    .auth-glass-card{background:linear-gradient(160deg,rgba(22,27,39,.94),rgba(12,15,23,.98));border:1.5px solid rgba(255,176,0,.32);border-radius:26px;padding:30px 26px;box-shadow:0 26px 70px rgba(0,0,0,.75),0 0 40px rgba(255,59,48,.12);position:relative;overflow:hidden}
-    .auth-glass-card::before{content:'';position:absolute;top:-70px;right:-50px;width:190px;height:190px;background:radial-gradient(circle,rgba(255,176,0,.22),transparent 70%);pointer-events:none}
-    .auth-brand-top{text-align:center;margin-bottom:20px}
-    .auth-icon-badge{width:62px;height:62px;margin:0 auto 12px;border-radius:18px;background:linear-gradient(135deg,#ff3b30,#ffb000);display:grid;place-items:center;font-size:30px;box-shadow:0 12px 28px rgba(255,59,48,.35)}
-    .auth-brand-top h1{margin:4px 0 6px;font-size:26px;color:#fff}
+    .auth-stage{max-width:450px;margin:34px auto 70px;padding:0 14px}
+    .auth-glass-card{background:linear-gradient(160deg,rgba(20,25,36,.95),rgba(11,14,21,.98));border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:32px 28px;box-shadow:0 24px 65px rgba(0,0,0,.75);position:relative}
+    .auth-brand-top{text-align:center;margin-bottom:22px}
+    .auth-brand-top h1{margin:6px 0 6px;font-size:26px;font-weight:900;color:#fff;letter-spacing:-.3px}
     .auth-brand-top p{margin:0;font-size:13px;color:#9ca3af}
-    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#0b0d12;padding:5px;border-radius:14px;border:1px solid #252b38;margin-bottom:20px}
-    .auth-tab-btn{background:transparent;border:0;color:#9ca3af;padding:10px;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;transition:all .2s}
-    .auth-tab-btn.active{background:linear-gradient(135deg,#ff3b30,#ffb000);color:#0b0d12;box-shadow:0 4px 14px rgba(255,59,48,.3)}
-    .auth-form-grid{display:grid;gap:14px}
+    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#090b10;padding:5px;border-radius:13px;border:1px solid #1f2533;margin-bottom:22px}
+    .auth-tab-btn{background:transparent;border:0;color:#9ca3af;padding:10px;border-radius:9px;font-size:13px;font-weight:800;cursor:pointer;transition:all .2s}
+    .auth-tab-btn.active{background:linear-gradient(135deg,#ff3b30,#ffb000);color:#0b0d12}
+    .auth-form-grid{display:grid;gap:15px}
     .auth-field{display:grid;gap:6px}
-    .auth-field label{font-size:12px;font-weight:700;color:#d1d5db;letter-spacing:.2px}
+    .auth-field label{font-size:12px;font-weight:700;color:#cbd5e1}
     .auth-input-wrap{position:relative;display:flex;align-items:center}
-    .auth-input-wrap input{width:100%;background:#0b0d12;border:1.5px solid #283042;color:#fff;border-radius:13px;padding:12px 14px;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}
-    .auth-input-wrap input:focus{border-color:#ffb000;box-shadow:0 0 0 3px rgba(255,176,0,.15)}
-    .auth-eye-btn{position:absolute;right:12px;background:transparent;border:0;color:#9ca3af;font-size:16px;cursor:pointer;padding:4px}
-    .auth-eye-btn:hover{color:#ffb000}
-    .auth-submit-btn{width:100%;padding:14px!important;font-size:15px!important;font-weight:900!important;border-radius:14px!important;margin-top:4px;box-shadow:0 10px 25px rgba(255,59,48,.32)}
-    .auth-links-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid #222836}
-    .auth-links-row .link-btn{color:#ffb000;font-size:13px;font-weight:700;background:transparent;border:0;cursor:pointer;padding:0;text-decoration:none}
-    .auth-links-row .link-btn:hover{text-decoration:underline}
-    #msg{margin:12px 0 0;font-size:13px;font-weight:700;color:#ffb000;text-align:center;line-height:1.5}
-    .auth-perks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px;text-align:center;font-size:11px;color:#9ca3af}
-    .auth-perks div{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:11px;padding:8px 4px}
-    .auth-perks span{display:block;font-size:15px;margin-bottom:2px}
+    .auth-input-wrap input{width:100%;background:#090b10;border:1px solid #262d3d;color:#fff;border-radius:12px;padding:12px 42px 12px 14px;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}
+    .auth-input-wrap input:focus{border-color:#ffb000;box-shadow:0 0 0 3px rgba(255,176,0,.12)}
+    .auth-eye-btn{position:absolute;right:12px;background:transparent;border:0;color:#9ca3af;cursor:pointer;padding:4px;display:inline-flex;align-items:center;justify-content:center;transition:color .15s}
+    .auth-eye-btn:hover{color:#fff}
+    .auth-eye-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .auth-submit-btn{width:100%;padding:13px!important;font-size:15px!important;font-weight:800!important;border-radius:13px!important;margin-top:4px}
+    .auth-footer-row{display:flex;align-items:center;justify-content:center;margin-top:16px;padding-top:14px;border-top:1px solid #1e2432}
+    .auth-footer-row .link-btn{color:#9ca3af;font-size:13px;font-weight:700;background:transparent;border:0;cursor:pointer;padding:0;transition:color .15s}
+    .auth-footer-row .link-btn:hover{color:#ffb000;text-decoration:underline}
+    #msg{margin:12px 0 0;font-size:13px;font-weight:700;color:#ff6b6b;text-align:center;line-height:1.5}
+    #msg .link-btn{display:none!important}
   </style>
 </head>
 <body>
@@ -64,37 +61,36 @@
     <div id="auth" class="auth-stage">
       <div class="auth-glass-card">
         <div class="auth-brand-top">
-          <div class="auth-icon-badge">🎮</div>
-          <span class="eyebrow">FLASH STORE ACCOUNT</span>
+          <span class="eyebrow">FLASH STORE</span>
           <h1 id="title">Sign In</h1>
-          <p id="authSub">Access your orders, wishlist & instant digital keys</p>
+          <p id="authSub">Sign in to manage your orders and wishlist</p>
         </div>
 
         <div class="auth-tabs">
-          <button type="button" class="auth-tab-btn active" id="tabSignInBtn">🔑 Sign In</button>
-          <button type="button" class="auth-tab-btn" id="tabSignUpBtn">✨ Create Account</button>
+          <button type="button" class="auth-tab-btn active" id="tabSignInBtn">Sign In</button>
+          <button type="button" class="auth-tab-btn" id="tabSignUpBtn">Create Account</button>
         </div>
 
         <div class="auth-form-grid">
           <div id="nameField" class="auth-field" style="display:none">
-            <label for="name">Full Name *</label>
+            <label for="name">Full Name</label>
             <div class="auth-input-wrap">
-              <input id="name" placeholder="Enter your full name" autocomplete="name">
+              <input id="name" placeholder="Enter your full name" autocomplete="name" style="padding-right:14px">
             </div>
           </div>
 
           <div class="auth-field">
-            <label for="email">Email Address *</label>
+            <label for="email">Email Address</label>
             <div class="auth-input-wrap">
-              <input id="email" type="email" placeholder="name@example.com" autocomplete="email">
+              <input id="email" type="email" placeholder="name@example.com" autocomplete="email" style="padding-right:14px">
             </div>
           </div>
 
           <div class="auth-field">
-            <label for="password">Password *</label>
+            <label for="password">Password</label>
             <div class="auth-input-wrap">
               <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password">
-              <button type="button" class="auth-eye-btn" id="togglePassEye" title="Show/Hide Password">👁️</button>
+              <button type="button" class="auth-eye-btn" id="togglePassEye" aria-label="Toggle password visibility"></button>
             </div>
           </div>
 
@@ -103,17 +99,13 @@
 
         <p id="msg"></p>
 
-        <div class="auth-links-row">
+        <div class="auth-footer-row" id="forgotRow">
           <button type="button" class="link-btn" id="forgot">Forgot password?</button>
-          <button type="button" class="link-btn" id="switch">Create account</button>
-          <button type="button" class="link-btn" id="newAccount" style="display:none">Create new account</button>
         </div>
 
-        <div class="auth-perks">
-          <div><span>⚡</span>Instant Delivery</div>
-          <div><span>🛡️</span>100% Secure</div>
-          <div><span>📦</span>Order Tracking</div>
-        </div>
+        <!-- Hidden triggers kept for account.js compatibility -->
+        <button type="button" id="switch" style="display:none">Create account</button>
+        <button type="button" id="newAccount" style="display:none">Create new account</button>
       </div>
     </div>
 
@@ -130,40 +122,40 @@
       const tUp=document.getElementById('tabSignUpBtn');
       const sw=document.getElementById('switch');
       const sub=document.getElementById('authSub');
+      const forgotRow=document.getElementById('forgotRow');
       const passInp=document.getElementById('password');
       const eyeBtn=document.getElementById('togglePassEye');
+
+      const EYE_OFF=`<svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+      const EYE_ON=`<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+      eyeBtn.innerHTML=EYE_OFF;
 
       function syncAuthTabs(){
         const isUp=(typeof mode!=='undefined' && mode==='signup');
         tIn.classList.toggle('active',!isUp);
         tUp.classList.toggle('active',isUp);
-        if(sub) sub.textContent=isUp?'Join FLASH STORE for fast checkout & order history':'Access your orders, wishlist & instant digital keys';
+        if(forgotRow) forgotRow.style.display=isUp?'none':'flex';
+        if(sub) sub.textContent=isUp?'Create a new account to start ordering':'Sign in to manage your orders and wishlist';
       }
 
-      tIn.onclick=()=>{
-        if(typeof mode!=='undefined' && mode!=='signin') sw.click();
-        syncAuthTabs();
-      };
-      tUp.onclick=()=>{
-        if(typeof mode!=='undefined' && mode!=='signup') sw.click();
-        syncAuthTabs();
-      };
+      tIn.onclick=()=>{if(typeof mode!=='undefined' && mode!=='signin')sw.click();syncAuthTabs()};
+      tUp.onclick=()=>{if(typeof mode!=='undefined' && mode!=='signup')sw.click();syncAuthTabs()};
       sw.addEventListener('click',()=>setTimeout(syncAuthTabs,20));
       setInterval(syncAuthTabs,200);
 
       eyeBtn.onclick=()=>{
         const show=passInp.type==='password';
         passInp.type=show?'text':'password';
-        eyeBtn.textContent=show?'🙈':'👁️';
+        eyeBtn.innerHTML=show?EYE_ON:EYE_OFF;
       };
 
-      // Allow pressing Enter inside any input to submit
       ['name','email','password'].forEach(id=>{
         document.getElementById(id)?.addEventListener('keydown',e=>{
-          if(e.key==='Enter'){e.preventDefault();document.getElementById('submit').click();}
+          if(e.key==='Enter'){e.preventDefault();document.getElementById('submit').click()}
         });
       });
     })();
   </script>
 </body>
 </html>
+

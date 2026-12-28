@@ -84,8 +84,16 @@
 
       <aside class="rev-form-box">
         <h2>Write a Review</h2>
-        <p class="muted" style="font-size:13px;margin:0 0 12px">Share your experience with FLASH STORE</p>
-        <form id="reviewForm">
+        <p class="muted" style="font-size:13px;margin:0 0 14px">Share your experience with FLASH STORE</p>
+
+        <div id="revLoginPrompt" style="text-align:center;padding:22px 14px;background:#0b0d12;border:1px dashed #2c3446;border-radius:16px">
+          <div style="font-size:34px;margin-bottom:8px">🔒</div>
+          <h3 style="margin:0 0 6px;font-size:16px;color:#fff">Sign In Required</h3>
+          <p class="muted" style="font-size:13px;margin:0 0 16px;line-height:1.5">Please sign in to your account first so we can verify your review.</p>
+          <a href="/account.html" class="btn" style="display:inline-block;width:100%;text-align:center">🔑 Sign In / Create Account</a>
+        </div>
+
+        <form id="reviewForm" style="display:none">
           <label style="display:block;font-size:12px;font-weight:700;color:#9ca3af">Your Rating *</label>
           <div class="rev-star-picker" id="starPicker">
             <button type="button" data-val="10" class="lit" title="5 Stars (10/10)">★</button>
@@ -116,7 +124,6 @@
     const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
     let allReviews=[],filterMode='all';
 
-    // Interactive Star Picker
     const pickerBtns=[...document.querySelectorAll('#starPicker button')];
     const ratingInput=document.getElementById('revRating');
     pickerBtns.forEach(btn=>{
@@ -127,7 +134,6 @@
       };
     });
 
-    // Filter Chips
     document.querySelectorAll('.rev-chip').forEach(chip=>{
       chip.onclick=()=>{
         document.querySelectorAll('.rev-chip').forEach(c=>c.classList.remove('active'));
@@ -181,9 +187,12 @@
       }
     }
 
-    // Auto-fill logged in user's name
-    fetch('/api/auth?mode=me',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(u=>{
-      if(u?.full_name) document.getElementById('revName').value=u.full_name;
+    fetch('/api/auth?mode=me',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).then(u=>{
+      if(u?.email){
+        document.getElementById('revLoginPrompt').style.display='none';
+        document.getElementById('reviewForm').style.display='block';
+        if(u.full_name) document.getElementById('revName').value=u.full_name;
+      }
     }).catch(()=>{});
 
     document.getElementById('reviewForm').onsubmit=async e=>{

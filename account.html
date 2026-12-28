@@ -13,29 +13,42 @@
   <link rel="stylesheet" href="/v56-beta.css?v=1">
   <link rel="stylesheet" href="/v57.css?v=1">
   <style>
-    .auth-stage{max-width:450px;margin:34px auto 70px;padding:0 14px}
-    .auth-glass-card{background:linear-gradient(160deg,rgba(20,25,36,.95),rgba(11,14,21,.98));border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:32px 28px;box-shadow:0 24px 65px rgba(0,0,0,.75);position:relative}
-    .auth-brand-top{text-align:center;margin-bottom:22px}
-    .auth-brand-top h1{margin:6px 0 6px;font-size:26px;font-weight:900;color:#fff;letter-spacing:-.3px}
-    .auth-brand-top p{margin:0;font-size:13px;color:#9ca3af}
-    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#090b10;padding:5px;border-radius:13px;border:1px solid #1f2533;margin-bottom:22px}
-    .auth-tab-btn{background:transparent;border:0;color:#9ca3af;padding:10px;border-radius:9px;font-size:13px;font-weight:800;cursor:pointer;transition:all .2s}
+    .split-stage{max-width:880px;margin:34px auto 70px;padding:0 14px}
+    .split-card{display:grid;grid-template-columns:1fr 1.15fr;background:#0e1118;border:1px solid rgba(255,255,255,.1);border-radius:26px;overflow:hidden;box-shadow:0 28px 75px rgba(0,0,0,.8)}
+    .split-left{background:linear-gradient(155deg,#181d2b 0%,#0b0d13 100%);padding:38px 32px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid rgba(255,255,255,.07);position:relative;overflow:hidden}
+    .split-left::before{content:'';position:absolute;top:-80px;left:-60px;width:240px;height:240px;background:radial-gradient(circle,rgba(255,59,48,.22),transparent 70%);pointer-events:none}
+    .split-left::after{content:'';position:absolute;bottom:-90px;right:-60px;width:240px;height:240px;background:radial-gradient(circle,rgba(255,176,0,.18),transparent 70%);pointer-events:none}
+    .split-brand-box{position:relative;z-index:1}
+    .split-logo{width:64px;height:64px;border-radius:50%;object-fit:cover;margin-bottom:16px;border:2px solid rgba(255,176,0,.5);box-shadow:0 0 24px rgba(255,176,0,.25);display:none}
+    .split-left h2{margin:0 0 10px;font-size:26px;font-weight:900;color:#fff;line-height:1.25}
+    .split-left p{margin:0;font-size:13.5px;color:#9ca3af;line-height:1.6}
+    .split-features{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:13px;position:relative;z-index:1}
+    .split-features li{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:#e5e7eb}
+    .split-check{width:20px;height:20px;border-radius:50%;background:rgba(255,176,0,.14);border:1px solid rgba(255,176,0,.45);color:#ffb000;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+    .split-check svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.5}
+    .split-right{padding:36px 32px;background:#0b0d12}
+    .split-right-head{margin-bottom:20px}
+    .split-right-head h1{margin:0 0 4px;font-size:24px;font-weight:900;color:#fff}
+    .split-right-head p{margin:0;font-size:13px;color:#9ca3af}
+    .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#131720;padding:5px;border-radius:12px;border:1px solid #1f2533;margin-bottom:20px}
+    .auth-tab-btn{background:transparent;border:0;color:#9ca3af;padding:9px;border-radius:8px;font-size:13px;font-weight:800;cursor:pointer;transition:all .2s}
     .auth-tab-btn.active{background:linear-gradient(135deg,#ff3b30,#ffb000);color:#0b0d12}
-    .auth-form-grid{display:grid;gap:15px}
+    .auth-form-grid{display:grid;gap:14px}
     .auth-field{display:grid;gap:6px}
     .auth-field label{font-size:12px;font-weight:700;color:#cbd5e1}
     .auth-input-wrap{position:relative;display:flex;align-items:center}
-    .auth-input-wrap input{width:100%;background:#090b10;border:1px solid #262d3d;color:#fff;border-radius:12px;padding:12px 42px 12px 14px;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}
+    .auth-input-wrap input{width:100%;background:#131720;border:1px solid #262d3d;color:#fff;border-radius:11px;padding:11px 40px 11px 13px;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}
     .auth-input-wrap input:focus{border-color:#ffb000;box-shadow:0 0 0 3px rgba(255,176,0,.12)}
-    .auth-eye-btn{position:absolute;right:12px;background:transparent;border:0;color:#9ca3af;cursor:pointer;padding:4px;display:inline-flex;align-items:center;justify-content:center;transition:color .15s}
+    .auth-eye-btn{position:absolute;right:11px;background:transparent;border:0;color:#9ca3af;cursor:pointer;padding:4px;display:inline-flex;align-items:center;justify-content:center}
     .auth-eye-btn:hover{color:#fff}
-    .auth-eye-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-    .auth-submit-btn{width:100%;padding:13px!important;font-size:15px!important;font-weight:800!important;border-radius:13px!important;margin-top:4px}
-    .auth-footer-row{display:flex;align-items:center;justify-content:center;margin-top:16px;padding-top:14px;border-top:1px solid #1e2432}
-    .auth-footer-row .link-btn{color:#9ca3af;font-size:13px;font-weight:700;background:transparent;border:0;cursor:pointer;padding:0;transition:color .15s}
+    .auth-eye-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .auth-submit-btn{width:100%;padding:13px!important;font-size:14px!important;font-weight:800!important;border-radius:12px!important;margin-top:4px}
+    .auth-footer-row{display:flex;align-items:center;justify-content:center;margin-top:15px;padding-top:13px;border-top:1px solid #1b202c}
+    .auth-footer-row .link-btn{color:#9ca3af;font-size:13px;font-weight:700;background:transparent;border:0;cursor:pointer;padding:0}
     .auth-footer-row .link-btn:hover{color:#ffb000;text-decoration:underline}
-    #msg{margin:12px 0 0;font-size:13px;font-weight:700;color:#ff6b6b;text-align:center;line-height:1.5}
+    #msg{margin:11px 0 0;font-size:13px;font-weight:700;color:#ff6b6b;text-align:center;line-height:1.5}
     #msg .link-btn{display:none!important}
+    @media(max-width:780px){.split-card{grid-template-columns:1fr}.split-left{padding:26px 22px;border-right:0;border-bottom:1px solid rgba(255,255,255,.07)}.split-features{margin-top:16px;gap:8px}.split-right{padding:26px 22px}}
   </style>
 </head>
 <body>
@@ -58,54 +71,76 @@
   </header>
 
   <main class="section">
-    <div id="auth" class="auth-stage">
-      <div class="auth-glass-card">
-        <div class="auth-brand-top">
-          <span class="eyebrow">FLASH STORE</span>
-          <h1 id="title">Sign In</h1>
-          <p id="authSub">Sign in to manage your orders and wishlist</p>
+    <div id="auth" class="split-stage">
+      <div class="split-card">
+        <div class="split-left">
+          <div class="split-brand-box">
+            <img id="splitStoreLogo" class="split-logo" src="" alt="FLASH STORE">
+            <span class="eyebrow">WELCOME TO FLASH STORE</span>
+            <h2>Level Up Your Gaming Library</h2>
+            <p>Instant digital delivery for Xbox games, Game Pass Ultimate, and gift cards across Egypt.</p>
+          </div>
+          <ul class="split-features">
+            <li><span class="split-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Fast &amp; verified account delivery</li>
+            <li><span class="split-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Vodafone Cash &amp; InstaPay supported</li>
+            <li><span class="split-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>Full order tracking &amp; dedicated support</li>
+          </ul>
         </div>
 
-        <div class="auth-tabs">
-          <button type="button" class="auth-tab-btn active" id="tabSignInBtn">Sign In</button>
-          <button type="button" class="auth-tab-btn" id="tabSignUpBtn">Create Account</button>
-        </div>
-
-        <div class="auth-form-grid">
-          <div id="nameField" class="auth-field" style="display:none">
-            <label for="name">Full Name</label>
-            <div class="auth-input-wrap">
-              <input id="name" placeholder="Enter your full name" autocomplete="name" style="padding-right:14px">
-            </div>
+        <div class="split-right">
+          <div class="split-right-head">
+            <h1 id="title">Sign In</h1>
+            <p id="authSub">Enter your details to access your account</p>
           </div>
 
-          <div class="auth-field">
-            <label for="email">Email Address</label>
-            <div class="auth-input-wrap">
-              <input id="email" type="email" placeholder="name@example.com" autocomplete="email" style="padding-right:14px">
-            </div>
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab-btn active" id="tabSignInBtn">Sign In</button>
+            <button type="button" class="auth-tab-btn" id="tabSignUpBtn">Create Account</button>
           </div>
 
-          <div class="auth-field">
-            <label for="password">Password</label>
-            <div class="auth-input-wrap">
-              <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password">
-              <button type="button" class="auth-eye-btn" id="togglePassEye" aria-label="Toggle password visibility"></button>
+          <div class="auth-form-grid">
+            <div id="nameField" class="auth-field" style="display:none">
+              <label for="name">Full Name</label>
+              <div class="auth-input-wrap">
+                <input id="name" placeholder="Enter your full name" autocomplete="name" style="padding-right:13px">
+              </div>
             </div>
+
+            <div class="auth-field">
+              <label for="email">Email Address</label>
+              <div class="auth-input-wrap">
+                <input id="email" type="email" placeholder="name@example.com" autocomplete="email" style="padding-right:13px">
+              </div>
+            </div>
+
+            <div class="auth-field">
+              <label for="password">Password</label>
+              <div class="auth-input-wrap">
+                <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password">
+                <button type="button" class="auth-eye-btn" id="togglePassEye" aria-label="Toggle password"></button>
+              </div>
+            </div>
+
+            <div id="confirmField" class="auth-field" style="display:none">
+              <label for="confirmPassword">Confirm Password</label>
+              <div class="auth-input-wrap">
+                <input id="confirmPassword" type="password" placeholder="Re-enter your password" autocomplete="new-password">
+                <button type="button" class="auth-eye-btn" id="toggleConfirmEye" aria-label="Toggle confirm password"></button>
+              </div>
+            </div>
+
+            <button type="button" class="btn auth-submit-btn" id="submit">Sign In</button>
           </div>
 
-          <button type="button" class="btn auth-submit-btn" id="submit">Sign In</button>
+          <p id="msg"></p>
+
+          <div class="auth-footer-row" id="forgotRow">
+            <button type="button" class="link-btn" id="forgot">Forgot password?</button>
+          </div>
+
+          <button type="button" id="switch" style="display:none">Create account</button>
+          <button type="button" id="newAccount" style="display:none">Create new account</button>
         </div>
-
-        <p id="msg"></p>
-
-        <div class="auth-footer-row" id="forgotRow">
-          <button type="button" class="link-btn" id="forgot">Forgot password?</button>
-        </div>
-
-        <!-- Hidden triggers kept for account.js compatibility -->
-        <button type="button" id="switch" style="display:none">Create account</button>
-        <button type="button" id="newAccount" style="display:none">Create new account</button>
       </div>
     </div>
 
@@ -123,19 +158,45 @@
       const sw=document.getElementById('switch');
       const sub=document.getElementById('authSub');
       const forgotRow=document.getElementById('forgotRow');
+      const confirmField=document.getElementById('confirmField');
+      const confirmInp=document.getElementById('confirmPassword');
       const passInp=document.getElementById('password');
       const eyeBtn=document.getElementById('togglePassEye');
+      const eyeConfirmBtn=document.getElementById('toggleConfirmEye');
+      const submitBtn=document.getElementById('submit');
+      const msgEl=document.getElementById('msg');
 
       const EYE_OFF=`<svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
       const EYE_ON=`<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
       eyeBtn.innerHTML=EYE_OFF;
+      eyeConfirmBtn.innerHTML=EYE_OFF;
+
+      function bindEye(btn,inp){
+        btn.onclick=()=>{
+          const show=inp.type==='password';
+          inp.type=show?'text':'password';
+          btn.innerHTML=show?EYE_ON:EYE_OFF;
+        };
+      }
+      bindEye(eyeBtn,passInp);
+      bindEye(eyeConfirmBtn,confirmInp);
+
+      // Load custom store logo into split card
+      const cached=localStorage.getItem('flash_custom_logo');
+      const logoImg=document.getElementById('splitStoreLogo');
+      if(cached && logoImg){logoImg.src=cached;logoImg.style.display='block'}
+      fetch('/api/store').then(r=>r.json()).then(d=>{
+        const u=d.settings?.[0]?.logo_url;
+        if(u && logoImg){logoImg.src=u;logoImg.style.display='block'}
+      }).catch(()=>{});
 
       function syncAuthTabs(){
         const isUp=(typeof mode!=='undefined' && mode==='signup');
         tIn.classList.toggle('active',!isUp);
         tUp.classList.toggle('active',isUp);
+        if(confirmField) confirmField.style.display=isUp?'grid':'none';
         if(forgotRow) forgotRow.style.display=isUp?'none':'flex';
-        if(sub) sub.textContent=isUp?'Create a new account to start ordering':'Sign in to manage your orders and wishlist';
+        if(sub) sub.textContent=isUp?'Create a new account to start ordering':'Enter your details to access your account';
       }
 
       tIn.onclick=()=>{if(typeof mode!=='undefined' && mode!=='signin')sw.click();syncAuthTabs()};
@@ -143,15 +204,20 @@
       sw.addEventListener('click',()=>setTimeout(syncAuthTabs,20));
       setInterval(syncAuthTabs,200);
 
-      eyeBtn.onclick=()=>{
-        const show=passInp.type==='password';
-        passInp.type=show?'text':'password';
-        eyeBtn.innerHTML=show?EYE_ON:EYE_OFF;
-      };
+      // Validate Confirm Password before account.js submits signup
+      submitBtn.addEventListener('click',e=>{
+        if(typeof mode!=='undefined' && mode==='signup'){
+          if(passInp.value !== confirmInp.value){
+            e.stopImmediatePropagation();
+            msgEl.textContent='Passwords do not match. Please re-enter.';
+            confirmInp.focus();
+          }
+        }
+      },true);
 
-      ['name','email','password'].forEach(id=>{
+      ['name','email','password','confirmPassword'].forEach(id=>{
         document.getElementById(id)?.addEventListener('keydown',e=>{
-          if(e.key==='Enter'){e.preventDefault();document.getElementById('submit').click()}
+          if(e.key==='Enter'){e.preventDefault();submitBtn.click()}
         });
       });
     })();

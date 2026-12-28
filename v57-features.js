@@ -367,5 +367,72 @@ if(location.pathname==='/'||location.pathname==='/index.html'){const recent=docu
     },300);
   }catch(_){}
 })();
+/* V81 Sleek Glassmorphic Upgrade for Checkout & Order-Game Pages */
+(()=>{
+  const p=location.pathname;
+  if(p!=='/checkout.html' && p!=='/order-game.html')return;
+
+  const st=document.createElement('style');
+  st.textContent=`
+    /* Shared Glassmorphic Polish */
+    body{background:#090b10!important}
+    .checkout-layout, .order-game-wrap, main.section{max-width:1100px!important;margin:0 auto!important}
+
+    /* Checkout Page Enhancements */
+    .checkout-steps{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:10px!important;margin:18px 0 24px!important}
+    .checkout-step{background:#121620!important;border:1px solid #252c3d!important;border-radius:14px!important;padding:12px 14px!important;font-weight:800!important;font-size:13px!important;display:flex!important;align-items:center!important;gap:10px!important;transition:all .2s}
+    .checkout-step.active{border-color:#ffb000!important;background:linear-gradient(135deg,rgba(255,59,48,.12),rgba(255,176,0,.12))!important;color:#fff!important}
+    .checkout-step b{width:26px!important;height:26px!important;border-radius:50%!important;background:#1e2433!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:12px!important}
+    .checkout-step.active b{background:linear-gradient(135deg,#ff3b30,#ffb000)!important;color:#0b0d12!important}
+
+    .checkout-card, .summary-card, .order-card, .promo-card{
+      background:linear-gradient(160deg,rgba(20,25,36,.95),rgba(12,15,23,.98))!important;
+      border:1px solid rgba(255,255,255,.09)!important;
+      border-radius:22px!important;
+      padding:24px!important;
+      box-shadow:0 20px 55px rgba(0,0,0,.6)!important;
+    }
+    .checkout-card input, .checkout-card select, .checkout-card textarea,
+    .order-card input, .order-card select, .order-card textarea{
+      background:#090b10!important;
+      border:1px solid #262d3d!important;
+      border-radius:12px!important;
+      padding:12px 14px!important;
+      color:#fff!important;
+      transition:border-color .2s,box-shadow .2s!important;
+    }
+    .checkout-card input:focus, .checkout-card select:focus, .checkout-card textarea:focus,
+    .order-card input:focus, .order-card select:focus, .order-card textarea:focus{
+      border-color:#ffb000!important;
+      box-shadow:0 0 0 3px rgba(255,176,0,.12)!important;
+      outline:none!important;
+    }
+
+    /* Order-Game Interactive Radio Cards */
+    .edition-grid, .account-type-grid, .radio-grid{
+      display:grid!important;
+      grid-template-columns:repeat(auto-fit,minmax(145px,1fr))!important;
+      gap:10px!important;
+    }
+    .edition-option, .radio-card, label:has(input[type="radio"]){
+      background:#0b0e15!important;
+      border:1.5px solid #242b3b!important;
+      border-radius:14px!important;
+      padding:12px 14px!important;
+      cursor:pointer!important;
+      transition:all .2s ease!important;
+    }
+    label:has(input[type="radio"]:checked){
+      border-color:#ffb000!important;
+      background:linear-gradient(135deg,rgba(255,59,48,.12),rgba(255,176,0,.14))!important;
+      box-shadow:0 6px 20px rgba(255,176,0,.15)!important;
+    }
+    @media(max-width:640px){
+      .checkout-steps{grid-template-columns:1fr!important}
+      .checkout-card, .summary-card, .order-card{padding:18px!important;border-radius:18px!important}
+    }
+  `;
+  document.head.appendChild(st);
+})();
 
 

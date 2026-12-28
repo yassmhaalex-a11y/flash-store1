@@ -116,7 +116,7 @@
             <div class="auth-field">
               <label for="password">Password</label>
               <div class="auth-input-wrap">
-                <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password">
+                <input id="password" type="password" placeholder="Enter your password (min 8 chars)" autocomplete="current-password">
                 <button type="button" class="auth-eye-btn" id="togglePassEye" aria-label="Toggle password"></button>
               </div>
             </div>
@@ -181,7 +181,6 @@
       bindEye(eyeBtn,passInp);
       bindEye(eyeConfirmBtn,confirmInp);
 
-      // Load custom store logo into split card
       const cached=localStorage.getItem('flash_custom_logo');
       const logoImg=document.getElementById('splitStoreLogo');
       if(cached && logoImg){logoImg.src=cached;logoImg.style.display='block'}
@@ -204,13 +203,19 @@
       sw.addEventListener('click',()=>setTimeout(syncAuthTabs,20));
       setInterval(syncAuthTabs,200);
 
-      // Validate Confirm Password before account.js submits signup
       submitBtn.addEventListener('click',e=>{
         if(typeof mode!=='undefined' && mode==='signup'){
+          if(passInp.value.length < 8){
+            e.stopImmediatePropagation();
+            msgEl.textContent='Password must be at least 8 characters.';
+            passInp.focus();
+            return;
+          }
           if(passInp.value !== confirmInp.value){
             e.stopImmediatePropagation();
             msgEl.textContent='Passwords do not match. Please re-enter.';
             confirmInp.focus();
+            return;
           }
         }
       },true);
@@ -224,4 +229,3 @@
   </script>
 </body>
 </html>
-

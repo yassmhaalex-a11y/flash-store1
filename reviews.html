@@ -1,1 +1,224 @@
-<!doctype html><html lang="en"><head><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/icon-180.png"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Customer Reviews | FLASH STORE Egypt</title><link rel="stylesheet" href="/style.css"><meta name="robots" content="index,follow"><link rel="canonical" href="https://flash-store1.vercel.app/reviews.html"><meta property="og:type" content="website"><meta property="og:title" content="Customer Reviews | FLASH STORE Egypt"><meta property="og:description" content="Read customer reviews and share your experience with FLASH STORE, an Xbox gaming store in Egypt."><meta property="og:url" content="https://flash-store1.vercel.app/reviews.html"><meta property="og:image" content="https://flash-store1.vercel.app/icon-512.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Customer Reviews | FLASH STORE Egypt"><meta name="twitter:description" content="Read customer reviews and share your experience with FLASH STORE, an Xbox gaming store in Egypt."><meta name="theme-color" content="#0b0d14"><link rel="stylesheet" href="/v56-beta.css?v=1"><link rel="stylesheet" href="/v57.css?v=1"></head><body><main class="v45-page"><a class="btn flash-review-back" href="/">← Back to FLASH STORE</a><h1>Customer Reviews</h1><h2 id="reviewSummary">Loading...</h2><section id="reviews"></section><form id="reviewForm"><h2>Write a review</h2><input name="name" placeholder="Your name" minlength="2" maxlength="80" required><label>Rating (out of 10)</label><select name="rating" required><option value="">Choose rating</option><option value="10">10/10</option><option value="9">9/10</option><option value="8">8/10</option><option value="7">7/10</option><option value="6">6/10</option><option value="5">5/10</option><option value="4">4/10</option><option value="3">3/10</option><option value="2">2/10</option><option value="1">1/10</option></select><textarea name="comment" placeholder="Your experience" minlength="3" maxlength="1500" required></textarea><button class="btn">Submit Review</button><p id="reviewMessage" role="status"></p></form><div id="reviewThanks" class="review-thanks-overlay" hidden><div class="review-thanks-card" role="dialog" aria-modal="true" aria-labelledby="thanksTitle"><div class="review-thanks-icon">★</div><h2 id="thanksTitle">Thank you for your review!</h2><p>Your feedback means a lot to FLASH STORE. Your review has been submitted and is waiting for approval.</p><a class="btn" href="/">Continue to FLASH STORE</a><button type="button" class="btn review-thanks-secondary" id="thanksClose">Back to Reviews</button></div></div></main><script src="/v57-features.js"></script><script src="/reviews.js"></script><script src="/v57-loader.js"></script><script src="/v60-session.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Customer Reviews | FLASH STORE Egypt</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/v56-beta.css?v=1">
+  <link rel="stylesheet" href="/v57.css?v=1">
+  <meta name="theme-color" content="#0b0d14">
+  <style>
+    .rev-wrap{max-width:1050px;margin:0 auto;padding:24px 16px 80px}
+    .rev-back{display:inline-flex;align-items:center;gap:8px;color:#9ca3af;text-decoration:none;font-weight:700;font-size:14px;margin-bottom:18px;transition:color .2s}
+    .rev-back:hover{color:#ffb000}
+    .rev-hero{background:linear-gradient(145deg,#151a26,#0e1118);border:1px solid #283042;border-radius:24px;padding:28px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.5);margin-bottom:26px}
+    .rev-hero h1{margin:6px 0 8px;font-size:30px;line-height:1.2}
+    .rev-score-card{background:#0b0d12;border:1px solid rgba(255,176,0,.35);border-radius:18px;padding:20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .rev-big-num{font-size:44px;font-weight:900;color:#fff;line-height:1}
+    .rev-big-num small{font-size:16px;color:#9ca3af;font-weight:700}
+    .rev-stars-gold{color:#ffb000;font-size:20px;letter-spacing:2px;text-shadow:0 0 12px rgba(255,176,0,.5)}
+    .rev-google-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;color:#e5e7eb;margin-top:8px}
+    .rev-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:start}
+    .rev-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+    .rev-chip{background:#131720;border:1px solid #2a3142;color:#d1d5db;padding:8px 14px;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s}
+    .rev-chip.active{background:linear-gradient(135deg,#ff3b30,#ffb000);color:#0b0d12;border-color:transparent}
+    .rev-list{display:grid;gap:14px}
+    .rev-card{background:#131720;border:1px solid #242b3a;border-radius:18px;padding:18px;transition:transform .2s,border-color .2s}
+    .rev-card:hover{transform:translateY(-2px);border-color:#3a445c}
+    .rev-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+    .rev-author{display:flex;align-items:center;gap:11px}
+    .rev-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#ff3b30,#ffb000);color:#0b0d12;font-weight:900;font-size:16px;display:grid;place-items:center;flex-shrink:0}
+    .rev-name{font-weight:800;font-size:15px;color:#fff;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .rev-verified{font-size:11px;background:rgba(34,197,94,.14);color:#4ade80;border:1px solid rgba(34,197,94,.3);padding:2px 7px;border-radius:6px;font-weight:700}
+    .rev-date{font-size:12px;color:#6b7280}
+    .rev-badge-score{background:rgba(255,176,0,.14);border:1px solid rgba(255,176,0,.35);color:#ffb000;font-weight:800;font-size:12px;padding:4px 9px;border-radius:8px;white-space:nowrap}
+    .rev-comment{margin:0;color:#d1d5db;font-size:14px;line-height:1.65;white-space:pre-line}
+    .rev-form-box{background:#131720;border:1px solid #2a3244;border-radius:20px;padding:22px;position:sticky;top:20px}
+    .rev-form-box h2{margin:0 0 6px;font-size:20px}
+    .rev-star-picker{display:flex;gap:6px;margin:8px 0 14px;flex-direction:row-reverse;justify-content:flex-end}
+    .rev-star-picker button{background:#0b0d12;border:1px solid #2a3142;color:#4b5563;font-size:24px;width:44px;height:44px;border-radius:12px;cursor:pointer;transition:all .15s}
+    .rev-star-picker button.lit,.rev-star-picker button:hover,.rev-star-picker button:hover ~ button{color:#ffb000;border-color:#ffb000;background:rgba(255,176,0,.1)}
+    .rev-field{margin-bottom:13px}
+    .rev-field label{display:block;font-size:12px;font-weight:700;color:#9ca3af;margin-bottom:5px}
+    .rev-field input,.rev-field textarea{width:100%;background:#0b0d12;border:1px solid #2c3446;color:#fff;border-radius:12px;padding:11px 13px;font-size:14px;outline:none}
+    .rev-field input:focus,.rev-field textarea:focus{border-color:#ffb000}
+    @media(max-width:850px){.rev-hero,.rev-grid{grid-template-columns:1fr}.rev-form-box{position:static}}
+  </style>
+</head>
+<body>
+  <div class="rev-wrap">
+    <a class="rev-back" href="/">← Back to FLASH STORE</a>
+
+    <section class="rev-hero">
+      <div>
+        <span class="eyebrow">TRUSTED BY GAMERS IN EGYPT</span>
+        <h1>Customer Reviews</h1>
+        <p class="muted" style="margin:0">Real feedback from players who bought Xbox games, Game Pass & gift cards from FLASH STORE.</p>
+        <div class="rev-google-pill">⭐ Verified Store Ratings • Instant Digital Delivery</div>
+      </div>
+      <div class="rev-score-card">
+        <div>
+          <div class="rev-big-num" id="revAvgNum">5.0 <small>/ 5</small></div>
+          <div class="rev-stars-gold" style="margin-top:6px">★★★★★</div>
+          <div class="muted" id="revCountText" style="font-size:12px;margin-top:4px">Loading reviews...</div>
+        </div>
+        <div style="text-align:right">
+          <span style="display:inline-block;background:rgba(34,197,94,.16);color:#4ade80;border:1px solid rgba(34,197,94,.35);padding:6px 12px;border-radius:12px;font-weight:800;font-size:13px">100% Authentic</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="rev-grid">
+      <div>
+        <div class="rev-filters">
+          <button type="button" class="rev-chip active" data-filter="all">All Reviews</button>
+          <button type="button" class="rev-chip" data-filter="top">⭐ 5-Star Only</button>
+          <button type="button" class="rev-chip" data-filter="recent">🕒 Most Recent</button>
+        </div>
+        <div id="reviewsList" class="rev-list"><p class="muted">Loading reviews...</p></div>
+      </div>
+
+      <aside class="rev-form-box">
+        <h2>Write a Review</h2>
+        <p class="muted" style="font-size:13px;margin:0 0 12px">Share your experience with FLASH STORE</p>
+        <form id="reviewForm">
+          <label style="display:block;font-size:12px;font-weight:700;color:#9ca3af">Your Rating *</label>
+          <div class="rev-star-picker" id="starPicker">
+            <button type="button" data-val="10" class="lit" title="5 Stars (10/10)">★</button>
+            <button type="button" data-val="8" title="4 Stars (8/10)">★</button>
+            <button type="button" data-val="6" title="3 Stars (6/10)">★</button>
+            <button type="button" data-val="4" title="2 Stars (4/10)">★</button>
+            <button type="button" data-val="2" title="1 Star (2/10)">★</button>
+          </div>
+          <input type="hidden" id="revRating" value="10">
+          <div class="rev-field">
+            <label>Your Name *</label>
+            <input id="revName" required minlength="2" maxlength="80" placeholder="Enter your name">
+          </div>
+          <div class="rev-field">
+            <label>Your Review *</label>
+            <textarea id="revComment" rows="4" required minlength="3" maxlength="1500" placeholder="How was the speed, price, and support?"></textarea>
+          </div>
+          <button type="submit" id="revSubmit" class="btn" style="width:100%">Publish Review</button>
+          <p id="revMsg" style="font-size:13px;font-weight:700;margin:10px 0 0"></p>
+        </form>
+      </aside>
+    </div>
+  </div>
+
+  <script src="/v57-features.js"></script>
+  <script src="/v60-session.js"></script>
+  <script>
+    const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+    let allReviews=[],filterMode='all';
+
+    // Interactive Star Picker
+    const pickerBtns=[...document.querySelectorAll('#starPicker button')];
+    const ratingInput=document.getElementById('revRating');
+    pickerBtns.forEach(btn=>{
+      btn.onclick=()=>{
+        const v=Number(btn.dataset.val);
+        ratingInput.value=v;
+        pickerBtns.forEach(b=>b.classList.toggle('lit',Number(b.dataset.val)<=v));
+      };
+    });
+
+    // Filter Chips
+    document.querySelectorAll('.rev-chip').forEach(chip=>{
+      chip.onclick=()=>{
+        document.querySelectorAll('.rev-chip').forEach(c=>c.classList.remove('active'));
+        chip.classList.add('active');
+        filterMode=chip.dataset.filter;
+        renderReviews();
+      };
+    });
+
+    function renderReviews(){
+      const root=document.getElementById('reviewsList');
+      let list=[...allReviews];
+      if(filterMode==='top') list=list.filter(r=>Number(r.rating)>=9);
+      if(!list.length){
+        root.innerHTML='<div class="rev-card"><p class="muted" style="margin:0">No reviews in this filter yet. Be the first to review!</p></div>';
+        return;
+      }
+      root.innerHTML=list.map(r=>{
+        const starsCount=Math.max(1,Math.min(5,Math.round(Number(r.rating||10)/2)));
+        const stars='★'.repeat(starsCount)+'☆'.repeat(5-starsCount);
+        const initial=(String(r.display_name||'G').trim()[0]||'G').toUpperCase();
+        const dt=r.created_at?new Date(r.created_at).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'';
+        return `<article class="rev-card">
+          <div class="rev-card-top">
+            <div class="rev-author">
+              <div class="rev-avatar">${esc(initial)}</div>
+              <div>
+                <div class="rev-name">${esc(r.display_name)} <span class="rev-verified">✓ Verified Buyer</span></div>
+                <div class="rev-date">${esc(dt)}</div>
+              </div>
+            </div>
+            <div class="rev-badge-score">${stars} (${Number(r.rating)}/10)</div>
+          </div>
+          <p class="rev-comment">${esc(r.comment)}</p>
+        </article>`;
+      }).join('');
+    }
+
+    async function loadReviews(){
+      try{
+        const r=await fetch('/api/reviews',{cache:'no-store'});
+        const d=await r.json();
+        allReviews=d.reviews||[];
+        const count=Number(d.count||allReviews.length);
+        const avg5=count?((Number(d.average||10)/2).toFixed(1)):'5.0';
+        document.getElementById('revAvgNum').innerHTML=`${avg5} <small>/ 5</small>`;
+        document.getElementById('revCountText').textContent=`Based on ${count} customer review${count===1?'':'s'}`;
+        renderReviews();
+      }catch(_){
+        document.getElementById('reviewsList').innerHTML='<p class="muted">Could not load reviews right now.</p>';
+      }
+    }
+
+    // Auto-fill logged in user's name
+    fetch('/api/auth?mode=me',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(u=>{
+      if(u?.full_name) document.getElementById('revName').value=u.full_name;
+    }).catch(()=>{});
+
+    document.getElementById('reviewForm').onsubmit=async e=>{
+      e.preventDefault();
+      const btn=document.getElementById('revSubmit');
+      const msg=document.getElementById('revMsg');
+      btn.disabled=true;
+      msg.style.color='#ffb000';
+      msg.textContent='Publishing review...';
+      try{
+        const res=await fetch('/api/reviews',{
+          method:'POST',
+          headers:{'content-type':'application/json'},
+          credentials:'same-origin',
+          body:JSON.stringify({
+            name:document.getElementById('revName').value.trim(),
+            rating:Number(ratingInput.value||10),
+            comment:document.getElementById('revComment').value.trim()
+          })
+        });
+        const data=await res.json().catch(()=>({}));
+        if(!res.ok)throw Error(data.error||'Please sign in first to post a review.');
+        msg.style.color='#4ade80';
+        msg.textContent='✓ Thank you! Your review is live now.';
+        document.getElementById('revComment').value='';
+        await loadReviews();
+      }catch(err){
+        msg.style.color='#ff6b6b';
+        msg.textContent='✕ '+err.message;
+      }finally{
+        btn.disabled=false;
+      }
+    };
+
+    loadReviews();
+  </script>
+</body>
+</html>

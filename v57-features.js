@@ -650,4 +650,35 @@ if(location.pathname==='/'||location.pathname==='/index.html'){const recent=docu
     e.preventDefault();
     openMiniCart();
   },true);
+})();/* V91 Compact & Clean Left Drawer Menu */
+(()=>{
+  const st=document.createElement('style');
+  st.textContent=`
+    #drawer, .drawer{
+      width:240px!important;
+      max-width:75vw!important;
+      padding:14px 12px!important;
+    }
+    #drawer .drawer-head{
+      padding-bottom:10px!important;
+      margin-bottom:8px!important;
+    }
+    #drawer .drawer-links{
+      display:grid!important;
+      gap:2px!important;
+    }
+    #drawer .drawer-links a, #drawer a{
+      padding:8px 10px!important;
+      font-size:13px!important;
+      border-radius:9px!important;
+      line-height:1.3!important;
+    }
+    #drawer h3, #drawer h4, #drawer .drawer-title{
+      margin:10px 0 4px!important;
+      font-size:12px!important;
+      padding:0 10px!important;
+    }
+  `;
+  document.head.appendChild(st);
 })();
+

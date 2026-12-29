@@ -492,56 +492,61 @@ if(location.pathname==='/'||location.pathname==='/index.html'){const recent=docu
       }
     },300);
   }
-})();/* V88 Slide-Over Mini Cart Drawer */
+})();/* V89 Smart Transparent Auto-Open Non-Blocking Mini Cart */
 (()=>{
   if(location.pathname==='/checkout.html')return;
 
   const st=document.createElement('style');
   st.textContent=`
-    #v88CartBackdrop{position:fixed;inset:0;background:rgba(4,6,11,.74);backdrop-filter:blur(6px);z-index:999990;opacity:0;pointer-events:none;transition:opacity .25s ease}
-    #v88CartBackdrop.open{opacity:1;pointer-events:auto}
-    #v88CartDrawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,92vw);background:linear-gradient(170deg,#151a26 0%,#0b0d13 100%);border-left:1px solid rgba(255,176,0,.3);box-shadow:-20px 0 60px rgba(0,0,0,.85);z-index:999991;display:flex;flex-direction:column;transform:translateX(102%);transition:transform .28s cubic-bezier(.22,1,.36,1)}
-    #v88CartDrawer.open{transform:translateX(0)}
-    .v88-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
-    .v88-head strong{font-size:17px;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px}
-    .v88-badge{background:rgba(255,176,0,.16);color:#ffb000;border:1px solid rgba(255,176,0,.4);font-size:12px;padding:2px 8px;border-radius:999px}
-    .v88-close{width:34px;height:34px;border-radius:10px;background:#1a202e;border:1px solid #2b3346;color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
-    .v88-body{flex:1;overflow-y:auto;padding:16px 18px;display:grid;gap:12px;align-content:start}
-    .v88-item{display:flex;gap:12px;background:#11151f;border:1px solid #232a3a;border-radius:14px;padding:11px;align-items:center}
-    .v88-item img{width:54px;height:54px;border-radius:10px;object-fit:cover;background:#090b10;flex-shrink:0}
+    #v88CartDrawer{
+      position:fixed;top:76px;right:14px;width:min(365px,calc(100vw - 28px));max-height:calc(100vh - 96px);
+      background:rgba(15,19,29,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      border:1px solid rgba(255,176,0,.35);border-radius:20px;
+      box-shadow:0 20px 55px rgba(0,0,0,.75);z-index:999991;
+      display:flex;flex-direction:column;
+      opacity:0;pointer-events:none;transform:translateX(110%);
+      transition:transform .32s cubic-bezier(.22,1,.36,1),opacity .25s ease,background .25s ease,box-shadow .25s ease;
+    }
+    #v88CartDrawer.open{transform:translateX(0);pointer-events:auto;opacity:.58}
+    #v88CartDrawer.open:hover, #v88CartDrawer.open.focused{
+      opacity:1;background:rgba(15,19,29,.97);
+      border-color:#ffb000;box-shadow:0 24px 65px rgba(0,0,0,.92),0 0 28px rgba(255,176,0,.22);
+    }
+    .v88-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .v88-head strong{font-size:15px;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px}
+    .v88-badge{background:rgba(255,176,0,.18);color:#ffb000;border:1px solid rgba(255,176,0,.45);font-size:11px;padding:2px 8px;border-radius:999px}
+    .v88-close{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+    .v88-body{flex:1;overflow-y:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}
+    .v88-item{display:flex;gap:10px;background:rgba(11,14,21,.75);border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:9px;align-items:center}
+    .v88-item img{width:46px;height:46px;border-radius:9px;object-fit:cover;background:#090b10;flex-shrink:0}
     .v88-info{flex:1;min-width:0}
-    .v88-title{font-size:13.5px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .v88-opt{font-size:11.5px;color:#9ca3af;margin-top:2px}
-    .v88-price{font-size:13px;font-weight:800;color:#ffb000;margin-top:4px}
-    .v88-qty{display:flex;align-items:center;gap:6px;margin-top:6px}
-    .v88-qty button{width:26px;height:26px;border-radius:8px;background:#1b2130;border:1px solid #2d364a;color:#fff;font-weight:800;cursor:pointer}
-    .v88-qty span{font-size:12.5px;font-weight:800;min-width:18px;text-align:center;color:#fff}
-    .v88-del{background:transparent;border:0;color:#6b7280;font-size:18px;cursor:pointer;padding:4px}
+    .v88-title{font-size:13px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .v88-opt{font-size:11px;color:#9ca3af}
+    .v88-price{font-size:12.5px;font-weight:800;color:#ffb000;margin-top:2px}
+    .v88-qty{display:flex;align-items:center;gap:6px;margin-top:4px}
+    .v88-qty button{width:23px;height:23px;border-radius:7px;background:#1b2130;border:1px solid #2d364a;color:#fff;font-weight:800;cursor:pointer;font-size:13px}
+    .v88-qty span{font-size:12px;font-weight:800;min-width:16px;text-align:center;color:#fff}
+    .v88-del{background:transparent;border:0;color:#6b7280;font-size:17px;cursor:pointer;padding:2px}
     .v88-del:hover{color:#ff6b6b}
-    .v88-foot{padding:18px 20px;border-top:1px solid rgba(255,255,255,.08);background:#0d1017;display:grid;gap:10px}
-    .v88-sub-row{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#cbd5e1;font-weight:700}
-    .v88-sub-row strong{font-size:19px;color:#ffb000;font-weight:900}
-    .v88-empty{text-align:center;padding:48px 16px;color:#9ca3af}
+    .v88-foot{padding:13px 16px;border-top:1px solid rgba(255,255,255,.08);display:grid;gap:8px}
+    .v88-sub-row{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#cbd5e1;font-weight:700}
+    .v88-sub-row strong{font-size:17px;color:#ffb000;font-weight:900}
   `;
   document.head.appendChild(st);
-  const backdrop=document.createElement('div');
-  backdrop.id='v88CartBackdrop';
+
   const drawer=document.createElement('aside');
   drawer.id='v88CartDrawer';
-  drawer.setAttribute('aria-label','Shopping Cart');
   drawer.innerHTML=`
     <div class="v88-head">
-      <strong>Your Cart <span class="v88-badge" id="v88Badge">0</span></strong>
-      <button type="button" class="v88-close" id="v88Close" aria-label="Close">×</button>
+      <strong>Cart <span class="v88-badge" id="v88Badge">0</span></strong>
+      <button type="button" class="v88-close" id="v88Close">×</button>
     </div>
     <div class="v88-body" id="v88Body"></div>
     <div class="v88-foot" id="v88Foot">
       <div class="v88-sub-row"><span>Subtotal</span><strong id="v88Subtotal">0 EGP</strong></div>
-      <a href="/checkout.html" class="btn" style="width:100%;text-align:center;padding:13px;border-radius:12px">Proceed to Checkout →</a>
-      <button type="button" class="small-btn" id="v88Continue" style="width:100%;padding:10px;border-radius:11px">Continue Shopping</button>
+      <a href="/checkout.html" class="btn" style="width:100%;text-align:center;padding:11px;border-radius:11px;font-size:13.5px">Proceed to Checkout →</a>
     </div>
   `;
-  document.body.appendChild(backdrop);
   document.body.appendChild(drawer);
 
   const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
@@ -550,28 +555,36 @@ if(location.pathname==='/'||location.pathname==='/index.html'){const recent=docu
     localStorage.setItem('flashCart',JSON.stringify(c));
     const totalQty=c.reduce((s,i)=>s+Number(i.qty||1),0);
     document.querySelectorAll('#cartCount,#cartCountDesktop,#cartCountMobile').forEach(el=>el.textContent=totalQty);
-    window.dispatchEvent(new Event('storage'));
   };
+
+  let hideTimer=null,lastRaw=localStorage.getItem('flashCart')||'[]';
+  function scheduleAutoHide(){
+    clearTimeout(hideTimer);
+    hideTimer=setTimeout(()=>{
+      if(!drawer.matches(':hover')) drawer.classList.remove('open','focused');
+    },5000);
+  }
+
+  drawer.addEventListener('mouseenter',()=>{clearTimeout(hideTimer);drawer.classList.add('focused')});
+  drawer.addEventListener('mouseleave',()=>{drawer.classList.remove('focused');scheduleAutoHide()});
+  drawer.addEventListener('touchstart',()=>{clearTimeout(hideTimer);drawer.classList.add('focused')},{passive:true});
 
   function renderMiniCart(){
     const cart=getCart();
     const body=document.getElementById('v88Body');
     const foot=document.getElementById('v88Foot');
-    const badge=document.getElementById('v88Badge');
-    const subEl=document.getElementById('v88Subtotal');
     const totalQty=cart.reduce((s,i)=>s+Number(i.qty||1),0);
-    badge.textContent=totalQty;
+    document.getElementById('v88Badge').textContent=totalQty;
 
     if(!cart.length){
-      body.innerHTML=`<div class="v88-empty"><p style="font-size:15px;font-weight:800;color:#fff;margin:0 0 6px">Your cart is empty</p><p style="font-size:13px;margin:0">Explore our games & subscriptions to add items here.</p></div>`;
+      body.innerHTML=`<p class="muted" style="text-align:center;padding:26px 10px;margin:0;font-size:13px">Your cart is empty.</p>`;
       foot.style.display='none';
       return;
     }
     foot.style.display='grid';
     let sub=0;
     body.innerHTML=cart.map((item,idx)=>{
-      const q=Number(item.qty||1);
-      const p=Number(item.price||0);
+      const q=Number(item.qty||1),p=Number(item.price||0);
       sub+=p*q;
       const img=item.image_url||item.image||'/icon-180.png';
       return `<div class="v88-item">
@@ -586,48 +599,49 @@ if(location.pathname==='/'||location.pathname==='/index.html'){const recent=docu
             <button type="button" data-act="inc" data-idx="${idx}">+</button>
           </div>
         </div>
-        <button type="button" class="v88-del" data-act="del" data-idx="${idx}" title="Remove">×</button>
+        <button type="button" class="v88-del" data-act="del" data-idx="${idx}">×</button>
       </div>`;
     }).join('');
-    subEl.textContent=sub.toLocaleString()+' EGP';
+    document.getElementById('v88Subtotal').textContent=sub.toLocaleString()+' EGP';
 
     body.querySelectorAll('button[data-act]').forEach(btn=>{
       btn.onclick=()=>{
-        const c=getCart();
-        const i=Number(btn.dataset.idx);
-        const act=btn.dataset.act;
+        const c=getCart(),i=Number(btn.dataset.idx),act=btn.dataset.act;
         if(!c[i])return;
         if(act==='inc') c[i].qty=Number(c[i].qty||1)+1;
-        if(act==='dec'){
-          if(Number(c[i].qty||1)>1) c[i].qty=Number(c[i].qty)-1;
-          else c.splice(i,1);
-        }
+        if(act==='dec'){if(Number(c[i].qty||1)>1)c[i].qty--;else c.splice(i,1);}
         if(act==='del') c.splice(i,1);
+        lastRaw=JSON.stringify(c);
         saveCart(c);
         renderMiniCart();
       };
     });
   }
 
-  function openMiniCart(){
+  function openMiniCart(isManual=false){
     renderMiniCart();
-    backdrop.classList.add('open');
     drawer.classList.add('open');
-  }
-  function closeMiniCart(){
-    backdrop.classList.remove('open');
-    drawer.classList.remove('open');
+    if(isManual) drawer.classList.add('focused');
+    scheduleAutoHide();
   }
 
-  document.getElementById('v88Close').onclick=closeMiniCart;
-  document.getElementById('v88Continue').onclick=closeMiniCart;
-  backdrop.onclick=closeMiniCart;
+  document.getElementById('v88Close').onclick=()=>{clearTimeout(hideTimer);drawer.classList.remove('open','focused')};
+
+  // Auto-open whenever an item is added to flashCart
+  setInterval(()=>{
+    const cur=localStorage.getItem('flashCart')||'[]';
+    if(cur!==lastRaw){
+      const oldLen=JSON.parse(lastRaw||'[]').reduce((s,i)=>s+Number(i.qty||1),0);
+      const newLen=JSON.parse(cur||'[]').reduce((s,i)=>s+Number(i.qty||1),0);
+      lastRaw=cur;
+      if(newLen>oldLen) openMiniCart(false);
+    }
+  },250);
 
   document.addEventListener('click',e=>{
     const link=e.target.closest('a[href="/checkout.html"], a[href*="checkout.html"]');
     if(!link || link.closest('#v88CartDrawer'))return;
     e.preventDefault();
-    openMiniCart();
+    openMiniCart(true);
   },true);
 })();
-

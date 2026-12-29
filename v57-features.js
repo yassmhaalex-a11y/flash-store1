@@ -432,5 +432,29 @@ if(location.pathname==='/'||location.pathname==='/index.html'){const recent=docu
     }
   `;
   document.head.appendChild(st);
+})();/* V85 Hide Featured Products & Recently Added Sections from Homepage */
+(()=>{
+  if(location.pathname!=='/' && location.pathname!=='/index.html')return;
+
+  const st=document.createElement('style');
+  st.textContent=`
+    #featuredSection, #newArrivalsSection, #recentlyViewed,
+    section:has(#featuredGrid), section:has(#newGrid), section:has(#recentlyViewedGrid){
+      display:none!important;
+    }
+  `;
+  document.head.appendChild(st);
+
+  setInterval(()=>{
+    document.querySelectorAll('section').forEach(sec=>{
+      const h2=sec.querySelector('h2');
+      if(!h2)return;
+      const txt=h2.textContent.trim().toLowerCase();
+      if(txt==='featured products' || txt==='recently added' || txt==='new arrivals' || txt==='recently viewed'){
+        sec.style.display='none';
+      }
+    });
+  },250);
 })();
+
 

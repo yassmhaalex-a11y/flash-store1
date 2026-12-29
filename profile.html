@@ -12,6 +12,32 @@
   <meta name="theme-color" content="#0b0d14">
   <link rel="stylesheet" href="/v56-beta.css?v=1">
   <link rel="stylesheet" href="/v57.css?v=1">
+  <style>
+    .prof-stage{max-width:680px;margin:28px auto 80px;padding:0 16px}
+    .prof-card{background:linear-gradient(155deg,rgba(22,27,39,.96),rgba(11,14,21,.98));border:1px solid rgba(255,176,0,.3);border-radius:24px;padding:30px 28px;box-shadow:0 24px 65px rgba(0,0,0,.75),0 0 35px rgba(255,176,0,.07);position:relative;overflow:hidden}
+    .prof-card::before{content:'';position:absolute;top:-70px;right:-50px;width:210px;height:210px;background:radial-gradient(circle,rgba(255,176,0,.18),transparent 70%);pointer-events:none}
+    .prof-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding-bottom:18px;margin-bottom:22px;border-bottom:1px solid rgba(255,255,255,.08);position:relative;z-index:1}
+    .prof-user{display:flex;align-items:center;gap:14px}
+    .prof-avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ff3b30,#ffb000);color:#0b0d12;font-size:22px;font-weight:900;display:grid;place-items:center;flex-shrink:0;box-shadow:0 8px 22px rgba(255,59,48,.3)}
+    .prof-head h1{margin:2px 0 0;font-size:22px;font-weight:900;color:#fff}
+    .prof-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .prof-btn-orders{background:rgba(255,176,0,.12);border:1px solid rgba(255,176,0,.4);color:#ffb000;padding:8px 14px;border-radius:11px;font-size:13px;font-weight:700;text-decoration:none;transition:all .2s}
+    .prof-btn-orders:hover{background:rgba(255,176,0,.22)}
+    .prof-btn-out{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.4);color:#ff6b6b;padding:8px 14px;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s}
+    .prof-btn-out:hover{background:rgba(239,68,68,.22)}
+    .prof-grid{display:grid;gap:16px;position:relative;z-index:1}
+    .prof-row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .prof-field{display:grid;gap:6px}
+    .prof-field label{font-size:12.5px;font-weight:700;color:#cbd5e1}
+    .prof-input-wrap{position:relative;display:flex;align-items:center}
+    .prof-input-wrap input{width:100%;background:#090b10;border:1px solid #262d3d;color:#fff;border-radius:12px;padding:12px 40px 12px 14px;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}
+    .prof-input-wrap input:focus{border-color:#ffb000;box-shadow:0 0 0 3px rgba(255,176,0,.12)}
+    .prof-eye-btn{position:absolute;right:12px;background:transparent;border:0;color:#9ca3af;cursor:pointer;padding:4px;display:inline-flex;align-items:center;justify-content:center}
+    .prof-eye-btn:hover{color:#fff}
+    .prof-eye-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .prof-divider{border:0;border-top:1px dashed rgba(255,255,255,.1);margin:4px 0}
+    @media(max-width:640px){.prof-card{padding:22px 18px}.prof-row-2{grid-template-columns:1fr}.prof-actions{width:100%}.prof-btn-orders,.prof-btn-out{flex:1;text-align:center}}
+  </style>
 </head>
 <body>
   <header class="header">
@@ -21,7 +47,7 @@
         <a href="/">Store</a>
         <a href="/account.html#orders">My Orders</a>
         <a href="/checkout.html">Cart <b id="cartCount">0</b></a>
-        <a href="/profile.html" id="accountLink">My Account</a>
+        <a href="/profile.html" id="accountLink">Account</a>
       </nav>
     </div>
     <nav class="desktop-nav">
@@ -29,41 +55,66 @@
       <a href="/account.html#orders">My Orders</a>
       <a href="/wishlist.html">♡ Wishlist</a>
       <a href="/checkout.html">Cart <b id="cartCountDesktop">0</b></a>
-      <a href="/profile.html" id="accountLinkDesktop">My Account</a>
+      <a href="/profile.html" id="accountLinkDesktop">Account</a>
     </nav>
   </header>
 
-  <main class="section">
-    <div style="max-width:680px;margin:10px auto;background:#131720;border:1px solid #2b3242;border-radius:22px;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.5)">
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid #232936">
-        <div>
-          <span class="eyebrow">ACCOUNT SETTINGS</span>
-          <h1 style="margin:4px 0 0;font-size:24px">Profile & Security</h1>
+  <main class="prof-stage">
+    <div class="prof-card">
+      <div class="prof-head">
+        <div class="prof-user">
+          <div class="prof-avatar" id="profAvatar">U</div>
+          <div>
+            <span class="eyebrow">ACCOUNT SETTINGS</span>
+            <h1>Profile &amp; Security</h1>
+          </div>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a href="/account.html#orders" class="small-btn">📦 My Orders</a>
-          <button type="button" id="profSignOut" class="small-btn" style="border-color:#dc2626;color:#ff6b6b">🚪 Sign Out</button>
+        <div class="prof-actions">
+          <a href="/account.html#orders" class="prof-btn-orders">My Orders</a>
+          <button type="button" id="profSignOut" class="prof-btn-out">Sign Out</button>
         </div>
       </div>
 
       <p id="profLoading" class="muted">Loading your account details...</p>
 
-      <form id="profForm" style="display:none;grid-template-columns:1fr;gap:15px">
-        <div>
-          <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#d1d5db">Full Name</label>
-          <input id="profName" required style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid #2c3344;background:#0b0d12;color:#fff;font-size:15px">
+      <form id="profForm" class="prof-grid" style="display:none">
+        <div class="prof-row-2">
+          <div class="prof-field">
+            <label for="profName">Full Name *</label>
+            <div class="prof-input-wrap">
+              <input id="profName" required placeholder="Enter your full name" style="padding-right:14px">
+            </div>
+          </div>
+          <div class="prof-field">
+            <label for="profEmail">Email Address *</label>
+            <div class="prof-input-wrap">
+              <input id="profEmail" type="email" required placeholder="name@example.com" style="padding-right:14px">
+            </div>
+          </div>
         </div>
-        <div>
-          <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#d1d5db">Email Address</label>
-          <input id="profEmail" type="email" required style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid #2c3344;background:#0b0d12;color:#fff;font-size:15px">
+
+        <hr class="prof-divider">
+
+        <div class="prof-row-2">
+          <div class="prof-field">
+            <label for="profPass">New Password <span class="muted" style="font-weight:400">(optional, min 8 chars)</span></label>
+            <div class="prof-input-wrap">
+              <input id="profPass" type="password" placeholder="Enter new password">
+              <button type="button" class="prof-eye-btn" id="eyeProfPass" aria-label="Toggle password"></button>
+            </div>
+          </div>
+          <div class="prof-field">
+            <label for="profPassConfirm">Confirm New Password</label>
+            <div class="prof-input-wrap">
+              <input id="profPassConfirm" type="password" placeholder="Re-enter new password">
+              <button type="button" class="prof-eye-btn" id="eyeProfConfirm" aria-label="Toggle confirm password"></button>
+            </div>
+          </div>
         </div>
-        <div>
-          <label style="display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#d1d5db">New Password <span class="muted" style="font-weight:400">(leave empty to keep current password)</span></label>
-          <input id="profPass" type="password" placeholder="Enter new password (min 6 characters)" style="width:100%;padding:12px 14px;border-radius:12px;border:1px solid #2c3344;background:#0b0d12;color:#fff;font-size:15px">
-        </div>
+
         <div style="display:flex;align-items:center;gap:14px;margin-top:6px;flex-wrap:wrap">
-          <button type="submit" id="profSave" class="btn">Save Changes</button>
-          <span id="profMsg" style="font-size:14px;font-weight:700"></span>
+          <button type="submit" id="profSave" class="btn" style="padding:13px 26px;font-size:14px;border-radius:12px">Save Changes</button>
+          <span id="profMsg" style="font-size:13.5px;font-weight:700"></span>
         </div>
       </form>
     </div>
@@ -75,12 +126,36 @@
     (async()=>{
       const loading=document.getElementById('profLoading');
       const form=document.getElementById('profForm');
+      const avatar=document.getElementById('profAvatar');
+      const nameInp=document.getElementById('profName');
+      const emailInp=document.getElementById('profEmail');
+      const passInp=document.getElementById('profPass');
+      const confirmInp=document.getElementById('profPassConfirm');
+
+      const EYE_OFF=`<svg viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+      const EYE_ON=`<svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
+
+      function bindEye(btnId,inp){
+        const btn=document.getElementById(btnId);
+        if(!btn)return;
+        btn.innerHTML=EYE_OFF;
+        btn.onclick=()=>{
+          const show=inp.type==='password';
+          inp.type=show?'text':'password';
+          btn.innerHTML=show?EYE_ON:EYE_OFF;
+        };
+      }
+      bindEye('eyeProfPass',passInp);
+      bindEye('eyeProfConfirm',confirmInp);
+
       try{
         const r=await fetch('/api/auth?mode=me',{credentials:'same-origin',cache:'no-store'});
         if(!r.ok){location.href='/account.html';return}
         const u=await r.json();
-        document.getElementById('profName').value=u.full_name||'';
-        document.getElementById('profEmail').value=u.email||'';
+        nameInp.value=u.full_name||'';
+        emailInp.value=u.email||'';
+        const init=((u.full_name||u.email||'U').trim()[0]||'U').toUpperCase();
+        if(avatar) avatar.textContent=init;
         loading.style.display='none';
         form.style.display='grid';
       }catch(_){location.href='/account.html'}
@@ -94,6 +169,22 @@
         e.preventDefault();
         const btn=document.getElementById('profSave');
         const msg=document.getElementById('profMsg');
+        const newPass=passInp.value;
+        const confPass=confirmInp.value;
+
+        if(newPass && newPass.length<8){
+          msg.style.color='#ff6b6b';
+          msg.textContent='New password must be at least 8 characters.';
+          passInp.focus();
+          return;
+        }
+        if(newPass !== confPass){
+          msg.style.color='#ff6b6b';
+          msg.textContent='Passwords do not match. Please re-enter.';
+          confirmInp.focus();
+          return;
+        }
+
         btn.disabled=true;
         msg.style.color='#ffb000';
         msg.textContent='Saving changes...';
@@ -104,16 +195,19 @@
             credentials:'same-origin',
             body:JSON.stringify({
               mode:'update_profile',
-              full_name:document.getElementById('profName').value.trim(),
-              email:document.getElementById('profEmail').value.trim(),
-              password:document.getElementById('profPass').value
+              full_name:nameInp.value.trim(),
+              email:emailInp.value.trim(),
+              password:newPass
             })
           });
           const data=await res.json().catch(()=>({}));
           if(!res.ok)throw Error(data.error||'Update failed');
-          msg.style.color='#22c55e';
+          msg.style.color='#4ade80';
           msg.textContent='✓ '+data.message;
-          document.getElementById('profPass').value='';
+          passInp.value='';
+          confirmInp.value='';
+          const init=((nameInp.value||emailInp.value||'U').trim()[0]||'U').toUpperCase();
+          if(avatar) avatar.textContent=init;
         }catch(err){
           msg.style.color='#ff6b6b';
           msg.textContent='✕ '+err.message;

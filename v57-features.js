@@ -366,4 +366,71 @@ if(location.pathname==='/'||location.pathname==='/index.html'){const recent=docu
       }
     },300);
   }catch(_){}
+})();/* V83 Targeted & Clean Checkout UI Polish (Zero Layout Breakage) */
+(()=>{
+  if(location.pathname!=='/checkout.html')return;
+
+  const st=document.createElement('style');
+  st.textContent=`
+    /* 1. Sleek Inputs & Selects inside Checkout */
+    main input:not([type="file"]):not([type="checkbox"]):not([type="radio"]),
+    main select,
+    main textarea{
+      background:#090b10!important;
+      border:1.5px solid #262d3d!important;
+      border-radius:12px!important;
+      padding:12px 14px!important;
+      color:#fff!important;
+      font-size:14px!important;
+      transition:border-color .2s,box-shadow .2s!important;
+    }
+    main input:not([type="file"]):focus,
+    main select:focus,
+    main textarea:focus{
+      border-color:#ffb000!important;
+      box-shadow:0 0 0 3px rgba(255,176,0,.14)!important;
+      outline:none!important;
+    }
+
+    /* 2. Glowing File Upload Box for Payment Proof */
+    main input[type="file"]{
+      background:#090b10!important;
+      border:1.5px dashed rgba(255,176,0,.45)!important;
+      border-radius:14px!important;
+      padding:14px!important;
+      width:100%!important;
+      color:#cbd5e1!important;
+      cursor:pointer!important;
+    }
+    main input[type="file"]:hover{
+      border-color:#ffb000!important;
+      background:rgba(255,176,0,.05)!important;
+    }
+
+    /* 3. Modern Buttons & Step Highlights */
+    main button.btn{
+      border-radius:13px!important;
+      font-weight:800!important;
+      letter-spacing:.3px!important;
+      box-shadow:0 8px 22px rgba(255,59,48,.28)!important;
+      transition:transform .15s,filter .15s!important;
+    }
+    main button.btn:hover:not(:disabled){
+      transform:translateY(-1px)!important;
+      filter:brightness(1.06)!important;
+    }
+    main button.small-btn{
+      border-radius:11px!important;
+      font-weight:700!important;
+    }
+
+    /* 4. Highlight Total Price */
+    #total, #checkoutTotal, .total-row strong{
+      color:#ffb000!important;
+      font-size:20px!important;
+      font-weight:900!important;
+    }
+  `;
+  document.head.appendChild(st);
 })();
+

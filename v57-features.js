@@ -520,7 +520,7 @@ if(location.pathname==='/'||location.pathname==='/index.html'){const recent=docu
     .v88-item{display:flex;gap:10px;background:rgba(11,14,21,.75);border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:9px;align-items:center}
     .v88-item img{width:46px;height:46px;border-radius:9px;object-fit:cover;background:#090b10;flex-shrink:0}
     .v88-info{flex:1;min-width:0}
-    .v88-title{font-size:13px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .v88-title{font-size:13px;font-weight:800;color:#fff;line-height:1.35;white-space:normal;word-break:break-word}
     .v88-opt{font-size:11px;color:#9ca3af}
     .v88-price{font-size:12.5px;font-weight:800;color:#ffb000;margin-top:2px}
     .v88-qty{display:flex;align-items:center;gap:6px;margin-top:4px}

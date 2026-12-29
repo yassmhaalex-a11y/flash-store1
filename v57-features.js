@@ -580,9 +580,10 @@ if(location.pathname==='/'||location.pathname==='/index.html'){const recent=docu
       sub+=p*q;
       const img=item.image_url||item.image||'/icon-180.png';
       return `<div class="v88-item">
-        <img src="${esc(img)}" alt="${esc(item.title)}">
-        <div class="v88-info">
-          <div class="v88-title">${esc(item.title)}</div>
+      <img src="${esc(img)}" alt="${esc(item.name||item.title||'Product')}">
+<div class="v88-info">
+  <div class="v88-title">${esc(item.name||item.title||'Product')}</div>
+
           ${item.option?`<div class="v88-opt">${esc(item.option)}</div>`:''}
           <div class="v88-price">${(p*q).toLocaleString()} EGP</div>
           <div class="v88-qty">

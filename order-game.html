@@ -1,1 +1,208 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Request Your Game | FLASH STORE</title><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/v60-order-game.css"></head><body><main class="request-shell"><header class="request-brand"><a href="/">⚡ <b>FLASH <span>STORE</span></b></a><small>MORE THAN A STORE</small></header><section class="request-hero"><div class="request-icon">🎮</div><p class="eyebrow">CAN'T FIND YOUR GAME?</p><h1>REQUEST YOUR GAME</h1><p>Your favorite Xbox game isn't listed? Tell us what you're looking for, and our team will review your request.</p><div class="request-tags">Xbox Only · Secure Requests</div></section><section class="request-panel" id="requestPanel"><h2>GAME REQUEST FORM</h2><p>Fill out the details below to help us find the right game for you.</p><div id="authNotice" class="request-notice" hidden>Please <a id="signInLink" href="/account.html?return=%2Forder-game.html">sign in</a> to submit a game request.</div><form id="gameForm"><label>Game Title *<input name="game" maxlength="150" placeholder="e.g. Forza Horizon 6" required></label><fieldset><legend>Game Edition</legend><label><input type="radio" name="edition" value="standard" checked> Standard Edition</label><label><input type="radio" name="edition" value="deluxe"> Deluxe Edition</label><label><input type="radio" name="edition" value="ultimate"> Ultimate / Premium Edition</label><label><input type="radio" name="edition" value="other"> Other Edition</label></fieldset><fieldset><legend>Preferred Account Type</legend><div class="request-types"><label><input type="radio" name="account_type" value="home" checked> Home</label><label><input type="radio" name="account_type" value="sign"> Sign</label><label><input type="radio" name="account_type" value="full"> Full</label><label><input type="radio" name="account_type" value="personal"> Personal</label></div></fieldset><label>Additional Details (Optional)<textarea name="notes" maxlength="800" rows="4" placeholder="Tell us anything else about your request..."></textarea></label><div class="request-notice">Submitting a request is free and doesn't guarantee availability. We'll review your request first.</div><button class="request-submit" id="submitBtn" type="submit">SUBMIT GAME REQUEST</button><p id="msg" role="status"></p></form></section><section class="request-panel" id="successPanel" hidden><div class="request-icon">✓</div><h2>THANK YOU!</h2><h3>Your Game Request Was Submitted Successfully!</h3><p id="successText"></p><span class="request-status">Pending Review</span><button class="request-submit" id="anotherBtn" type="button">REQUEST ANOTHER GAME</button></section><section class="request-panel"><h2>HOW IT WORKS</h2><p><b>01 · Tell Us Your Game</b><br>Enter the game title, edition, and account type.</p><p><b>02 · We Review Your Request</b><br>Our team checks the details and available options.</p><p><b>03 · Stay Updated</b><br>We'll review your request and contact you about any updates.</p></section><footer>FLASH STORE · MORE THAN A STORE<br>flashstore.support@gmail.com</footer></main><script src="/v60-order-game.js"></script><script src="/v60-session.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Request Your Game | FLASH STORE</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/v56-beta.css?v=1">
+  <link rel="stylesheet" href="/v57.css?v=1">
+  <meta name="theme-color" content="#0b0d14">
+  <style>
+    .req-stage{max-width:860px;margin:28px auto 80px;padding:0 16px}
+    .req-back{display:inline-flex;align-items:center;gap:8px;color:#9ca3af;text-decoration:none;font-weight:700;font-size:14px;margin-bottom:18px;transition:color .2s}
+    .req-back:hover{color:#ffb000}
+    .req-hero{background:linear-gradient(155deg,#181d2b 0%,#0b0d13 100%);border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:30px 28px;margin-bottom:24px;position:relative;overflow:hidden;box-shadow:0 22px 60px rgba(0,0,0,.65)}
+    .req-hero::before{content:'';position:absolute;top:-70px;right:-50px;width:220px;height:220px;background:radial-gradient(circle,rgba(255,176,0,.2),transparent 70%);pointer-events:none}
+    .req-hero h1{margin:6px 0 8px;font-size:28px;font-weight:900;color:#fff}
+    .req-hero p{margin:0;color:#9ca3af;font-size:14px;line-height:1.6;max-width:600px}
+    .req-pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .req-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;color:#e5e7eb}
+    .req-pill svg{width:14px;height:14px;stroke:#ffb000;fill:none;stroke-width:2.3}
+    .req-card{background:#0e1118;border:1px solid rgba(255,255,255,.09);border-radius:24px;padding:28px;box-shadow:0 24px 65px rgba(0,0,0,.7);margin-bottom:26px}
+    .req-card h2{margin:0 0 4px;font-size:21px;font-weight:900;color:#fff}
+    .req-grid-2{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-bottom:18px}
+    .req-field{display:grid;gap:6px;margin-bottom:18px}
+    .req-grid-2 .req-field{margin-bottom:0}
+    .req-field label{font-size:12.5px;font-weight:700;color:#cbd5e1}
+    .req-field input,.req-field textarea{width:100%;background:#131720;border:1px solid #262d3d;color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}
+    .req-field input:focus,.req-field textarea:focus{border-color:#ffb000;box-shadow:0 0 0 3px rgba(255,176,0,.12)}
+    .req-group-title{font-size:12.5px;font-weight:700;color:#cbd5e1;margin-bottom:8px;display:block}
+    .req-radio-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+    .req-radio-card{position:relative;background:#131720;border:1.5px solid #242b3b;border-radius:14px;padding:12px 10px;cursor:pointer;transition:all .2s;text-align:center}
+    .req-radio-card input{position:absolute;opacity:0;pointer-events:none}
+    .req-radio-card strong{display:block;font-size:13.5px;color:#fff;margin-bottom:2px}
+    .req-radio-card small{display:block;font-size:11px;color:#9ca3af}
+    .req-radio-card:has(input:checked){border-color:#ffb000;background:linear-gradient(135deg,rgba(255,59,48,.13),rgba(255,176,0,.14));box-shadow:0 6px 20px rgba(255,176,0,.14)}
+    .req-radio-card:has(input:checked) strong{color:#ffb000}
+    .req-login-banner{background:rgba(255,176,0,.09);border:1px solid rgba(255,176,0,.35);border-radius:14px;padding:14px 16px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .req-steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .req-step-box{background:#0e1118;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:18px}
+    .req-step-num{display:inline-block;font-size:11px;font-weight:900;color:#ffb000;background:rgba(255,176,0,.14);padding:3px 9px;border-radius:7px;margin-bottom:8px}
+    .req-step-box h3{margin:0 0 6px;font-size:15px;color:#fff}
+    .req-step-box p{margin:0;font-size:12.5px;color:#9ca3af;line-height:1.5}
+    .req-success{text-align:center;padding:30px 16px}
+    .req-check-circle{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:rgba(34,197,94,.16);border:1.5px solid rgba(34,197,94,.45);color:#4ade80;display:grid;place-items:center}
+    .req-check-circle svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2.5}
+    @media(max-width:760px){.req-grid-2{grid-template-columns:1fr}.req-radio-grid{grid-template-columns:repeat(2,1fr)}.req-steps-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="req-stage">
+    <a class="req-back" href="/">← Back to FLASH STORE</a>
+
+    <section class="req-hero">
+      <span class="eyebrow">SPECIAL GAME REQUEST</span>
+      <h1>Request Your Game</h1>
+      <p>Your favorite Xbox game isn't listed? Tell us what you're looking for along with your phone number, and our team will contact you as soon as it's available.</p>
+      <div class="req-pills">
+        <span class="req-pill"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Xbox Only</span>
+        <span class="req-pill"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Fast WhatsApp Update</span>
+        <span class="req-pill"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Free Request</span>
+      </div>
+    </section>
+
+    <div class="req-card" id="reqFormCard">
+      <h2>Game Request Form</h2>
+      <p class="muted" style="font-size:13px;margin:0 0 18px">Fill out the details below so we can provide the exact version you want.</p>
+
+      <div id="reqLoginBanner" class="req-login-banner">
+        <span style="font-size:13px;font-weight:700;color:#ffb000">Please sign in first to submit a game request.</span>
+        <a href="/account.html?return=/order-game.html" class="small-btn" style="border-color:#ffb000;color:#ffb000">Sign In</a>
+      </div>
+
+      <form id="gameRequestForm">
+        <div class="req-grid-2">
+          <div class="req-field">
+            <label for="reqGameTitle">Game Title *</label>
+            <input id="reqGameTitle" required placeholder="Example: Red Dead Redemption 2">
+          </div>
+          <div class="req-field">
+            <label for="reqPhone">Phone / WhatsApp Number *</label>
+            <input id="reqPhone" type="tel" required placeholder="010xxxxxxxx">
+          </div>
+        </div>
+
+        <span class="req-group-title">Game Edition *</span>
+        <div class="req-radio-grid">
+          <label class="req-radio-card"><input type="radio" name="edition" value="Standard Edition" checked><strong>Standard</strong><small>Base Game</small></label>
+          <label class="req-radio-card"><input type="radio" name="edition" value="Deluxe Edition"><strong>Deluxe</strong><small>Bonus Content</small></label>
+          <label class="req-radio-card"><input type="radio" name="edition" value="Ultimate Edition"><strong>Ultimate</strong><small>All DLCs</small></label>
+          <label class="req-radio-card"><input type="radio" name="edition" value="Other Edition"><strong>Other</strong><small>Specify below</small></label>
+        </div>
+
+        <span class="req-group-title">Preferred Account Type *</span>
+        <div class="req-radio-grid">
+          <label class="req-radio-card"><input type="radio" name="accountType" value="Home" checked><strong>Home</strong><small>Play on main acc</small></label>
+          <label class="req-radio-card"><input type="radio" name="accountType" value="Sign"><strong>Sign</strong><small>Shared login</small></label>
+          <label class="req-radio-card"><input type="radio" name="accountType" value="Full"><strong>Full</strong><small>Full access</small></label>
+          <label class="req-radio-card"><input type="radio" name="accountType" value="Personal"><strong>Personal</strong><small>On your email</small></label>
+        </div>
+
+        <div class="req-field">
+          <label for="reqNotes">Additional Details (Optional)</label>
+          <textarea id="reqNotes" rows="3" placeholder="Any extra notes about region, edition, or budget..."></textarea>
+        </div>
+
+        <button type="submit" id="reqSubmitBtn" class="btn" style="width:100%;padding:14px;font-size:15px">Submit Game Request</button>
+        <p id="reqMsg" style="font-size:13px;font-weight:700;margin:12px 0 0;text-align:center"></p>
+      </form>
+
+      <div id="reqSuccessBox" class="req-success" style="display:none">
+        <div class="req-check-circle"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <h2 style="margin:0 0 6px">Request Submitted!</h2>
+        <p class="muted" style="max-width:420px;margin:0 auto 20px;font-size:14px">Your request is now under review. We'll contact you via WhatsApp or email as soon as it's ready.</p>
+        <button type="button" id="reqAnotherBtn" class="small-btn">Request Another Game</button>
+      </div>
+    </div>
+
+    <div class="req-steps-grid">
+      <div class="req-step-box">
+        <span class="req-step-num">01 · REQUEST</span>
+        <h3>Tell Us Your Game</h3>
+        <p>Enter the game title, your WhatsApp number, edition, and preferred account type.</p>
+      </div>
+      <div class="req-step-box">
+        <span class="req-step-num">02 · REVIEW</span>
+        <h3>We Check Availability</h3>
+        <p>Our team checks store regions and secures the best possible price for you.</p>
+      </div>
+      <div class="req-step-box">
+        <span class="req-step-num">03 · NOTIFY</span>
+        <h3>Stay Updated</h3>
+        <p>We message you directly on WhatsApp or email once your game is ready.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/v57-features.js"></script>
+  <script src="/v60-session.js"></script>
+  <script>
+    (()=>{
+      let isLoggedIn=false;
+      fetch('/api/auth?mode=me',{credentials:'same-origin',cache:'no-store'}).then(r=>r.ok?r.json():null).then(u=>{
+        if(u?.email){
+          isLoggedIn=true;
+          document.getElementById('reqLoginBanner').style.display='none';
+        }
+      }).catch(()=>{});
+
+      const form=document.getElementById('gameRequestForm');
+      const successBox=document.getElementById('reqSuccessBox');
+      const msg=document.getElementById('reqMsg');
+      const btn=document.getElementById('reqSubmitBtn');
+
+      form.onsubmit=async e=>{
+        e.preventDefault();
+        if(!isLoggedIn){
+          location.href='/account.html?return=/order-game.html';
+          return;
+        }
+        const gameTitle=document.getElementById('reqGameTitle').value.trim();
+        const phone=document.getElementById('reqPhone').value.trim();
+        const edition=document.querySelector('input[name="edition"]:checked')?.value||'Standard Edition';
+        const accountType=document.querySelector('input[name="accountType"]:checked')?.value||'Home';
+        const extra=document.getElementById('reqNotes').value.trim();
+        const fullNotes=`Phone/WhatsApp: ${phone}${extra?' | Notes: '+extra:''}`;
+
+        btn.disabled=true;
+        msg.style.color='#ffb000';
+        msg.textContent='Submitting request...';
+        try{
+          const res=await fetch('/api/game-requests',{
+            method:'POST',
+            headers:{'content-type':'application/json'},
+            credentials:'same-origin',
+            body:JSON.stringify({
+              game_title:gameTitle,
+              edition,
+              account_type:accountType,
+              phone,
+              notes:fullNotes
+            })
+          });
+          const data=await res.json().catch(()=>({}));
+          if(!res.ok)throw Error(data.error||'Could not submit request.');
+          form.style.display='none';
+          successBox.style.display='block';
+        }catch(err){
+          msg.style.color='#ff6b6b';
+          msg.textContent=err.message;
+        }finally{
+          btn.disabled=false;
+        }
+      };
+
+      document.getElementById('reqAnotherBtn').onclick=()=>{
+        form.reset();
+        msg.textContent='';
+        successBox.style.display='none';
+        form.style.display='block';
+      };
+    })();
+  </script>
+</body>
+</html>

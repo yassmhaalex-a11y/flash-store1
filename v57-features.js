@@ -366,71 +366,89 @@ if(location.pathname==='/'||location.pathname==='/index.html'){const recent=docu
       }
     },300);
   }catch(_){}
-})();/* V81 Sleek Glassmorphic Upgrade for Checkout & Order-Game Pages */
+})();/* V82 Real Glassmorphic Redesign for Checkout & Order-Game Pages */
 (()=>{
   const p=location.pathname;
   if(p!=='/checkout.html' && p!=='/order-game.html')return;
 
   const st=document.createElement('style');
   st.textContent=`
-    /* Shared Glassmorphic Polish */
     body{background:#090b10!important}
-    .checkout-layout, .order-game-wrap, main.section{max-width:1100px!important;margin:0 auto!important}
+    main, .section, .container, .wrap{max-width:1120px!important;margin-left:auto!important;margin-right:auto!important}
 
-    /* Checkout Page Enhancements */
-    .checkout-steps{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:10px!important;margin:18px 0 24px!important}
-    .checkout-step{background:#121620!important;border:1px solid #252c3d!important;border-radius:14px!important;padding:12px 14px!important;font-weight:800!important;font-size:13px!important;display:flex!important;align-items:center!important;gap:10px!important;transition:all .2s}
-    .checkout-step.active{border-color:#ffb000!important;background:linear-gradient(135deg,rgba(255,59,48,.12),rgba(255,176,0,.12))!important;color:#fff!important}
-    .checkout-step b{width:26px!important;height:26px!important;border-radius:50%!important;background:#1e2433!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:12px!important}
-    .checkout-step.active b{background:linear-gradient(135deg,#ff3b30,#ffb000)!important;color:#0b0d12!important}
-
-    .checkout-card, .summary-card, .order-card, .promo-card{
-      background:linear-gradient(160deg,rgba(20,25,36,.95),rgba(12,15,23,.98))!important;
+    /* Glassmorphic Cards across both pages */
+    section, article, form, aside,
+    [class*="card"], [class*="panel"], [class*="box"], [class*="step-pane"], [class*="summary"]{
+      background:linear-gradient(160deg,rgba(20,25,36,.94),rgba(12,15,23,.98))!important;
       border:1px solid rgba(255,255,255,.09)!important;
       border-radius:22px!important;
-      padding:24px!important;
-      box-shadow:0 20px 55px rgba(0,0,0,.6)!important;
+      box-shadow:0 20px 55px rgba(0,0,0,.55)!important;
     }
-    .checkout-card input, .checkout-card select, .checkout-card textarea,
-    .order-card input, .order-card select, .order-card textarea{
+
+    /* Clean Sleek Inputs & Selects */
+    input:not([type="radio"]):not([type="checkbox"]):not([type="file"]), select, textarea{
       background:#090b10!important;
-      border:1px solid #262d3d!important;
+      border:1.5px solid #262d3d!important;
       border-radius:12px!important;
       padding:12px 14px!important;
       color:#fff!important;
+      font-size:14px!important;
       transition:border-color .2s,box-shadow .2s!important;
     }
-    .checkout-card input:focus, .checkout-card select:focus, .checkout-card textarea:focus,
-    .order-card input:focus, .order-card select:focus, .order-card textarea:focus{
+    input:not([type="radio"]):not([type="checkbox"]):not([type="file"]):focus, select:focus, textarea:focus{
       border-color:#ffb000!important;
-      box-shadow:0 0 0 3px rgba(255,176,0,.12)!important;
+      box-shadow:0 0 0 3px rgba(255,176,0,.14)!important;
       outline:none!important;
     }
 
-    /* Order-Game Interactive Radio Cards */
-    .edition-grid, .account-type-grid, .radio-grid{
-      display:grid!important;
-      grid-template-columns:repeat(auto-fit,minmax(145px,1fr))!important;
-      gap:10px!important;
+    /* Checkout 3-Steps Bar */
+    [class*="steps"]{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:10px!important;margin:18px 0 24px!important;background:transparent!important;border:0!important;box-shadow:none!important}
+    [class*="step"]:not([class*="steps"]){
+      background:#121620!important;border:1px solid #252c3d!important;border-radius:14px!important;
+      padding:12px 14px!important;font-weight:800!important;font-size:13px!important;
+      display:flex!important;align-items:center!important;gap:10px!important;
     }
-    .edition-option, .radio-card, label:has(input[type="radio"]){
-      background:#0b0e15!important;
-      border:1.5px solid #242b3b!important;
-      border-radius:14px!important;
-      padding:12px 14px!important;
-      cursor:pointer!important;
+    [class*="step"].active{
+      border-color:#ffb000!important;
+      background:linear-gradient(135deg,rgba(255,59,48,.14),rgba(255,176,0,.14))!important;
+      color:#fff!important;
+    }
+
+    /* Order-Game Edition & Account Type Radio Cards */
+    label:has(input[type="radio"]){
+      display:flex!important;align-items:center!important;gap:10px!important;
+      background:#090b10!important;border:1.5px solid #242b3b!important;
+      border-radius:14px!important;padding:12px 14px!important;cursor:pointer!important;
       transition:all .2s ease!important;
     }
     label:has(input[type="radio"]:checked){
       border-color:#ffb000!important;
-      background:linear-gradient(135deg,rgba(255,59,48,.12),rgba(255,176,0,.14))!important;
-      box-shadow:0 6px 20px rgba(255,176,0,.15)!important;
+      background:linear-gradient(135deg,rgba(255,59,48,.14),rgba(255,176,0,.14))!important;
+      box-shadow:0 8px 22px rgba(255,176,0,.15)!important;
     }
-    @media(max-width:640px){
-      .checkout-steps{grid-template-columns:1fr!important}
-      .checkout-card, .summary-card, .order-card{padding:18px!important;border-radius:18px!important}
+
+    /* Primary Buttons */
+    button.btn, a.btn, button[type="submit"]{
+      border-radius:13px!important;
+      font-weight:800!important;
+      padding:13px 20px!important;
+      box-shadow:0 8px 22px rgba(255,59,48,.28)!important;
+    }
+
+    @media(max-width:680px){
+      [class*="steps"]{grid-template-columns:1fr!important}
     }
   `;
   document.head.appendChild(st);
-})();
 
+  // Strip yellow emojis on order-game.html for clean modern look
+  if(p==='/order-game.html'){
+    setInterval(()=>{
+      document.querySelectorAll('span, div, p, h1, h2').forEach(el=>{
+        if(el.children.length===0 && /[⚡🎮]/.test(el.textContent)){
+          el.textContent=el.textContent.replace(/[⚡🎮]/g,'').trim();
+        }
+      });
+    },300);
+  }
+})();

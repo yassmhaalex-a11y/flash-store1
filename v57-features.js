@@ -366,8 +366,7 @@ if(location.pathname==='/'||location.pathname==='/index.html'){const recent=docu
       }
     },300);
   }catch(_){}
-})();
-/* V81 Sleek Glassmorphic Upgrade for Checkout & Order-Game Pages */
+})();/* V81 Sleek Glassmorphic Upgrade for Checkout & Order-Game Pages */
 (()=>{
   const p=location.pathname;
   if(p!=='/checkout.html' && p!=='/order-game.html')return;
@@ -434,5 +433,4 @@ if(location.pathname==='/'||location.pathname==='/index.html'){const recent=docu
   `;
   document.head.appendChild(st);
 })();
-
 

@@ -455,6 +455,44 @@ if(location.pathname==='/'||location.pathname==='/index.html'){const recent=docu
       }
     });
   },250);
+})();/* V87 Official Google Reviews Integration & Direct Review CTA */
+(()=>{
+  const GOOGLE_REVIEW_URL='https://g.page';
+  const GOOGLE_SVG=`<svg width="16" height="16" viewBox="0 0 24 24" style="flex-shrink:0"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>`;
+
+  if(location.pathname==='/reviews.html'){
+    const st=document.createElement('style');
+    st.textContent=`
+      .v87-g-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#fff;color:#111827!important;font-weight:800;font-size:13px;padding:10px 16px;border-radius:12px;text-decoration:none!important;margin-top:12px;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
+      .v87-g-btn:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(255,255,255,.18)}
+      .v87-g-box{margin-top:16px;padding-top:14px;border-top:1px dashed #2a3244;text-align:center}
+    `;
+    document.head.appendChild(st);
+
+    setInterval(()=>{
+      const heroLeft=document.querySelector('.rev-hero > div:first-child');
+      if(heroLeft && !document.getElementById('v87HeroGoogle')){
+        const a=document.createElement('a');
+        a.id='v87HeroGoogle';
+        a.href=GOOGLE_REVIEW_URL;
+        a.target='_blank';
+        a.rel='noopener';
+        a.className='v87-g-btn';
+        a.innerHTML=`${GOOGLE_SVG}<span>Rate FLASH STORE on Google ★★★★★</span>`;
+        heroLeft.appendChild(a);
+      }
+
+      const formBox=document.querySelector('.rev-form-box');
+      if(formBox && !document.getElementById('v87SideGoogle')){
+        const box=document.createElement('div');
+        box.id='v87SideGoogle';
+        box.className='v87-g-box';
+        box.innerHTML=`<p class="muted" style="font-size:12px;margin:0 0 8px">Prefer reviewing us on Google Maps?</p><a href="${GOOGLE_REVIEW_URL}" target="_blank" rel="noopener" class="v87-g-btn" style="width:100%;margin-top:0">${GOOGLE_SVG}<span>Review on Google</span></a>`;
+        formBox.appendChild(box);
+      }
+    },300);
+  }
 })();
+
 
 

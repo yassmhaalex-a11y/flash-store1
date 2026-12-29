@@ -48,7 +48,20 @@
     .auth-footer-row .link-btn:hover{color:#ffb000;text-decoration:underline}
     #msg{margin:11px 0 0;font-size:13px;font-weight:700;color:#ff6b6b;text-align:center;line-height:1.5}
     #msg .link-btn{display:none!important}
-    @media(max-width:780px){.split-card{grid-template-columns:1fr}.split-left{padding:26px 22px;border-right:0;border-bottom:1px solid rgba(255,255,255,.07)}.split-features{margin-top:16px;gap:8px}.split-right{padding:26px 22px}}
+
+    /* Sleek Top Banner when Signed In */
+    .account-top{background:linear-gradient(145deg,rgba(24,30,44,.95),rgba(12,15,23,.98))!important;border:1px solid rgba(255,176,0,.32)!important;border-radius:22px!important;padding:24px 28px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;flex-wrap:wrap!important;box-shadow:0 20px 50px rgba(0,0,0,.65),0 0 35px rgba(255,176,0,.08)!important;position:relative!important;overflow:hidden!important;margin-bottom:28px!important}
+    .account-top::before{content:'';position:absolute;top:-60px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(255,176,0,.18),transparent 70%);pointer-events:none}
+    .v84-user-wrap{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
+    .v84-avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#ff3b30,#ffb000);color:#0b0d12;font-size:24px;font-weight:900;display:grid;place-items:center;flex-shrink:0;box-shadow:0 8px 24px rgba(255,59,48,.35)}
+    .account-top h1{font-size:24px!important;margin:4px 0 4px!important;line-height:1.25!important;letter-spacing:-.2px!important}
+    .account-top .muted{font-size:13px!important;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .v84-top-actions{display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+    .v84-settings-btn{background:rgba(255,176,0,.12)!important;border:1px solid rgba(255,176,0,.4)!important;color:#ffb000!important;padding:9px 15px!important;border-radius:11px!important;font-size:13px!important;font-weight:700!important;text-decoration:none!important;transition:all .2s!important}
+    .v84-settings-btn:hover{background:rgba(255,176,0,.22)!important}
+    #signout{background:rgba(239,68,68,.12)!important;border:1px solid rgba(239,68,68,.4)!important;color:#ff6b6b!important;padding:9px 15px!important;border-radius:11px!important;font-size:13px!important;font-weight:700!important}
+    #signout:hover{background:rgba(239,68,68,.22)!important}
+    @media(max-width:780px){.split-card{grid-template-columns:1fr}.split-left{padding:26px 22px;border-right:0;border-bottom:1px solid rgba(255,255,255,.07)}.split-features{margin-top:16px;gap:8px}.split-right{padding:26px 22px}.account-top{padding:20px 18px!important}.account-top h1{font-size:20px!important}.v84-top-actions{width:100%}.v84-settings-btn,#signout{flex:1;text-align:center}}
   </style>
 </head>
 <body>
@@ -225,6 +238,29 @@
           if(e.key==='Enter'){e.preventDefault();submitBtn.click()}
         });
       });
+
+      // Enhance Top Banner with Avatar & Account Settings Button
+      setInterval(()=>{
+        const top=document.querySelector('.account-top');
+        if(!top || top.dataset.v84Done)return;
+        top.dataset.v84Done='1';
+        const infoDiv=top.firstElementChild;
+        const outBtn=document.getElementById('signout');
+        const nameText=(infoDiv?.querySelector('h1')?.textContent||'').replace(/^Welcome,\s*/i,'').trim();
+        const initial=(nameText[0]||'U').toUpperCase();
+        const wrap=document.createElement('div');
+        wrap.className='v84-user-wrap';
+        wrap.innerHTML=`<div class="v84-avatar">${initial}</div>`;
+        wrap.appendChild(infoDiv);
+        top.insertBefore(wrap,top.firstChild);
+        if(outBtn){
+          const act=document.createElement('div');
+          act.className='v84-top-actions';
+          act.innerHTML=`<a href="/profile.html" class="v84-settings-btn">Account Settings</a>`;
+          act.appendChild(outBtn);
+          top.appendChild(act);
+        }
+      },200);
     })();
   </script>
 </body>

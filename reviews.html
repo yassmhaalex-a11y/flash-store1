@@ -165,7 +165,8 @@
                 <div class="rev-date">${esc(dt)}</div>
               </div>
             </div>
-            <div class="rev-badge-score">${stars} (${Number(r.rating)}/10)</div>
+            <div class="rev-badge-score">${stars} (${(Number(r.rating)/2).toFixed(1)})</div>
+
           </div>
           <p class="rev-comment">${esc(r.comment)}</p>
         </article>`;
